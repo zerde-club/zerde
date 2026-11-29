@@ -1,0 +1,1226 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ZERDE</title>
+<meta name="description" content="ZERDE: мектеп оқушыларына арналған жас оқырмандар клубы, шығармалар лентасы, кітапхана және клубтар.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Rubik:wght@500;600;700&display=swap">
+<style>
+:root { color-scheme: light; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+body { margin: 0; }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+
+/* Layout: sticky top bar with tabs, one centred reading column (feed / library grid / profile). Indigo ink, teal and gold from the club's identity. */
+:root {
+  --bg: #F7F3EF; --surface: #FFFFFF; --ink: #272727; --mute: #6B625D; --line: #E4DAD3;
+  --accent: #C4472E; --accent-ink: #FFFFFF; --soft: #FDEEE9; --gold: #F2B84B; --gold-ink: #272727;
+  --ok: #1B7A3E; --warn: #8A5A00; --bad: #B3261E; --ok-bg: #E2F3E8; --warn-bg: #FFF1D1; --bad-bg: #FBE5E3;
+  --display: 'Rubik', Arial, sans-serif; --text: 'Nunito', Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1B1B1B; --surface: #272727; --ink: #F3EEEA; --mute: #B5ACA6; --line: #3A3532;
+    --accent: #E8694F; --accent-ink: #272727; --soft: #3B2621; --gold: #F2B84B; --gold-ink: #272727;
+    --ok: #7FD8A0; --warn: #F2C96B; --bad: #FF9A92; --ok-bg: #12331F; --warn-bg: #3A2E10; --bad-bg: #3F1B19;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1B1B1B; --surface: #272727; --ink: #F3EEEA; --mute: #B5ACA6; --line: #3A3532;
+  --accent: #E8694F; --accent-ink: #272727; --soft: #3B2621; --gold: #F2B84B; --gold-ink: #272727;
+  --ok: #7FD8A0; --warn: #F2C96B; --bad: #FF9A92; --ok-bg: #12331F; --warn-bg: #3A2E10; --bad-bg: #3F1B19;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--text); font-size: 17px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface); }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.2; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; background: var(--surface); border-bottom: 1px solid var(--line);
+  margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.bar { max-width: 920px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; padding: 10px 0; }
+.logo { font-family: var(--display); font-weight: 700; font-size: 26px; letter-spacing: 2px; color: var(--ink); text-decoration: none; }
+.logo { display: inline-flex; align-items: center; gap: 10px; }
+.mark { width: 38px; height: 38px; border-radius: 9px; display: block; }
+#nav { display: flex; gap: 4px; flex: 1; min-width: 0; }
+.tab { border: 0; background: transparent; padding: 8px 14px; border-radius: 999px; font-weight: 700; color: var(--mute); }
+.tab[aria-current="page"] { background: var(--ink); color: var(--bg); }
+.tools { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; min-width: 0; }
+.tools input, .tools select { border: 1px solid var(--line); background: var(--bg); border-radius: 999px; padding: 7px 14px; min-width: 0; }
+.tools input { width: 170px; }
+.icon-btn { border: 1px solid var(--line); background: var(--bg); border-radius: 999px; padding: 7px 14px; font-weight: 700; }
+
+main { max-width: 920px; margin: 0 auto; padding-block: 28px 8px; }
+.head { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline; justify-content: space-between; margin-bottom: 18px; }
+.head h2 { font-size: 30px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.chip { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 6px 16px; font-weight: 700; color: var(--mute); }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+
+.post { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 20px; margin-bottom: 16px; }
+.who { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.ava { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-family: var(--display); font-weight: 700; color: #272727; flex: none; }
+.a0 { background: #E8694F; } .a1 { background: #F2B84B; } .a2 { background: #8FD3C8; } .a3 { background: #F29EB6; }
+.who b { display: block; line-height: 1.2; }
+.who small, .meta { color: var(--mute); font-size: 14px; }
+.tag { display: inline-block; font-size: 13px; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: var(--soft); color: var(--accent); margin-left: auto; }
+.tag.sm { background: var(--warn-bg); color: var(--warn); margin-left: 8px; }
+.post h3 { font-size: 21px; margin-bottom: 8px; }
+.body { white-space: pre-wrap; overflow-wrap: anywhere; }
+.acts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.act { display: inline-flex; align-items: center; gap: 6px; border: 0; background: transparent; padding: 6px 10px; border-radius: 10px; color: var(--mute); font-weight: 700; }
+.act[aria-pressed="true"] { color: var(--accent); background: var(--soft); }
+.act svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.act[aria-pressed="true"] svg { fill: currentColor; }
+.cm { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 12px; display: grid; gap: 8px; }
+.cm p b { margin-right: 6px; }
+.row { display: flex; gap: 8px; }
+.row input { flex: 1; min-width: 0; }
+input[type=text], input[type=search], input[type=email], input[type=password], input[type=date], input[type=datetime-local], select, textarea { border: 1px solid var(--line); background: var(--bg); border-radius: 12px; padding: 9px 12px; width: 100%; }
+.btn { border: 0; background: var(--accent); color: var(--accent-ink); font-weight: 700; padding: 10px 18px; border-radius: 12px; }
+.btn.alt { background: var(--soft); color: var(--accent); }
+.btn.gold { background: var(--gold); color: var(--gold-ink); }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+.book { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.cover { border-radius: 12px; padding: 14px; min-height: 96px; display: flex; align-items: flex-end; font-family: var(--display); font-weight: 600; font-size: 19px; line-height: 1.2; color: #272727; overflow-wrap: anywhere; }
+.c0 { background: #E8694F; } .c1 { background: #F2B84B; } .c2 { background: #8FD3C8; } .c3 { background: #F29EB6; }
+.book p.d { color: var(--mute); font-size: 15px; flex: 1; }
+.badge { display: inline-block; font-size: 13px; font-weight: 700; padding: 2px 10px; border-radius: 999px; }
+.b-ok { background: var(--ok-bg); color: var(--ok); } .b-warn { background: var(--warn-bg); color: var(--warn); } .b-bad { background: var(--bad-bg); color: var(--bad); }
+.pill-lang { font-size: 13px; font-weight: 700; color: var(--mute); }
+.brow { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.prof { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 22px; margin-bottom: 20px; display: grid; gap: 14px; }
+.prof .top2 { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+.prof .ava { width: 72px; height: 72px; font-size: 30px; }
+.lvl { display: inline-block; background: var(--gold); color: var(--gold-ink); font-weight: 700; padding: 3px 14px; border-radius: 999px; }
+.meter { height: 12px; border-radius: 999px; background: var(--bg); border: 1px solid var(--line); overflow: hidden; }
+.meter i { display: block; height: 100%; background: var(--accent); }
+.form { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 22px; display: grid; gap: 12px; margin-bottom: 20px; }
+.form label { font-weight: 700; display: grid; gap: 4px; }
+.form textarea { min-height: 150px; resize: vertical; }
+.f2 { display: grid; grid-template-columns: 1fr 200px; gap: 12px; }
+.res { border-radius: 12px; padding: 10px 14px; font-weight: 600; }
+.empty { color: var(--mute); padding: 28px 0; text-align: center; }
+#modal .back { position: fixed; inset: 0; z-index: 20; background: rgba(10, 14, 35, .6); display: grid; place-items: center; padding: 16px; }
+#modal .card { background: var(--surface); border-radius: 20px; padding: 24px; max-width: 460px; width: 100%; display: grid; gap: 12px; max-height: 90vh; overflow: auto; }
+.cav { width: 56px; height: 56px; border-radius: 15px; object-fit: cover; display: grid; place-items: center; font-family: var(--display); font-weight: 700; font-size: 26px; color: #272727; flex: none; }
+.cav.lg { width: 84px; height: 84px; border-radius: 21px; font-size: 36px; }
+.mrow2 { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.ccard .d { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; flex: none; }
+.chatlist { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 14px; height: 380px; overflow: auto; display: flex; flex-direction: column; gap: 8px; }
+.msg { max-width: 82%; background: var(--bg); border-radius: 14px; padding: 8px 12px; align-self: flex-start; overflow-wrap: anywhere; white-space: pre-wrap; }
+.msg.me { align-self: flex-end; background: var(--soft); }
+.msg small { color: var(--mute); display: block; font-size: 12px; }
+.list2 { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.list2 li { overflow-wrap: anywhere; }
+.sess { border-top: 1px solid var(--line); padding: 12px 0; display: grid; gap: 4px; }
+.sess:first-of-type { border-top: 0; }
+.linkbtn { border: 0; background: transparent; color: var(--bad); font-weight: 700; padding: 2px 6px; }
+.stack { display: grid; gap: 12px; }
+.sub { margin-top: 6px; }
+footer { max-width: 920px; margin: 24px auto 0; padding-block: 18px 28px; color: var(--mute); font-size: 14px; border-top: 1px solid var(--line); }
+.ico { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.sbox { position: relative; display: flex; align-items: center; min-width: 0; }
+.sbox .ico { position: absolute; left: 12px; width: 18px; height: 18px; pointer-events: none; color: var(--mute); }
+.tools input[type=search] { width: 150px; padding-left: 36px; }
+#theme { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; }
+.tools select { width: auto; }
+.tab { display: inline-flex; align-items: center; gap: 8px; }
+.head h3 { display: inline-flex; align-items: center; gap: 8px; }
+@media (max-width: 560px) {
+  .bar { gap: 6px 12px; padding: 8px 0; }
+  .tools { flex: 1; flex-wrap: wrap; justify-content: flex-end; }
+  .sbox { flex: 1 1 100%; order: 3; }
+  .tools input[type=search] { width: 100%; }
+  main { padding-bottom: 96px; }
+  #nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; background: var(--surface); border-top: 1px solid var(--line); gap: 0;
+    padding: 6px max(8px, env(safe-area-inset-right, 0px)) calc(6px + env(safe-area-inset-bottom, 0px)) max(8px, env(safe-area-inset-left, 0px)); }
+  .tab { flex-direction: column; gap: 2px; font-size: 13px; border-radius: 12px; padding: 6px 4px; }
+  .tab .ico { width: 26px; height: 26px; }
+  .tab[aria-current="page"] { background: transparent; color: var(--accent); }
+  .tab[aria-current="page"] .ico { stroke-width: 2.6; }
+  .icon-btn { padding: 7px 10px; font-size: 14px; }
+  .f2 { grid-template-columns: 1fr; }
+  .head h2 { font-size: 26px; }
+  .tab { flex: 1; }
+}
+@media (prefers-reduced-motion: no-preference) { .meter i { transition: width .4s; } }
+
+.lnk { border: 0; background: transparent; color: var(--accent); font-weight: 700; padding: 2px 4px; text-decoration: underline; text-underline-offset: 3px; text-align: left; }
+.who .who-n { display: block; padding: 0; line-height: 1.2; color: var(--ink); text-decoration: none; font-size: inherit; }
+.who .who-n:hover { text-decoration: underline; }
+.banner { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+#toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(92px + env(safe-area-inset-bottom, 0px)); z-index: 30; background: var(--ink); color: var(--bg);
+  padding: 10px 18px; border-radius: 999px; font-weight: 700; max-width: calc(100vw - 32px); text-align: center; }
+#foot .lnk { margin-left: 8px; }
+@media (min-width: 561px) { #nav { min-width: max-content; gap: 2px; } .tab { padding: 8px 11px; } .tools input[type=search] { width: 130px; } .bar { gap: 8px 14px; } .tools { margin-left: auto; } }
+</style>
+</head>
+<body>
+<header class="top"><div class="bar">
+  <a class="logo" href="#feed" aria-label="ZERDE"><img class="mark" alt="" src="data:image/png;base64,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"><span>ZERDE</span></a>
+  <nav id="nav" aria-label="ZERDE"></nav>
+  <div class="tools">
+    <label class="sbox"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.500-3.500"/></svg><input id="q" type="search" autocomplete="off"></label>
+    <select id="lang" aria-label="Language"><option value="kk">Қазақша</option><option value="ru">Русский</option><option value="en">English</option></select>
+    <button id="theme" class="icon-btn" type="button"></button>
+  </div>
+</div></header>
+<main id="view"></main>
+<div id="modal"></div>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<footer id="foot"></footer>
+
+<script>
+(function () {
+  var $ = function (s) { return document.querySelector(s); };
+  var KEY = 'zerde-v2';
+  var mem = null;
+  function load() { try { var r = localStorage.getItem(KEY); if (r) return JSON.parse(r); } catch (e) {} return mem; }
+  function persist() { mem = { lang: S.lang, theme: S.theme }; try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch (e) {} }
+  function guessLang() { var n = String((navigator.language || 'kk')).slice(0, 2).toLowerCase(); return n === 'ru' ? 'ru' : n === 'en' ? 'en' : 'kk'; }
+  var S = load() || { lang: guessLang(), theme: null };
+  if (['kk', 'ru', 'en'].indexOf(S.lang) < 0) S.lang = 'kk';
+  S.user = null;
+  var ui = { filter: 'all', libLang: 'all', openC: {}, q: '', modal: null, last: null, pv: null };
+
+  var T = {
+    kk: { feed: 'Лента', lib: 'Кітапхана', me: 'Профиль', search: 'Іздеу', all: 'Барлығы', poem: 'Өлең', story: 'Әңгіме', novel: 'Повесть',
+      like: 'Ұнату', comment: 'Пікір', save: 'Сақтау', send: 'Жіберу', addc: 'Пікір жазыңыз', sample: 'Үлгі',
+      welcome: 'ZERDE-ге қош келдіңіз', regsub: 'Атыңызды жазып, профиль ашыңыз. Бұл прототип: деректер тек осы браузерде сақталады.',
+      name: 'Аты-жөні', grade: 'Сынып', bio: 'Өзі туралы (міндетті емес)', start: 'Бастау', guest: 'Қонақ ретінде қарау', logout: 'Шығу',
+      readn: 'оқыған кітап', level: 'Деңгей', left: 'Келесі деңгейге дейін', books: 'кітап', maxl: 'Ең жоғары деңгейге жеттіңіз',
+      mywork: 'Менің шығармаларым', newwork: 'Жаңа шығарма', title: 'Атауы', genre: 'Жанры', text: 'Мәтіні', publish: 'Тексеріп жариялау',
+      st_published: 'Жарияланды', st_review: 'Қайта қарауда', st_rejected: 'Қабылданбады', none: 'Әзірге ештеңе жоқ', del: 'Өшіру',
+      langall: 'Барлық тіл', open: 'Сайтта оқылады', cardonly: 'Тек карточка', rd: 'Оқу', info: 'Мәлімет', mark: 'Оқыдым', unmark: 'Оқыған', close: 'Жабу',
+      opennote: 'Бұл прототип: мұнда кітаптың ашық көзден алынған толық мәтіні ашылады.',
+      cardnote: 'Бұл кітап авторлық құқықпен қорғалған, сондықтан мәтіні сайтта жоқ. Оны мектеп кітапханасынан немесе ресми көзден алыңыз.',
+      bot: 'Бот тексерді', r_ok: 'Ережеге сай, лентаға шықты.', r_short: 'Мәтін тым қысқа. Кемінде 20 таңба жазыңыз.', r_title: 'Атауын жазыңыз.',
+      r_link: 'Мәтінде сілтеме немесе телефон нөмірі бар. Жетекші мұғалім мен модератор қарайды.', r_caps: 'Мәтін спамға ұқсайды. Жетекші мұғалім мен модератор қарайды.',
+      r_bad: 'Тіл тигізетін сөз бар, жариялауға болмайды.', nof: 'Ештеңе табылмады', foot: 'ZERDE · жас оқырмандар клубы · прототип. Үлгі жазбалар мен атаулар ойдан жазылған.',
+      themeb: 'Түс режимі', gr: 'сынып', email: 'Электрондық пошта (жария көрсетілмейді)', sp: 'Профильдер', sb: 'Кітаптар', sw: 'Шығармалар', back: 'Артқа', sres: 'Іздеу нәтижесі', pubw: 'Жарияланған шығармалар', swho: 'Профиль, кітап немесе шығарма атауын жазыңыз', byauthor: 'Автор', ltop: 'Кітапхана', lsub: 'Қазақша, русский және English кітаптар', fsub: 'Жас авторлар шығармалары' },
+    ru: { feed: 'Лента', lib: 'Библиотека', me: 'Профиль', search: 'Поиск', all: 'Все', poem: 'Стихи', story: 'Рассказ', novel: 'Повесть',
+      like: 'Нравится', comment: 'Комментарий', save: 'Сохранить', send: 'Отправить', addc: 'Напишите комментарий', sample: 'Пример',
+      welcome: 'Добро пожаловать в ZERDE', regsub: 'Введите имя и создайте профиль. Это прототип: данные хранятся только в этом браузере.',
+      name: 'Имя и фамилия', grade: 'Класс', bio: 'О себе (необязательно)', start: 'Начать', guest: 'Смотреть как гость', logout: 'Выйти',
+      readn: 'прочитано книг', level: 'Уровень', left: 'До следующего уровня', books: 'книг', maxl: 'Вы достигли высшего уровня',
+      mywork: 'Мои произведения', newwork: 'Новое произведение', title: 'Название', genre: 'Жанр', text: 'Текст', publish: 'Проверить и опубликовать',
+      st_published: 'Опубликовано', st_review: 'На проверке', st_rejected: 'Отклонено', none: 'Пока ничего нет', del: 'Удалить',
+      langall: 'Все языки', open: 'Можно читать на сайте', cardonly: 'Только карточка', rd: 'Читать', info: 'Сведения', mark: 'Прочитал(а)', unmark: 'Прочитано', close: 'Закрыть',
+      opennote: 'Это прототип: здесь откроется полный текст книги из открытого источника.',
+      cardnote: 'Книга защищена авторским правом, поэтому её текста на сайте нет. Возьмите её в школьной библиотеке или в официальном источнике.',
+      bot: 'Проверка бота', r_ok: 'Соответствует правилам, опубликовано в ленте.', r_short: 'Текст слишком короткий. Напишите не меньше 20 символов.', r_title: 'Укажите название.',
+      r_link: 'В тексте есть ссылка или номер телефона. Проверят куратор и модераторы.', r_caps: 'Текст похож на спам. Проверят куратор и модераторы.',
+      r_bad: 'В тексте есть оскорбления, публиковать нельзя.', nof: 'Ничего не найдено', foot: 'ZERDE · клуб юных читателей · прототип. Примеры записей и названий выдуманы.',
+      themeb: 'Тема', gr: 'класс', email: 'Электронная почта (не показывается публично)', sp: 'Профили', sb: 'Книги', sw: 'Произведения', back: 'Назад', sres: 'Результаты поиска', pubw: 'Опубликованные произведения', swho: 'Введите профиль, книгу или название произведения', byauthor: 'Автор', ltop: 'Библиотека', lsub: 'Книги на казахском, русском и английском', fsub: 'Произведения юных авторов' },
+    en: { feed: 'Feed', lib: 'Library', me: 'Profile', search: 'Search', all: 'All', poem: 'Poems', story: 'Stories', novel: 'Novellas',
+      like: 'Like', comment: 'Comment', save: 'Save', send: 'Send', addc: 'Write a comment', sample: 'Sample',
+      welcome: 'Welcome to ZERDE', regsub: 'Enter your name to create a profile. This is a prototype: data stays in this browser only.',
+      name: 'Full name', grade: 'Grade', bio: 'About you (optional)', start: 'Start', guest: 'Browse as guest', logout: 'Log out',
+      readn: 'books read', level: 'Level', left: 'To the next level', books: 'books', maxl: 'You reached the top level',
+      mywork: 'My works', newwork: 'New work', title: 'Title', genre: 'Genre', text: 'Text', publish: 'Check and publish',
+      st_published: 'Published', st_review: 'In review', st_rejected: 'Rejected', none: 'Nothing here yet', del: 'Delete',
+      langall: 'All languages', open: 'Readable on the site', cardonly: 'Card only', rd: 'Read', info: 'Details', mark: 'Mark as read', unmark: 'Read', close: 'Close',
+      opennote: 'This is a prototype: the full text of the book from an open source will open here.',
+      cardnote: 'This book is under copyright, so its text is not on the site. Borrow it from the school library or get it from an official source.',
+      bot: 'Bot check', r_ok: 'Follows the rules and is now in the feed.', r_short: 'The text is too short. Write at least 20 characters.', r_title: 'Add a title.',
+      r_link: 'The text has a link or a phone number. The curator teacher and moderators will review it.', r_caps: 'The text looks like spam. The curator teacher and moderators will review it.',
+      r_bad: 'The text has insulting words and cannot be published.', nof: 'Nothing found', foot: 'ZERDE · young readers club · prototype. Sample posts and names are made up.',
+      themeb: 'Theme', gr: 'grade', email: 'Email (never shown publicly)', sp: 'Profiles', sb: 'Books', sw: 'Works', back: 'Back', sres: 'Search results', pubw: 'Published works', swho: 'Type a profile, book or title of a work', byauthor: 'Author', ltop: 'Library', lsub: 'Books in Kazakh, Russian and English', fsub: 'Works by young authors' }
+  };
+  var TC = {
+    kk: { clubs: 'Клубтар', clubs_t: 'Клубтар', newclub: 'Клуб құру', myreq: 'Менің өтінімдерім', reqs: 'Қаралатын өтінімдер', st_pending: 'Қарастырылуда', st_approved: 'Қабылданды',
+      approve: 'Қабылдау', reject: 'Қабылдамау', dnote: 'Түсініктеме (міндетті емес)', cname: 'Клуб атауы', purpose: 'Клубтың мақсаты',
+      purposeh: 'Клуб не үшін құрылады, нені оқиды, не істейді? Кемінде 40 таңба.', langl: 'Жиын тілі', gradesl: 'Сыныптар (мысалы: 5–8)',
+      sched: 'Жиын кестесі (мысалы: 14 күнде бір рет, сенбі 16:00)', first: 'Алғашқы жиын уақыты', cavatar: 'Клуб белгісі (сурет, міндетті емес)',
+      sendreq: 'Өтінім жіберу', reqsent: 'Өтінім жіберілді. Админ қарап шешім қабылдайды.', members: 'мүше', nextm: 'Келесі жиын', place: 'Орны', hw: 'Үй тапсырмасы',
+      booksr: 'Оқылған кітаптар', lessons: 'Өтілген сабақтар', quiz: 'Квиз', debate: 'Дебат', disc: 'Талқылау', other: 'Басқа', add: 'Қосу', savee: 'Сақтау',
+      join: 'Қосылу', leave: 'Шығу', chat: 'Чат', cinfo: 'Шолу', msgph: 'Хабарлама жазыңыз', joinfirst: 'Чатқа жазу үшін клубқа қосылыңыз.',
+      noclubs: 'Әзірге клуб жоқ. Алғашқы клубты құрыңыз.', nomsg: 'Әзірге хабарлама жоқ', dbfail: 'Клубтар бөлімі бұл жерде қолжетімсіз. Сайтты ZERDE бетінен ашыңыз.',
+      leaderl: 'Жетекші', datel: 'Күні', btitle: 'Кітап атауы', bauthor: 'Автор', stype: 'Түрі', stitle: 'Тақырыбы', snote: 'Қысқаша', tbd: 'Әзірге белгіленбеді',
+      needsignin: 'Клубтарды пайдалану үшін жүйеге кіру керек.', e_name: 'Клуб атауын жазыңыз (кемінде 3 таңба).', e_purpose: 'Мақсатты толығырақ жазыңыз (кемінде 40 таңба).',
+      e_many: 'Бір мезгілде 3 өтінімнен артық жіберуге болмайды.', e_fail: 'Сақталмады. Қайталап көріңіз.', ismem: 'Сіз мүшесіз', open2: 'Ашу', reason: 'Себебі', cancel: 'Бас тарту', none2: 'Әзірге жоқ' },
+    ru: { clubs: 'Клубы', clubs_t: 'Клубы', newclub: 'Создать клуб', myreq: 'Мои заявки', reqs: 'Заявки на рассмотрении', st_pending: 'На рассмотрении', st_approved: 'Принято',
+      approve: 'Принять', reject: 'Отклонить', dnote: 'Комментарий (необязательно)', cname: 'Название клуба', purpose: 'Цель клуба',
+      purposeh: 'Зачем создаётся клуб, что читают и что делают? Не меньше 40 символов.', langl: 'Язык встреч', gradesl: 'Классы (например: 5–8)',
+      sched: 'Расписание встреч (например: раз в 14 дней, суббота 16:00)', first: 'Время первой встречи', cavatar: 'Значок клуба (картинка, необязательно)',
+      sendreq: 'Отправить заявку', reqsent: 'Заявка отправлена. Администратор рассмотрит её и примет решение.', members: 'участников', nextm: 'Следующая встреча', place: 'Место', hw: 'Домашнее задание',
+      booksr: 'Прочитанные книги', lessons: 'Проведённые занятия', quiz: 'Квиз', debate: 'Дебаты', disc: 'Обсуждение', other: 'Другое', add: 'Добавить', savee: 'Сохранить',
+      join: 'Вступить', leave: 'Выйти', chat: 'Чат', cinfo: 'Обзор', msgph: 'Напишите сообщение', joinfirst: 'Чтобы писать в чат, вступите в клуб.',
+      noclubs: 'Клубов пока нет. Создайте первый клуб.', nomsg: 'Сообщений пока нет', dbfail: 'Раздел клубов здесь недоступен. Откройте сайт со страницы ZERDE.',
+      leaderl: 'Руководитель', datel: 'Дата', btitle: 'Название книги', bauthor: 'Автор', stype: 'Тип', stitle: 'Тема', snote: 'Кратко', tbd: 'Пока не назначено',
+      needsignin: 'Чтобы пользоваться клубами, нужно войти в систему.', e_name: 'Введите название клуба (не меньше 3 символов).', e_purpose: 'Опишите цель подробнее (не меньше 40 символов).',
+      e_many: 'Нельзя отправлять больше 3 заявок одновременно.', e_fail: 'Не сохранилось. Попробуйте ещё раз.', ismem: 'Вы участник', open2: 'Открыть', reason: 'Причина', cancel: 'Отмена', none2: 'Пока нет' },
+    en: { clubs: 'Clubs', clubs_t: 'Clubs', newclub: 'Create a club', myreq: 'My requests', reqs: 'Requests to review', st_pending: 'Under review', st_approved: 'Approved',
+      approve: 'Approve', reject: 'Decline', dnote: 'Comment (optional)', cname: 'Club name', purpose: 'Club purpose',
+      purposeh: 'Why is the club created, what does it read and do? At least 40 characters.', langl: 'Meeting language', gradesl: 'Grades (for example: 5-8)',
+      sched: 'Meeting schedule (for example: every 14 days, Saturday 16:00)', first: 'First meeting time', cavatar: 'Club icon (picture, optional)',
+      sendreq: 'Send request', reqsent: 'Request sent. The admin will review it and decide.', members: 'members', nextm: 'Next meeting', place: 'Place', hw: 'Homework',
+      booksr: 'Books read', lessons: 'Past sessions', quiz: 'Quiz', debate: 'Debate', disc: 'Discussion', other: 'Other', add: 'Add', savee: 'Save',
+      join: 'Join', leave: 'Leave', chat: 'Chat', cinfo: 'Overview', msgph: 'Write a message', joinfirst: 'Join the club to write in the chat.',
+      noclubs: 'No clubs yet. Create the first one.', nomsg: 'No messages yet', dbfail: 'Clubs are not available here. Open the site from the ZERDE page.',
+      leaderl: 'Leader', datel: 'Date', btitle: 'Book title', bauthor: 'Author', stype: 'Type', stitle: 'Topic', snote: 'Short note', tbd: 'Not set yet',
+      needsignin: 'You need to be signed in to use clubs.', e_name: 'Enter a club name (at least 3 characters).', e_purpose: 'Describe the purpose in more detail (at least 40 characters).',
+      e_many: 'You cannot have more than 3 requests at once.', e_fail: 'Not saved. Please try again.', ismem: 'You are a member', open2: 'Open', reason: 'Reason', cancel: 'Cancel', none2: 'None yet' }
+  };
+  ['kk', 'ru', 'en'].forEach(function (l) { for (var k in TC[l]) T[l][k] = TC[l][k]; });
+  var TA = {
+    kk: { welcome: 'ZERDE-ге қош келдіңіз', loginsub: 'Профильге кіру үшін электрондық пошта мен құпиясөзді жазыңыз.',
+      regsub: 'Профиль ашып, шығармаларыңызды жариялаңыз және клубтарға қосылыңыз.', megate: 'Профиль ашу немесе кіру үшін төмендегі түймені басыңыз.',
+      login: 'Кіру', regb: 'Тіркелу', password: 'Құпиясөз (кемінде 6 таңба)', forgot: 'Құпиясөзді ұмыттым', noacc: 'Профиль жоқ па? Тіркелу', haveacc: 'Профиль бар ма? Кіру',
+      sendreset: 'Сілтеме жіберу', resetsent: 'Егер бұл пошта тіркелген болса, құпиясөзді қалпына келтіру хаты жіберілді.',
+      name: 'Аты (лақап ат жазсаңыз да болады)', email: 'Электрондық пошта (басқаларға көрсетілмейді)',
+      privnote: 'Тіркелу арқылы сіз құпиялылық ережесімен келісесіз. Шын аты-жөніңіздің орнына лақап ат жазуға болады.',
+      privacy: 'Құпиялылық', privt: 'Құпиялылық ережесі',
+      privtext: 'Біз тек қажетті деректі сақтаймыз: электрондық пошта (тек кіру үшін, басқаларға көрсетілмейді), атыңыз, сыныбыңыз, қысқаша мәліметіңіз, жариялаған шығармаларыңыз, пікірлеріңіз бен клуб хабарламаларыңыз. Телефон нөмірі, мекенжай және фото сұралмайды. Профиль мен жазбаларды сайт ішінде тек тіркелген пайдаланушылар көреді. Профильді «Профиль» бөлімінде кез келген уақытта өшіре аласыз. Жазбалар алдымен боттың тексеруінен өтеді, күмәнді жазбаларды әкімші қарайды. Сұрақ болса, клуб жетекшісіне хабарласыңыз.',
+      verifyt: 'Поштаны растаңыз', verifyb: 'Электрондық поштаңызды растаңыз: хаттағы сілтемені басыңыз. Расталмайынша жариялау, пікір жазу және клубқа қосылу мүмкін емес.',
+      ive: 'Растадым', resend: 'Хатты қайта жіберу', sentt: 'Растау хаты жіберілді', sent1: 'Растау хатын мына мекенжайға жібердік:', sent2: 'Спам бумасын да қараңыз. Хаттағы сілтемені басып, кейін «Растадым» түймесін басыңыз.',
+      notyet: 'Пошта әлі расталмаған. Хаттағы сілтемені басып, қайта көріңіз.', verified_ok: 'Пошта расталды', resent: 'Хат қайта жіберілді',
+      e_email: 'Электрондық пошта дұрыс емес.', e_weak: 'Құпиясөз кемінде 6 таңба болсын.', e_cred: 'Пошта немесе құпиясөз дұрыс емес.', e_inuse: 'Бұл пошта бұрын тіркелген. «Кіру» бөлімін қолданыңыз.',
+      e_net: 'Интернетке қосылу мүмкін болмады.', e_gen: 'Қате болды. Қайталап көріңіз.', e_toomany: 'Әрекет тым көп. Бірнеше минуттан кейін қайталаңыз.', e_name2: 'Атыңызды жазыңыз (кемінде 2 таңба).',
+      e_perm: 'Рұқсат жоқ. Поштаңыз расталғанын тексеріңіз.', feedgate: 'Лентаны көру және жариялау үшін жүйеге кіріңіз.',
+      dbfail: 'Деректер жүктелмеді. Интернетті тексеріп, бетті жаңартыңыз.', needsignin: 'Клубтарды пайдалану үшін жүйеге кіріңіз.',
+      foot: 'ZERDE · жас оқырмандар клубы · мектеп оқушыларына арналған коммерциялық емес жоба.',
+      queue: 'Тексеруді күтетін жазбалар', adminl: 'Әкімші', delacct: 'Профилімді өшіру', delt: 'Профильді өшіру',
+      deltext: 'Профиль, шығармалар мен клуб мүшелігі өшіріледі. Әрекетті қайтару мүмкін емес. Растау үшін құпиясөзді жазыңыз.', delyes: 'Өшіру', deleted: 'Профиль өшірілді',
+      opennote: 'Бұл кітап ашық лицензиямен таратылады. Толық мәтіні жақында осы жерде ашылады.', sample2: 'Әзірге жазба жоқ. Төменде үлгі жазбалар көрсетілген.' },
+    ru: { welcome: 'Добро пожаловать в ZERDE', loginsub: 'Введите почту и пароль, чтобы войти в профиль.',
+      regsub: 'Создайте профиль, публикуйте свои произведения и вступайте в клубы.', megate: 'Нажмите кнопку ниже, чтобы создать профиль или войти.',
+      login: 'Войти', regb: 'Регистрация', password: 'Пароль (не меньше 6 символов)', forgot: 'Забыл(а) пароль', noacc: 'Нет профиля? Зарегистрироваться', haveacc: 'Есть профиль? Войти',
+      sendreset: 'Отправить ссылку', resetsent: 'Если эта почта зарегистрирована, мы отправили письмо для сброса пароля.',
+      name: 'Имя (можно псевдоним)', email: 'Электронная почта (не показывается другим)',
+      privnote: 'Регистрируясь, вы соглашаетесь с правилами конфиденциальности. Вместо настоящего имени можно указать псевдоним.',
+      privacy: 'Конфиденциальность', privt: 'Правила конфиденциальности',
+      privtext: 'Мы храним только необходимое: электронную почту (только для входа, другим не показывается), имя, класс, короткую информацию о себе, ваши произведения, комментарии и сообщения клубов. Телефон, адрес и фото не запрашиваются. Профили и записи внутри сайта видят только зарегистрированные пользователи. Профиль можно удалить в любой момент в разделе «Профиль». Записи сначала проверяет бот, сомнительные просматривает администратор. По вопросам обращайтесь к руководителю клуба.',
+      verifyt: 'Подтвердите почту', verifyb: 'Подтвердите электронную почту: нажмите на ссылку в письме. Пока почта не подтверждена, нельзя публиковать, комментировать и вступать в клубы.',
+      ive: 'Я подтвердил(а)', resend: 'Отправить письмо ещё раз', sentt: 'Письмо отправлено', sent1: 'Мы отправили письмо для подтверждения на адрес:', sent2: 'Проверьте и папку «Спам». Нажмите на ссылку в письме, затем кнопку «Я подтвердил(а)».',
+      notyet: 'Почта ещё не подтверждена. Нажмите на ссылку в письме и попробуйте снова.', verified_ok: 'Почта подтверждена', resent: 'Письмо отправлено повторно',
+      e_email: 'Неверный адрес электронной почты.', e_weak: 'Пароль должен быть не короче 6 символов.', e_cred: 'Неверная почта или пароль.', e_inuse: 'Эта почта уже зарегистрирована. Используйте вход.',
+      e_net: 'Не удалось подключиться к интернету.', e_gen: 'Произошла ошибка. Попробуйте ещё раз.', e_toomany: 'Слишком много попыток. Повторите через несколько минут.', e_name2: 'Введите имя (не меньше 2 символов).',
+      e_perm: 'Нет доступа. Проверьте, что почта подтверждена.', feedgate: 'Войдите, чтобы смотреть ленту и публиковать произведения.',
+      dbfail: 'Данные не загрузились. Проверьте интернет и обновите страницу.', needsignin: 'Чтобы пользоваться клубами, войдите в систему.',
+      foot: 'ZERDE · клуб юных читателей · некоммерческий проект для школьников.',
+      queue: 'Записи на проверке', adminl: 'Администратор', delacct: 'Удалить мой профиль', delt: 'Удаление профиля',
+      deltext: 'Будут удалены профиль, произведения и членство в клубах. Действие нельзя отменить. Для подтверждения введите пароль.', delyes: 'Удалить', deleted: 'Профиль удалён',
+      opennote: 'Эта книга распространяется по открытой лицензии. Полный текст скоро откроется здесь.', sample2: 'Записей пока нет. Ниже показаны примеры.' },
+    en: { welcome: 'Welcome to ZERDE', loginsub: 'Enter your email and password to sign in.',
+      regsub: 'Create a profile, publish your works and join clubs.', megate: 'Press the button below to create a profile or sign in.',
+      login: 'Sign in', regb: 'Sign up', password: 'Password (at least 6 characters)', forgot: 'Forgot password', noacc: 'No profile yet? Sign up', haveacc: 'Already have a profile? Sign in',
+      sendreset: 'Send link', resetsent: 'If this email is registered, we sent a password reset message.',
+      name: 'Name (a nickname is fine)', email: 'Email (never shown to others)',
+      privnote: 'By signing up you agree to the privacy rules. You can use a nickname instead of your real name.',
+      privacy: 'Privacy', privt: 'Privacy rules',
+      privtext: 'We keep only what is needed: your email (for sign-in only, never shown to others), name, grade, a short bio, your works, comments and club messages. We do not ask for a phone number, address or photo. Profiles and posts inside the site are visible only to registered users. You can delete your profile at any time in the Profile section. Posts are checked by a bot first, and doubtful ones are reviewed by an admin. For questions, contact the club leader.',
+      verifyt: 'Confirm your email', verifyb: 'Confirm your email: click the link in the message. Until it is confirmed you cannot publish, comment or join clubs.',
+      ive: 'I confirmed', resend: 'Resend the message', sentt: 'Message sent', sent1: 'We sent a confirmation message to:', sent2: 'Check the spam folder too. Click the link in the message, then press “I confirmed”.',
+      notyet: 'The email is not confirmed yet. Click the link in the message and try again.', verified_ok: 'Email confirmed', resent: 'Message sent again',
+      e_email: 'The email address is not valid.', e_weak: 'The password must be at least 6 characters.', e_cred: 'Wrong email or password.', e_inuse: 'This email is already registered. Please sign in.',
+      e_net: 'Could not connect to the internet.', e_gen: 'Something went wrong. Please try again.', e_toomany: 'Too many attempts. Try again in a few minutes.', e_name2: 'Enter your name (at least 2 characters).',
+      e_perm: 'Access denied. Check that your email is confirmed.', feedgate: 'Sign in to see the feed and publish your works.',
+      dbfail: 'Data did not load. Check your internet and refresh the page.', needsignin: 'Sign in to use clubs.',
+      foot: 'ZERDE · young readers club · a non-commercial project for school students.',
+      queue: 'Posts waiting for review', adminl: 'Admin', delacct: 'Delete my profile', delt: 'Delete profile',
+      deltext: 'Your profile, works and club memberships will be deleted. This cannot be undone. Enter your password to confirm.', delyes: 'Delete', deleted: 'Profile deleted',
+      opennote: 'This book is shared under an open licence. The full text will open here soon.', sample2: 'No posts yet. Sample posts are shown below.' }
+  };
+  ['kk', 'ru', 'en'].forEach(function (l) { for (var k in TA[l]) T[l][k] = TA[l][k]; });
+
+  var LV = { kk: ['Жаңа оқырман', 'Кітапқұмар', 'Зерделі оқырман', 'Кітап шебері'], ru: ['Новый читатель', 'Книголюб', 'Умный читатель', 'Мастер книги'], en: ['New reader', 'Bookworm', 'Insightful reader', 'Book master'] };
+  var TH = [0, 6, 16, 31];
+  var SEED = [
+    { id: 's1', author: 'Дана', grade: 7, genre: 'poem', title: 'Көктем хаты', text: 'Көктем келді, қар кетті,\nБұлақ сылдыр қағады.\nКөңілім көкке самғады.', likes: 12, sample: 1 },
+    { id: 's2', author: 'Нұрлан', grade: 10, genre: 'novel', title: 'Қала шуы, 1-тарау', text: 'Таңертең трамвай дыбысы терезеден кірді. Арман сабаққа асығып келе жатты, бірақ көшеде бір дауыс оны тоқтатты.', likes: 8, sample: 1 },
+    { id: 's3', author: 'Алина', grade: 8, genre: 'story', title: 'Старый велосипед', text: 'В гараже у дедушки стоял старый велосипед. Летом мы с ним починили цепь, и я впервые доехала до реки.', likes: 15, sample: 1 },
+    { id: 's4', author: 'Tomiris', grade: 9, genre: 'poem', title: 'Night Train', text: 'The window holds a silver moon,\nthe rails are humming one low tune.\nI count the lights that pass us by\nand wish the night would never die.', likes: 6, sample: 1 }
+  ];
+  var BOOKS = [
+    { id: 'b1', t: 'Қара сөздер', a: 'Абай Құнанбайұлы', l: 'kk', g: '8–11', o: 1, d: 'Абайдың өмір, адам және білім туралы ой-толғамдары.' },
+    { id: 'b2', t: 'Қазақ хрестоматиясы', a: 'Ыбырай Алтынсарин', l: 'kk', g: '5–8', o: 1, d: 'Балаларға арналған әңгімелер мен өлеңдер жинағы.' },
+    { id: 'b3', t: 'Абай жолы', a: 'Мұхтар Әуезов', l: 'kk', g: '9–11', o: 0, d: 'Абайдың өмірін баяндайтын роман-эпопея.' },
+    { id: 'b4', t: 'Көшпенділер', a: 'Ілияс Есенберлин', l: 'kk', g: '10–11', o: 0, d: 'Қазақ хандығының тарихы туралы тарихи роман.' },
+    { id: 'b5', t: 'Капитанская дочка', a: 'А. С. Пушкин', l: 'ru', g: '7–9', o: 1, d: 'Повесть о любви и чести во время пугачёвского восстания.' },
+    { id: 'b6', t: 'Преступление и наказание', a: 'Ф. М. Достоевский', l: 'ru', g: '10–11', o: 1, d: 'Роман о вине, совести и выборе человека.' },
+    { id: 'b7', t: 'Ночь перед Рождеством', a: 'Н. В. Гоголь', l: 'ru', g: '5–7', o: 1, d: 'Весёлая повесть о кузнеце Вакуле и чёрте.' },
+    { id: 'b8', t: 'Romeo and Juliet', a: 'William Shakespeare', l: 'en', g: '9–11', o: 1, d: 'A tragedy about two young lovers from feuding families.' },
+    { id: 'b9', t: 'Pride and Prejudice', a: 'Jane Austen', l: 'en', g: '10–11', o: 1, d: 'A classic novel about manners, family and love.' },
+    { id: 'b10', t: 'The Adventures of Tom Sawyer', a: 'Mark Twain', l: 'en', g: '5–8', o: 1, d: 'Adventures of a mischievous boy on the Mississippi.' },
+    { id: 'b11', t: 'Harry Potter and the Philosopher’s Stone', a: 'J. K. Rowling', l: 'en', g: '5–8', o: 0, d: 'A young wizard discovers his magical world.' },
+    { id: 'b12', t: 'The Hound of the Baskervilles', a: 'Arthur Conan Doyle', l: 'en', g: '7–10', o: 1, d: 'Sherlock Holmes investigates a mysterious legend on the moor.' }
+  ];
+  var BAD = ['идиот', 'дурак', 'тупой', 'stupid', 'idiot', 'dumb', 'ақымақ', 'оңбаған'];
+  function t(k) { return (T[S.lang] || T.kk)[k] || k; }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function hue(s) { var n = 0; for (var i = 0; i < s.length; i++) n += s.charCodeAt(i); return n % 4; }
+  function lvl(n) { return n < TH[1] ? 0 : n < TH[2] ? 1 : n < TH[3] ? 2 : 3; }
+  function has(arr, id) { return arr.indexOf(id) > -1; }
+  function flip(arr, id) { var i = arr.indexOf(id); if (i > -1) arr.splice(i, 1); else arr.push(id); }
+  function moderate(x) {
+    var s = x.toLowerCase();
+    for (var i = 0; i < BAD.length; i++) if (s.indexOf(BAD[i]) > -1) return { st: 'rejected', r: 'r_bad' };
+    if (/https?:\/\/|www\.|t\.me\/|\+?\d[\d\s\-()]{8,}\d/.test(s)) return { st: 'review', r: 'r_link' };
+    var letters = x.replace(/[^A-Za-zА-Яа-яӘәҒғҚқҢңӨөҰұҮүҺһІі]/g, '');
+    if (/(.)\1{7,}/.test(s) || (letters.length > 30 && letters === letters.toUpperCase())) return { st: 'review', r: 'r_caps' };
+    return { st: 'published', r: 'r_ok' };
+  }
+
+  var ICON = {
+    like: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.3-9.2C1.5 8.4 3.4 5 6.6 5c2 0 3.6 1.1 5.4 3 1.8-1.9 3.4-3 5.4-3 3.2 0 5.1 3.4 3.9 6.8C19.500 16.400 12 21 12 21z"/></svg>',
+    comment: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.600 7.100L4 20l1-4.600A8 8 0 1 1 21 12z"/></svg>',
+    save: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.500L6 21z"/></svg>'
+  };
+
+  function ico(p) { return '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">' + p + '</svg>'; }
+  var ICO = {
+    feed: ico('<path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/>'),
+    clubs: ico('<circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.800 3-6 7-6s7 2.200 7 6"/><path d="M16 4.600a3.500 3.500 0 0 1 0 6.800"/><path d="M18 14.600c2.400.6 4 2.400 4 5.400"/>'),
+    library: ico('<path d="M3 5c3-1 6-1 9 1v14c-3-2-6-2-9-1z"/><path d="M21 5c-3-1-6-1-9 1v14c3-2 6-2 9-1z"/>'),
+    profile: ico('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.400 3.600-7 8-7s8 2.600 8 7"/>')
+  };
+  /* ---------- Firebase layer ---------- */
+  var firebaseConfig = {
+    apiKey: 'AIzaSyCTEoC1cdnoDiho6lxiWJtRyLGxpuDL9F8',
+    authDomain: 'zerde-club-1d796.firebaseapp.com',
+    projectId: 'zerde-club-1d796',
+    storageBucket: 'zerde-club-1d796.firebasestorage.app',
+    messagingSenderId: '512180580462',
+    appId: '1:512180580462:web:61cc42f149f5d1a7bbf67f'
+  };
+  var FBV = 'https://www.gstatic.com/firebasejs/10.14.1/';
+  var A = null, F = null, auth = null, fs = null, FBFAIL = false;
+  var ME = { ready: false, uid: null, verified: false, admin: false, profile: null, registering: false };
+  var D = null, subs = [];
+  function resetD() {
+    D = { feed: [], feedReady: false, feedErr: false, my: [], review: [], queue: [], us: { q: '', list: null }, comments: {}, csub: {}, pubu: {}, pubp: {} };
+  }
+  resetD();
+  function sub(fn) { subs.push(fn); return fn; }
+  function dd(s) { return s.docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); }); }
+
+  var toastT = null;
+  function toast(msg) {
+    var el = $('#toast'); if (!el) return;
+    el.textContent = msg; el.hidden = false;
+    clearTimeout(toastT); toastT = setTimeout(function () { el.hidden = true; }, 4500);
+  }
+  function onErr(e) { try { console.warn(e && e.code ? e.code : e); } catch (_) {} }
+  function fail(e) { onErr(e); toast(t(e && e.code === 'permission-denied' ? 'e_perm' : 'e_fail')); }
+  function aerr(e) {
+    var c = (e && e.code) || '';
+    if (c === 'auth/email-already-in-use') return 'e_inuse';
+    if (c === 'auth/invalid-email') return 'e_email';
+    if (c === 'auth/weak-password') return 'e_weak';
+    if (c === 'auth/invalid-credential' || c === 'auth/wrong-password' || c === 'auth/user-not-found' || c === 'auth/invalid-login-credentials') return 'e_cred';
+    if (c === 'auth/too-many-requests') return 'e_toomany';
+    if (c === 'auth/network-request-failed') return 'e_net';
+    return 'e_gen';
+  }
+
+  /* db adapter: the club module talks to this (doc/collection/set/update/delete/add/get/onSnapshot/where/orderBy/limit) */
+  function wrapSnap(s) { return { id: s.id, exists: s.exists(), data: function () { return s.data(); } }; }
+  function DocH(path) {
+    var r = F.doc(fs, path);
+    return {
+      set: function (d) { return F.setDoc(r, d); },
+      update: function (d) { return F.updateDoc(r, d); },
+      delete: function () { return F.deleteDoc(r); },
+      get: function () { return F.getDoc(r).then(wrapSnap); },
+      onSnapshot: function (cb, er) { return F.onSnapshot(r, function (s) { cb(wrapSnap(s)); }, er); },
+      collection: function (n) { return ColH(path + '/' + n, []); }
+    };
+  }
+  function ColH(path, cons) {
+    var c = F.collection(fs, path);
+    function q() { return cons.length ? F.query.apply(null, [c].concat(cons)) : c; }
+    return {
+      doc: function (id) { return DocH(path + '/' + id); },
+      add: function (d) { return F.addDoc(c, d); },
+      where: function (f, o, v) { return ColH(path, cons.concat([F.where(f, o, v)])); },
+      orderBy: function (f, dir) { return ColH(path, cons.concat([F.orderBy(f, dir)])); },
+      limit: function (n) { return ColH(path, cons.concat([F.limit(n)])); },
+      onSnapshot: function (cb, er) { return F.onSnapshot(q(), cb, er); },
+      get: function () { return F.getDocs(q()); }
+    };
+  }
+  var DBA = { doc: function (p) { return DocH(p); }, collection: function (n) { return ColH(n, []); } };
+
+  function boot() {
+    Promise.all([import(FBV + 'firebase-app.js'), import(FBV + 'firebase-auth.js'), import(FBV + 'firebase-firestore.js')]).then(function (m) {
+      A = m[1]; F = m[2];
+      var app = m[0].initializeApp(firebaseConfig);
+      auth = A.getAuth(app);
+      try { fs = F.initializeFirestore(app, { localCache: F.persistentLocalCache({ tabManager: F.persistentMultipleTabManager() }) }); }
+      catch (e) { fs = F.getFirestore(app); }
+      A.onAuthStateChanged(auth, onAuth);
+    }).catch(function (e) { onErr(e); FBFAIL = true; ME.ready = true; render(); });
+  }
+
+  function stopAll() {
+    subs.forEach(function (u) { try { u(); } catch (_) {} });
+    subs = [];
+    stopClubs();
+    resetD();
+  }
+
+  function onAuth(u) {
+    var first = !ME.ready;
+    stopAll();
+    ME.ready = true; ME.uid = u ? u.uid : null; ME.verified = !!(u && u.emailVerified); ME.admin = false; ME.profile = null; S.user = null;
+    if (!u) {
+      if (first) ui.modal = { t: 'auth', mode: 'login' };
+      else if (ui.modal && ui.modal.t === 'auth' && ui.modal.mode === 'prof') ui.modal = null;
+      render(); return;
+    }
+    if (ui.modal && ui.modal.t === 'auth' && ui.modal.mode !== 'prof') ui.modal = null;
+    render();
+    var uid = u.uid;
+    F.getDoc(F.doc(fs, 'admins', uid)).then(function (s) { ME.admin = s.exists(); }).catch(function () {}).then(function () {
+      if (ME.uid === uid) startSession();
+    });
+  }
+
+  function startSession() {
+    var uid = ME.uid;
+    sub(F.onSnapshot(F.doc(fs, 'users', uid), function (s) {
+      ME.profile = s.exists() ? s.data() : null;
+      S.user = ME.profile ? { name: ME.profile.name, grade: ME.profile.grade, bio: ME.profile.bio || '' } : null;
+      if (!ME.profile && !ME.registering) ui.modal = { t: 'auth', mode: 'prof' };
+      else if (ME.profile && ui.modal && ui.modal.t === 'auth' && ui.modal.mode === 'prof') ui.modal = null;
+      softRender();
+    }, onErr));
+    sub(F.onSnapshot(F.query(F.collection(fs, 'posts'), F.orderBy('at', 'desc'), F.limit(30)), function (s) {
+      D.feed = dd(s); D.feedReady = true; D.feedErr = false; softRender();
+    }, function (e) { onErr(e); D.feedErr = true; softRender(); }));
+    sub(F.onSnapshot(F.query(F.collection(fs, 'posts'), F.where('uid', '==', uid)), function (s) { D.my = dd(s); softRender(); }, onErr));
+    sub(F.onSnapshot(F.query(F.collection(fs, 'reviewQueue'), F.where('uid', '==', uid)), function (s) { D.review = dd(s); softRender(); }, onErr));
+    if (ME.admin) sub(F.onSnapshot(F.collection(fs, 'reviewQueue'), function (s) { D.queue = dd(s); softRender(); }, onErr));
+    initClubs();
+  }
+
+  function need() {
+    if (!ME.ready || FBFAIL) return false;
+    if (!ME.uid) { ui.aerr = null; ui.ainfo = null; ui.modal = { t: 'auth', mode: 'login' }; render(true); return false; }
+    if (!ME.profile) { ui.modal = { t: 'auth', mode: 'prof' }; render(true); return false; }
+    if (!ME.verified) { ui.aerr = null; ui.modal = { t: 'verify' }; render(true); return false; }
+    return true;
+  }
+  function myRead() { return (ME.profile && ME.profile.read) || []; }
+  function mySaved() { return (ME.profile && ME.profile.saved) || []; }
+
+  function subComments(id) {
+    if (!F || D.csub[id]) return;
+    D.csub[id] = sub(F.onSnapshot(F.query(F.collection(fs, 'posts', id, 'comments'), F.orderBy('at', 'desc'), F.limit(50)), function (s) {
+      D.comments[id] = dd(s).reverse(); softRender();
+    }, onErr));
+  }
+  var usT = null;
+  function searchUsers(q) {
+    clearTimeout(usT);
+    var qq = q.trim().toLowerCase();
+    if (!F || !ME.uid || qq.length < 2) { D.us.list = null; D.us.q = ''; return; }
+    usT = setTimeout(function () {
+      if (D.us.q === qq) return;
+      D.us.q = qq;
+      F.getDocs(F.query(F.collection(fs, 'users'), F.where('nameLower', '>=', qq), F.where('nameLower', '<=', qq + ''), F.limit(10))).then(function (s) {
+        if (D.us.q !== qq) return;
+        D.us.list = s.docs.map(function (d) { return Object.assign({ uid: d.id }, d.data()); }); softRender();
+      }).catch(onErr);
+    }, 350);
+  }
+  function loadPub(uid) {
+    if (!F) return;
+    F.getDoc(F.doc(fs, 'users', uid)).then(function (s) { D.pubu[uid] = s.exists() ? s.data() : { missing: true }; softRender(); }).catch(onErr);
+    F.getDocs(F.query(F.collection(fs, 'posts'), F.where('uid', '==', uid))).then(function (s) {
+      D.pubp[uid] = dd(s).sort(function (a, b) { return (b.at || 0) - (a.at || 0); }); softRender();
+    }).catch(onErr);
+  }
+  function findPost(id) {
+    var all = D.feed.concat(D.my);
+    for (var i = 0; i < all.length; i++) if (all[i].id === id) return all[i];
+    for (var j = 0; j < SEED.length; j++) if (SEED[j].id === id) return SEED[j];
+    return null;
+  }
+
+  /* ---------- views ---------- */
+  function match(s) { return !ui.q || s.toLowerCase().indexOf(ui.q.toLowerCase()) > -1; }
+  function names() { return { kk: 'Қазақша', ru: 'Русский', en: 'English' }; }
+  function gate(msg, act, label) { return '<div class="prof"><p>' + msg + '</p><div><button class="btn" type="button" data-act="' + act + '">' + label + '</button></div></div>'; }
+  function banner() {
+    if (!ME.uid || !ME.profile || ME.verified) return '';
+    return '<div class="res b-warn banner" role="status"><span>' + t('verifyb') + '</span><span class="brow"><button class="btn alt" type="button" data-act="ive">' + t('ive') + '</button><button class="lnk" type="button" data-act="resend">' + t('resend') + '</button></span></div>';
+  }
+  function authorLink(p) {
+    return p.uid ? '<button class="lnk who-n" type="button" data-act="openp" data-id="' + esc(p.uid) + '">' + esc(p.author) + '</button>' : '<b>' + esc(p.author) + '</b>';
+  }
+
+  function postCard(p) {
+    var likes = Array.isArray(p.likes) ? p.likes : [], liked = !!ME.uid && has(likes, ME.uid), saved = has(mySaved(), p.id), cs = D.comments[p.id], open = ui.openC[p.id];
+    var h = '<article class="post"><div class="who"><div class="ava a' + hue(p.author) + '">' + esc(p.author.charAt(0)) + '</div><div>' + authorLink(p) + '<small>' + esc(p.grade) + ' ' + t('gr') + '</small></div>' +
+      '<span class="tag">' + t(p.genre) + '</span>' + (p.sample ? '<span class="tag sm">' + t('sample') + '</span>' : '') + '</div>' +
+      '<h3>' + esc(p.title) + '</h3><p class="body">' + esc(p.text) + '</p>';
+    if (p.sample) return h + '</article>';
+    h += '<div class="acts">' +
+      '<button class="act" type="button" data-act="like" data-id="' + esc(p.id) + '" aria-pressed="' + liked + '">' + ICON.like + likes.length + '<span class="sr"> ' + t('like') + '</span></button>' +
+      '<button class="act" type="button" data-act="tc" data-id="' + esc(p.id) + '" aria-pressed="' + !!open + '">' + ICON.comment + (cs ? cs.length : '') + '<span class="sr"> ' + t('comment') + '</span></button>' +
+      '<button class="act" type="button" data-act="saveP" data-id="' + esc(p.id) + '" aria-pressed="' + saved + '">' + ICON.save + t('save') + '</button></div>';
+    if (open) {
+      h += '<div class="cm">' + (cs || []).map(function (c) { return '<p><b>' + esc(c.name) + '</b>' + esc(c.text) + '</p>'; }).join('') +
+        '<div class="row"><input type="text" id="ci-' + esc(p.id) + '" placeholder="' + esc(t('addc')) + '" maxlength="300"><button class="btn" type="button" data-act="sc" data-id="' + esc(p.id) + '">' + t('send') + '</button></div></div>';
+    }
+    return h + '</article>';
+  }
+
+  function viewFeed() {
+    var head = '<div class="head"><h2>' + t('feed') + '</h2><p class="meta">' + t('fsub') + '</p></div>';
+    if (FBFAIL || D.feedErr) return head + '<p class="empty">' + t('dbfail') + '</p>';
+    if (!ME.ready) return head + '<p class="empty">…</p>';
+    if (!ME.uid) return head + gate(t('feedgate'), 'openreg', t('login'));
+    if (!D.feedReady) return head + '<p class="empty">…</p>';
+    var g = ['all', 'poem', 'story', 'novel'];
+    var useSample = !D.feed.length;
+    var list = (useSample ? SEED : D.feed).filter(function (p) { return (ui.filter === 'all' || p.genre === ui.filter) && match(p.title + ' ' + p.text + ' ' + p.author); });
+    return head + '<div class="chips">' +
+      g.map(function (k) { return '<button class="chip" type="button" data-act="filter" data-id="' + k + '" aria-pressed="' + (ui.filter === k) + '">' + t(k) + '</button>'; }).join('') + '</div>' +
+      (useSample ? '<p class="meta" style="margin-bottom:14px">' + t('sample2') + '</p>' : '') +
+      (list.length ? list.map(postCard).join('') : '<p class="empty">' + t('nof') + '</p>');
+  }
+
+  function viewLib() {
+    var ls = ['all', 'kk', 'ru', 'en'], nm = names(); nm.all = t('langall');
+    var rd = myRead();
+    var list = BOOKS.filter(function (b) { return (ui.libLang === 'all' || b.l === ui.libLang) && match(b.t + ' ' + b.a); });
+    return '<div class="head"><h2>' + t('ltop') + '</h2><p class="meta">' + t('lsub') + '</p></div><div class="chips">' +
+      ls.map(function (k) { return '<button class="chip" type="button" data-act="libLang" data-id="' + k + '" aria-pressed="' + (ui.libLang === k) + '">' + nm[k] + '</button>'; }).join('') + '</div>' +
+      (list.length ? '<div class="grid">' + list.map(function (b) {
+        var done = has(rd, b.id);
+        return '<div class="book"><div class="cover c' + hue(b.id + b.t) + '">' + esc(b.t) + '</div><div><b>' + esc(b.a) + '</b><br><span class="pill-lang">' + nm[b.l] + ' · ' + b.g + ' ' + t('gr') + '</span></div>' +
+          '<p class="d">' + esc(b.d) + '</p><div><span class="badge ' + (b.o ? 'b-ok' : 'b-warn') + '">' + (b.o ? t('open') : t('cardonly')) + '</span></div>' +
+          '<div class="brow"><button class="btn alt" type="button" data-act="book" data-id="' + b.id + '">' + (b.o ? t('rd') : t('info')) + '</button>' +
+          '<button class="btn ' + (done ? 'gold' : 'alt') + '" type="button" data-act="mark" data-id="' + b.id + '" aria-pressed="' + done + '">' + (done ? t('unmark') : t('mark')) + '</button></div></div>';
+      }).join('') + '</div>' : '<p class="empty">' + t('nof') + '</p>');
+  }
+
+  function levelBox(n) {
+    var L = lvl(n), nxt = TH[L + 1], pct = nxt ? Math.round((n - TH[L]) / (nxt - TH[L]) * 100) : 100;
+    return '<div><span class="lvl">' + t('level') + ': ' + LV[S.lang][L] + '</span></div><div class="meter" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + pct + '%"></i></div>' +
+      '<p class="meta">' + (nxt ? t('left') + ': ' + (nxt - n) + ' ' + t('books') : t('maxl')) + '</p>';
+  }
+
+  function viewMe() {
+    var head0 = '<div class="head"><h2>' + t('me') + '</h2></div>';
+    if (FBFAIL) return head0 + '<p class="empty">' + t('dbfail') + '</p>';
+    if (!ME.ready) return head0 + '<p class="empty">…</p>';
+    if (!ME.uid || !ME.profile) return head0 + gate(t('megate'), 'openreg', t('login'));
+    var u = ME.profile, n = myRead().length;
+    var mine = D.my.map(function (p) { return Object.assign({ col: 'posts' }, p); }).concat(D.review.map(function (p) { return Object.assign({ col: 'reviewQueue' }, p); }))
+      .sort(function (a, b) { return (b.at || 0) - (a.at || 0); });
+    var res = '';
+    if (ui.last) res = '<p class="res ' + (ui.last.st === 'published' ? 'b-ok' : ui.last.st === 'review' ? 'b-warn' : 'b-bad') + '"><b>' + t('bot') + ':</b> ' + t(ui.last.r) + '</p>';
+    var h = '<div class="head"><h2>' + t('me') + '</h2><button class="icon-btn" type="button" data-act="logout">' + t('logout') + '</button></div>' +
+      '<section class="prof"><div class="top2"><div class="ava a' + hue(u.name) + '">' + esc(u.name.charAt(0)) + '</div><div><h3>' + esc(u.name) + '</h3><p class="meta">' + esc(u.grade) + ' ' + t('gr') + ' · ' + n + ' ' + t('readn') + (ME.admin ? ' · ' + t('adminl') : '') + '</p></div></div>' +
+      (u.bio ? '<p>' + esc(u.bio) + '</p>' : '') + levelBox(n) + '</section>';
+    if (ME.admin && D.queue.length) {
+      h += '<div class="head"><h3>' + t('queue') + ' · ' + D.queue.length + '</h3></div>' + D.queue.map(function (p) {
+        return '<article class="post"><div class="who"><b>' + esc(p.author) + '</b><span class="tag">' + t(p.genre) + '</span></div><h3>' + esc(p.title) + '</h3><p class="body">' + esc(p.text) + '</p>' +
+          '<p class="meta sub">' + t(p.reason || 'r_link') + '</p><div class="brow sub"><button class="btn" type="button" data-act="approveQ" data-id="' + esc(p.id) + '">' + t('approve') + '</button><button class="btn alt" type="button" data-act="rejectQ" data-id="' + esc(p.id) + '">' + t('reject') + '</button></div></article>';
+      }).join('');
+    }
+    h += '<section class="form"><h3>' + t('newwork') + '</h3><div class="f2"><label for="wt">' + t('title') + '<input type="text" id="wt" maxlength="80"></label>' +
+      '<label for="wg">' + t('genre') + '<select id="wg"><option value="poem">' + t('poem') + '</option><option value="story">' + t('story') + '</option><option value="novel">' + t('novel') + '</option></select></label></div>' +
+      '<label for="wx">' + t('text') + '<textarea id="wx" maxlength="6000"></textarea></label>' + res +
+      '<div><button class="btn" type="button" data-act="publish">' + t('publish') + '</button></div></section>' +
+      '<div class="head"><h2>' + t('mywork') + '</h2></div>' +
+      (mine.length ? mine.map(function (p) {
+        return '<article class="post"><div class="who"><b>' + esc(p.title) + '</b><span class="tag">' + t(p.genre) + '</span><span class="badge ' + (p.col === 'posts' ? 'b-ok' : 'b-warn') + '">' + t(p.col === 'posts' ? 'st_published' : 'st_review') + '</span></div><p class="body">' + esc(p.text) + '</p>' +
+          '<div class="acts"><button class="act" type="button" data-act="del" data-id="' + esc(p.id) + '" data-col="' + p.col + '">' + t('del') + '</button></div></article>';
+      }).join('') : '<p class="empty">' + t('none') + '</p>') +
+      '<div class="head" style="margin-top:28px"><button class="lnk" type="button" data-act="delacct">' + t('delacct') + '</button></div>';
+    return h;
+  }
+
+  function fld(id, label, type, extra) {
+    return '<label class="form" style="border:0;padding:0" for="' + id + '">' + label + '<input type="' + type + '" id="' + id + '" ' + (extra || '') + '></label>';
+  }
+  function gradeSel() { var gs = ''; for (var g = 5; g <= 11; g++) gs += '<option value="' + g + '">' + g + '</option>'; return '<label class="form" style="border:0;padding:0" for="rg">' + t('grade') + '<select id="rg">' + gs + '</select></label>'; }
+  function wrap(inner) { return '<div class="back"><div class="card" role="dialog" aria-modal="true" aria-labelledby="mt">' + inner + '</div></div>'; }
+
+  function viewModal() {
+    var m = ui.modal;
+    if (!m) return '';
+    var err = ui.aerr ? '<p class="res b-bad" role="alert">' + t(ui.aerr) + '</p>' : '';
+    var info = ui.ainfo ? '<p class="res b-ok" role="status">' + t(ui.ainfo) + '</p>' : '';
+    var busy = ui.busy ? ' disabled' : '';
+    if (m.t === 'auth' && m.mode === 'login') {
+      return wrap('<h3 id="mt">' + t('welcome') + '</h3><p class="meta">' + t('loginsub') + '</p>' +
+        fld('le', t('email'), 'email', 'autocomplete="email" maxlength="80"') + fld('lp', t('password'), 'password', 'autocomplete="current-password" maxlength="60"') + err + info +
+        '<div class="brow"><button class="btn" type="button" data-act="dologin"' + busy + '>' + t('login') + '</button><button class="btn alt" type="button" data-act="close">' + t('guest') + '</button></div>' +
+        '<div class="brow"><button class="lnk" type="button" data-act="amode" data-id="reg">' + t('noacc') + '</button><button class="lnk" type="button" data-act="amode" data-id="reset">' + t('forgot') + '</button></div>');
+    }
+    if (m.t === 'auth' && m.mode === 'reg') {
+      return wrap('<h3 id="mt">' + t('regb') + '</h3><p class="meta">' + t('regsub') + '</p>' +
+        fld('rn', t('name'), 'text', 'maxlength="60" autocomplete="nickname"') + fld('re', t('email'), 'email', 'autocomplete="email" maxlength="80"') +
+        fld('rp', t('password'), 'password', 'autocomplete="new-password" maxlength="60"') + gradeSel() + fld('rb', t('bio'), 'text', 'maxlength="140"') +
+        '<p class="meta">' + t('privnote') + ' <button class="lnk" type="button" data-act="privacy">' + t('privacy') + '</button></p>' + err +
+        '<div class="brow"><button class="btn" type="button" data-act="doreg"' + busy + '>' + t('regb') + '</button><button class="btn alt" type="button" data-act="close">' + t('guest') + '</button></div>' +
+        '<div class="brow"><button class="lnk" type="button" data-act="amode" data-id="login">' + t('haveacc') + '</button></div>');
+    }
+    if (m.t === 'auth' && m.mode === 'reset') {
+      return wrap('<h3 id="mt">' + t('forgot') + '</h3>' + fld('le', t('email'), 'email', 'autocomplete="email" maxlength="80"') + err + info +
+        '<div class="brow"><button class="btn" type="button" data-act="doreset"' + busy + '>' + t('sendreset') + '</button><button class="btn alt" type="button" data-act="amode" data-id="login">' + t('back') + '</button></div>');
+    }
+    if (m.t === 'auth' && m.mode === 'prof') {
+      return wrap('<h3 id="mt">' + t('welcome') + '</h3><p class="meta">' + t('regsub') + '</p>' +
+        fld('rn', t('name'), 'text', 'maxlength="60" autocomplete="nickname"') + gradeSel() + fld('rb', t('bio'), 'text', 'maxlength="140"') + err +
+        '<div class="brow"><button class="btn" type="button" data-act="doprof"' + busy + '>' + t('start') + '</button><button class="btn alt" type="button" data-act="logout">' + t('logout') + '</button></div>');
+    }
+    if (m.t === 'verify') {
+      return wrap('<h3 id="mt">' + t('verifyt') + '</h3><p>' + t('verifyb') + '</p>' + err +
+        '<div class="brow"><button class="btn" type="button" data-act="ive">' + t('ive') + '</button><button class="btn alt" type="button" data-act="resend">' + t('resend') + '</button><button class="btn alt" type="button" data-act="close">' + t('close') + '</button></div>');
+    }
+    if (m.t === 'sent') {
+      return wrap('<h3 id="mt">' + t('sentt') + '</h3><p>' + t('sent1') + '</p><p><b>' + esc(ui.sentTo || '') + '</b></p><p class="meta">' + t('sent2') + '</p>' + err +
+        '<div class="brow"><button class="btn" type="button" data-act="ive">' + t('ive') + '</button><button class="btn alt" type="button" data-act="resend">' + t('resend') + '</button><button class="btn alt" type="button" data-act="close">' + t('close') + '</button></div>');
+    }
+    if (m.t === 'privacy') {
+      return wrap('<h3 id="mt">' + t('privt') + '</h3><p>' + t('privtext') + '</p><div class="brow"><button class="btn" type="button" data-act="close">' + t('close') + '</button></div>');
+    }
+    if (m.t === 'delacct') {
+      return wrap('<h3 id="mt">' + t('delt') + '</h3><p>' + t('deltext') + '</p>' + fld('dp', t('password'), 'password', 'autocomplete="current-password" maxlength="60"') + err +
+        '<div class="brow"><button class="btn" type="button" data-act="delyes"' + busy + '>' + t('delyes') + '</button><button class="btn alt" type="button" data-act="close">' + t('cancel') + '</button></div>');
+    }
+    var b = BOOKS.filter(function (x) { return x.id === m.id; })[0];
+    if (!b) return '';
+    return wrap('<h3 id="mt">' + esc(b.t) + '</h3><p class="meta">' + esc(b.a) + '</p><p>' + esc(b.d) + '</p>' +
+      '<p class="res ' + (b.o ? 'b-ok' : 'b-warn') + '">' + (b.o ? t('opennote') : t('cardnote')) + '</p><div class="brow"><button class="btn" type="button" data-act="close">' + t('close') + '</button></div>');
+  }
+
+  function viewSearch() {
+    var q = ui.q.trim(), nm = names();
+    var h = '<div class="head"><h2>' + t('sres') + '</h2><p class="meta">«' + esc(q) + '»</p></div>';
+    var ps = (D.us.list || []).filter(function (p) { return p.uid !== ME.uid || true; });
+    var bs = BOOKS.filter(function (b) { return has2(b.t + ' ' + b.a, q); });
+    var ws = D.feed.filter(function (p) { return has2(p.title, q); });
+    h += '<div class="head"><h3>' + ICO.profile + t('sp') + (ME.uid ? ' · ' + ps.length : '') + '</h3></div>';
+    if (!ME.uid) h += '<p class="empty">' + t('feedgate') + '</p>';
+    else h += ps.length ? '<div class="grid">' + ps.map(function (p) {
+      return '<button class="book" type="button" data-act="openp" data-id="' + esc(p.uid) + '" style="text-align:left"><div class="who" style="margin:0"><div class="ava a' + hue(p.name) + '">' + esc(p.name.charAt(0)) + '</div><div><b>' + esc(p.name) + '</b><small>' + esc(p.grade) + ' ' + t('gr') + '</small></div></div></button>';
+    }).join('') + '</div>' : '<p class="empty">' + (q.length < 2 || D.us.list === null ? '…' : t('nof')) + '</p>';
+    h += '<div class="head" style="margin-top:28px"><h3>' + ICO.library + t('sb') + ' · ' + bs.length + '</h3></div>';
+    h += bs.length ? '<div class="grid">' + bs.map(function (b) {
+      return '<div class="book"><div><b>' + esc(b.t) + '</b><br><span class="pill-lang">' + esc(b.a) + ' · ' + nm[b.l] + '</span></div><div><span class="badge ' + (b.o ? 'b-ok' : 'b-warn') + '">' + (b.o ? t('open') : t('cardonly')) + '</span></div>' +
+        '<div class="brow"><button class="btn alt" type="button" data-act="book" data-id="' + b.id + '">' + (b.o ? t('rd') : t('info')) + '</button></div></div>';
+    }).join('') + '</div>' : '<p class="empty">' + t('nof') + '</p>';
+    h += '<div class="head" style="margin-top:28px"><h3>' + ICO.feed + t('sw') + (ME.uid ? ' · ' + ws.length : '') + '</h3></div>';
+    h += !ME.uid ? '<p class="empty">' + t('feedgate') + '</p>' : ws.length ? ws.map(postCard).join('') : '<p class="empty">' + t('nof') + '</p>';
+    return h;
+  }
+  function has2(s, q) { return s.toLowerCase().indexOf(q.toLowerCase()) > -1; }
+
+  function viewPublic() {
+    var u = D.pubu[ui.pv];
+    if (u === undefined || u === null) return '<p class="empty">…</p>';
+    if (u.missing) { ui.pv = null; return viewFeed(); }
+    var ws = D.pubp[ui.pv] || [], n = (u.read || []).length;
+    return '<div class="head"><button class="icon-btn" type="button" data-act="back">← ' + t('back') + '</button></div>' +
+      '<section class="prof"><div class="top2"><div class="ava a' + hue(u.name) + '">' + esc(u.name.charAt(0)) + '</div><div><h3>' + esc(u.name) + '</h3><p class="meta">' + esc(u.grade) + ' ' + t('gr') + ' · ' + n + ' ' + t('readn') + '</p></div></div>' +
+      (u.bio ? '<p>' + esc(u.bio) + '</p>' : '') + levelBox(n) + '</section>' +
+      '<div class="head"><h2>' + t('pubw') + '</h2></div>' + (ws.length ? ws.map(postCard).join('') : '<p class="empty">' + t('none') + '</p>');
+  }
+
+  function route() { var h = location.hash.replace('#', ''); return h === 'library' || h === 'profile' || h === 'clubs' ? h : 'feed'; }
+
+  /* keep typed text when a background update re-renders the page */
+  function snapInputs() {
+    var s = { v: {}, f: null, sel: null };
+    var els = document.querySelectorAll('#view input[id], #view textarea[id], #view select[id], #modal input[id], #modal textarea[id], #modal select[id]');
+    for (var i = 0; i < els.length; i++) if (els[i].type !== 'file') s.v[els[i].id] = els[i].value;
+    var a = document.activeElement;
+    if (a && a.id && Object.prototype.hasOwnProperty.call(s.v, a.id)) { s.f = a.id; try { s.sel = [a.selectionStart, a.selectionEnd]; } catch (_) {} }
+    return s;
+  }
+  function restoreInputs(s) {
+    for (var id in s.v) { var el = document.getElementById(id); if (el && el.type !== 'file') el.value = s.v[id]; }
+    if (s.f) { var f = document.getElementById(s.f); if (f) { f.focus(); try { if (s.sel && s.sel[0] != null) f.setSelectionRange(s.sel[0], s.sel[1]); } catch (_) {} } }
+  }
+
+  function render(keep) {
+    var r = route(), snap = keep ? snapInputs() : null;
+    document.documentElement.lang = S.lang;
+    $('#lang').value = S.lang;
+    $('#q').placeholder = t('search') + '…';
+    $('#q').setAttribute('aria-label', t('search'));
+    $('#theme').innerHTML = ico('<path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/>');
+    $('#theme').setAttribute('aria-label', t('themeb'));
+    $('#theme').title = t('themeb');
+    $('#foot').innerHTML = esc(t('foot')) + ' <button class="lnk" type="button" data-act="privacy">' + t('privacy') + '</button>';
+    var tabs = [['feed', t('feed')], ['library', t('lib')], ['clubs', t('clubs')], ['profile', t('me')]];
+    dirty = false;
+    $('#nav').innerHTML = tabs.map(function (x) { return '<button class="tab" type="button" data-act="nav" data-id="' + x[0] + '"' + (x[0] === r && !ui.q.trim() ? ' aria-current="page"' : '') + '>' + ICO[x[0]] + '<span>' + x[1] + '</span></button>'; }).join('');
+    $('#view').innerHTML = banner() + (ui.q.trim() ? viewSearch() : ui.pv ? viewPublic() : r === 'clubs' ? viewClubs() : r === 'library' ? viewLib() : r === 'profile' ? viewMe() : viewFeed());
+    $('#modal').innerHTML = viewModal();
+    if (snap) restoreInputs(snap);
+    afterRender();
+    if (S.theme) document.documentElement.setAttribute('data-theme', S.theme);
+  }
+  function softRender() { render(true); }
+  function val(id) { var e = document.getElementById(id); return e ? e.value : ''; }
+  function rid() { return 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+  function openAuth(mode) { ui.aerr = null; ui.ainfo = null; ui.busy = false; ui.modal = { t: 'auth', mode: mode }; }
+  function okEmail(s) { return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(s); }
+  function gradeOk(g) { return /^(5|6|7|8|9|10|11)$/.test(String(g)); }
+
+  function saveProfile(nm, gr, bio) {
+    var n2 = nm.slice(0, 60);
+    return F.setDoc(F.doc(fs, 'users', ME.uid), { name: n2, nameLower: n2.toLowerCase(), grade: String(gr), bio: bio.slice(0, 140), read: [], saved: [], at: Date.now() });
+  }
+
+  function doDelete(pw) {
+    var u = auth.currentUser;
+    if (!u || !u.email) return;
+    ui.busy = true; ui.aerr = null; render(true);
+    var uid = u.uid;
+    A.reauthenticateWithCredential(u, A.EmailAuthProvider.credential(u.email, pw)).then(function () {
+      var jobs = [];
+      D.my.forEach(function (p) { jobs.push(F.deleteDoc(F.doc(fs, 'posts', p.id))); });
+      D.review.forEach(function (p) { jobs.push(F.deleteDoc(F.doc(fs, 'reviewQueue', p.id))); });
+      DBX.members.filter(function (m) { return m.uid === uid; }).forEach(function (m) { jobs.push(F.deleteDoc(F.doc(fs, 'members', m.clubId + '__' + uid))); });
+      return Promise.all(jobs);
+    }).then(function () { return F.deleteDoc(F.doc(fs, 'users', uid)); })
+      .then(function () { return A.deleteUser(u); })
+      .then(function () { ui.busy = false; ui.modal = null; toast(t('deleted')); render(); })
+      .catch(function (err) { ui.busy = false; ui.aerr = aerr(err); render(true); });
+  }
+
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest('[data-act]');
+    if (!el) return;
+    var a = el.dataset.act, id = el.dataset.id;
+    if (a.indexOf('c_') === 0) return;
+    if (a === 'nav') { ui.club = null; ui.cform = false; ui.notice = null; ui.pv = null; ui.q = ''; $('#q').value = ''; if (location.hash === '#' + id) render(); else location.hash = '#' + id; return; }
+    if (a === 'openp') {
+      if (id === ME.uid) { ui.pv = null; ui.q = ''; $('#q').value = ''; if (location.hash === '#profile') render(); else location.hash = '#profile'; return; }
+      ui.pv = id; ui.q = ''; $('#q').value = ''; loadPub(id); window.scrollTo(0, 0);
+    }
+    else if (a === 'back') ui.pv = null;
+    else if (a === 'filter') ui.filter = id;
+    else if (a === 'libLang') ui.libLang = id;
+    else if (a === 'tc') { ui.openC[id] = !ui.openC[id]; if (ui.openC[id]) subComments(id); }
+    else if (a === 'book') ui.modal = { t: 'book', id: id };
+    else if (a === 'close') { ui.modal = null; ui.aerr = null; ui.ainfo = null; }
+    else if (a === 'openreg') openAuth('login');
+    else if (a === 'amode') openAuth(id);
+    else if (a === 'privacy') ui.modal = { t: 'privacy' };
+    else if (a === 'delacct') { ui.aerr = null; ui.busy = false; ui.modal = { t: 'delacct' }; }
+    else if (a === 'delyes') { if (!val('dp')) { ui.aerr = 'e_cred'; return render(true); } doDelete(val('dp')); return; }
+    else if (a === 'dologin') {
+      var le = val('le').trim(), lp = val('lp');
+      if (!okEmail(le) || !lp) { ui.aerr = 'e_cred'; return render(true); }
+      ui.busy = true; ui.aerr = null; render(true);
+      A.signInWithEmailAndPassword(auth, le, lp).then(function () { ui.busy = false; ui.modal = null; render(); })
+        .catch(function (err) { ui.busy = false; ui.aerr = aerr(err); render(true); });
+      return;
+    }
+    else if (a === 'doreset') {
+      var re0 = val('le').trim();
+      if (!okEmail(re0)) { ui.aerr = 'e_email'; ui.ainfo = null; return render(true); }
+      ui.busy = true; ui.aerr = null; ui.ainfo = null; render(true);
+      A.sendPasswordResetEmail(auth, re0).then(function () { ui.busy = false; ui.ainfo = 'resetsent'; render(true); })
+        .catch(function (err) { ui.busy = false; ui.aerr = aerr(err); render(true); });
+      return;
+    }
+    else if (a === 'doreg') {
+      var nm = val('rn').trim(), em = val('re').trim(), pw = val('rp'), gr = val('rg'), bio = val('rb').trim();
+      if (nm.length < 2) { ui.aerr = 'e_name2'; return render(true); }
+      if (!okEmail(em)) { ui.aerr = 'e_email'; return render(true); }
+      if (pw.length < 6) { ui.aerr = 'e_weak'; return render(true); }
+      if (!gradeOk(gr)) gr = '5';
+      if (moderate(nm + ' ' + bio).st !== 'published') { ui.aerr = 'r_bad'; return render(true); }
+      ui.busy = true; ui.aerr = null; ME.registering = true; render(true);
+      A.createUserWithEmailAndPassword(auth, em, pw).then(function (cred) {
+        var u = cred.user;
+        return saveProfile(nm, gr, bio).then(function () { return A.sendEmailVerification(u).catch(onErr); }).then(function () { ui.sentTo = em; ui.modal = { t: 'sent' }; });
+      }).catch(function (err) { ui.aerr = aerr(err); }).then(function () {
+        ME.registering = false; ui.busy = false;
+        if (ME.uid && !ME.profile && !(ui.modal && ui.modal.t === 'sent')) ui.modal = { t: 'auth', mode: 'prof' };
+        render(true);
+      });
+      return;
+    }
+    else if (a === 'doprof') {
+      var pn = val('rn').trim(), pg = val('rg'), pb = val('rb').trim();
+      if (pn.length < 2) { ui.aerr = 'e_name2'; return render(true); }
+      if (moderate(pn + ' ' + pb).st !== 'published') { ui.aerr = 'r_bad'; return render(true); }
+      if (!gradeOk(pg)) pg = '5';
+      ui.busy = true; ui.aerr = null; render(true);
+      saveProfile(pn, pg, pb).then(function () { ui.busy = false; ui.modal = null; render(); }).catch(function (err) { ui.busy = false; ui.aerr = aerr(err); render(true); });
+      return;
+    }
+    else if (a === 'resend') {
+      var cu = auth && auth.currentUser; if (!cu) return;
+      A.sendEmailVerification(cu).then(function () { toast(t('resent')); }).catch(function (err) { toast(t(aerr(err))); });
+      return;
+    }
+    else if (a === 'ive') {
+      var cu2 = auth && auth.currentUser; if (!cu2) return;
+      cu2.reload().then(function () { return cu2.getIdToken(true); }).then(function () {
+        ME.verified = !!cu2.emailVerified;
+        if (ME.verified) { ui.modal = null; ui.aerr = null; toast(t('verified_ok')); ensureLeader(); }
+        else { ui.aerr = 'notyet'; toast(t('notyet')); }
+        render(true);
+      }).catch(function (err) { toast(t(aerr(err))); });
+      return;
+    }
+    else if (a === 'like') {
+      if (!need()) return;
+      var lp2 = findPost(id); if (!lp2 || lp2.sample) return;
+      var lk = has(lp2.likes || [], ME.uid);
+      F.updateDoc(F.doc(fs, 'posts', id), { likes: lk ? F.arrayRemove(ME.uid) : F.arrayUnion(ME.uid) }).catch(fail);
+      return;
+    }
+    else if (a === 'saveP') {
+      if (!need()) return;
+      F.updateDoc(F.doc(fs, 'users', ME.uid), { saved: has(mySaved(), id) ? F.arrayRemove(id) : F.arrayUnion(id) }).catch(fail);
+      return;
+    }
+    else if (a === 'mark') {
+      if (!need()) return;
+      F.updateDoc(F.doc(fs, 'users', ME.uid), { read: has(myRead(), id) ? F.arrayRemove(id) : F.arrayUnion(id) }).catch(fail);
+      return;
+    }
+    else if (a === 'sc') {
+      if (!need()) return;
+      var inp = document.getElementById('ci-' + id), c = inp ? inp.value.trim() : '';
+      if (!c) return;
+      var cm = moderate(c);
+      if (cm.st !== 'published') { inp.value = ''; inp.placeholder = t(cm.r); return; }
+      inp.value = '';
+      F.addDoc(F.collection(fs, 'posts', id, 'comments'), { uid: ME.uid, name: S.user.name, text: c.slice(0, 300), at: Date.now() }).catch(fail);
+      return;
+    }
+    else if (a === 'logout') { ui.last = null; ui.modal = null; if (auth) A.signOut(auth).catch(onErr); return; }
+    else if (a === 'del') {
+      var col = el.dataset.col === 'reviewQueue' ? 'reviewQueue' : 'posts';
+      F.deleteDoc(F.doc(fs, col, id)).catch(fail); return;
+    }
+    else if (a === 'approveQ' || a === 'rejectQ') {
+      if (!ME.admin) return;
+      var it = D.queue.filter(function (p) { return p.id === id; })[0]; if (!it) return;
+      if (a === 'rejectQ') { F.deleteDoc(F.doc(fs, 'reviewQueue', id)).catch(fail); return; }
+      var np = { uid: it.uid, author: it.author, grade: it.grade, genre: it.genre, title: it.title, text: it.text, likes: [], at: it.at, status: 'published' };
+      F.setDoc(F.doc(fs, 'posts', id), np).then(function () { return F.deleteDoc(F.doc(fs, 'reviewQueue', id)); }).catch(fail);
+      return;
+    }
+    else if (a === 'publish') {
+      if (!need()) return;
+      var ti = val('wt').trim(), tx = val('wx').trim(), keep = true;
+      if (!ti) ui.last = { st: 'rejected', r: 'r_title' };
+      else if (tx.length < 20) ui.last = { st: 'rejected', r: 'r_short' };
+      else {
+        var m = moderate(ti + ' ' + tx);
+        ui.last = m;
+        var gn = val('wg'); if (['poem', 'story', 'novel'].indexOf(gn) < 0) gn = 'poem';
+        var pid = rid();
+        var base = { uid: ME.uid, author: S.user.name, grade: String(S.user.grade), genre: gn, title: ti.slice(0, 80), text: tx.slice(0, 6000), likes: [], at: Date.now() };
+        if (m.st === 'published') { keep = false; F.setDoc(F.doc(fs, 'posts', pid), Object.assign(base, { status: 'published' })).catch(function (err) { ui.last = { st: 'rejected', r: 'e_fail' }; fail(err); render(true); }); }
+        else if (m.st === 'review') { keep = false; F.setDoc(F.doc(fs, 'reviewQueue', pid), Object.assign(base, { status: 'review', reason: m.r })).catch(function (err) { ui.last = { st: 'rejected', r: 'e_fail' }; fail(err); render(true); }); }
+      }
+      return render(keep);
+    }
+    render();
+  });
+
+  $('#q').addEventListener('input', function (e) { ui.q = e.target.value; if (ui.q.trim()) { ui.pv = null; searchUsers(ui.q); } render(); });
+  $('#lang').addEventListener('change', function (e) { S.lang = e.target.value; persist(); render(true); });
+  $('#theme').addEventListener('click', function () {
+    var cur = document.documentElement.getAttribute('data-theme') || (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    S.theme = cur === 'dark' ? 'light' : 'dark'; persist(); render(true);
+  });
+
+    /* ---------- Clubs: shared store (db capability) ---------- */
+  var dirty = false;
+  var DBX = { ready: false, err: false, db: null, uid: null, owner: false, clubs: {}, dec: {}, members: [], cdata: {}, myReq: [], reqs: [], chat: [], chatId: null, unsub: null };
+  var LNAMES = { kk: 'Қазақша', ru: 'Русский', en: 'English' };
+  var STYPES = ['quiz', 'debate', 'disc', 'other'];
+  var ens = {};
+
+  function inView(el) { return !!(el && el.closest && el.closest('#view')); }
+  function smap(snap) { var m = {}; snap.docs.forEach(function (d) { m[d.id] = d.data(); }); return m; }
+  function p2(n) { return ('0' + n).slice(-2); }
+  function fmt(iso) {
+    if (!iso) return t('tbd');
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return t('tbd');
+    return p2(d.getDate()) + '.' + p2(d.getMonth() + 1) + '.' + d.getFullYear() + ', ' + p2(d.getHours()) + ':' + p2(d.getMinutes());
+  }
+  function fmtD(iso) {
+    if (!iso) return '';
+    var d = new Date(iso + 'T00:00');
+    if (isNaN(d.getTime())) return '';
+    return p2(d.getDate()) + '.' + p2(d.getMonth() + 1) + '.' + d.getFullYear();
+  }
+  function safeImg(u) { return typeof u === 'string' && u.length < 40000 && /^data:image\/(jpeg|png);base64,[A-Za-z0-9+\/=]+$/.test(u) ? u : ''; }
+  function cav(c, big) {
+    var im = safeImg(c.avatar), cls = 'cav' + (big ? ' lg' : '');
+    if (im) return '<img class="' + cls + '" alt="" src="' + im + '">';
+    var nm = String(c.name || '?');
+    return '<div class="' + cls + ' a' + hue(nm) + '">' + esc(nm.charAt(0).toUpperCase()) + '</div>';
+  }
+  function clubsArr() {
+    return Object.keys(DBX.clubs).map(function (id) { return Object.assign({ id: id }, DBX.clubs[id]); }).sort(function (a, b) { return (b.at || 0) - (a.at || 0); });
+  }
+  function membersOf(id) { return DBX.members.filter(function (m) { return m.clubId === id; }); }
+  function isMem(id) { return !!DBX.uid && membersOf(id).some(function (m) { return m.uid === DBX.uid; }); }
+  function canManage(c) { return DBX.owner || (!!DBX.uid && c.leaderId === DBX.uid); }
+  function joinClub(id) { return DBX.db.doc('members/' + id + '__' + DBX.uid).set({ clubId: id, uid: DBX.uid, name: S.user.name, at: Date.now() }); }
+  function ensureLeader() {
+    if (!DBX.uid || !S.user || !DBX.ready || !ME.verified) return;
+    clubsArr().forEach(function (c) {
+      if (c.leaderId === DBX.uid && !isMem(c.id) && !ens[c.id]) { ens[c.id] = 1; joinClub(c.id).catch(fail); }
+    });
+  }
+
+  function initClubs() {
+    DBX.db = DBA; DBX.uid = ME.uid; DBX.owner = ME.admin; DBX.err = false; DBX.ready = true;
+    var db = DBA, uid = ME.uid;
+    function bad(e) { onErr(e); DBX.err = true; softRender(); }
+    sub(db.collection('clubs').onSnapshot(function (s) { DBX.clubs = smap(s); ensureLeader(); softRender(); }, bad));
+    sub((DBX.owner ? db.collection('decisions') : db.collection('decisions').where('uid', '==', uid)).onSnapshot(function (s) { DBX.dec = smap(s); softRender(); }, onErr));
+    sub(db.collection('members').onSnapshot(function (s) { DBX.members = s.docs.map(function (d) { return d.data(); }); ensureLeader(); softRender(); }, onErr));
+    sub(db.collection('clubData').onSnapshot(function (s) { DBX.cdata = smap(s); softRender(); }, onErr));
+    sub(db.doc('clubRequests/' + uid).onSnapshot(function (s) { DBX.myReq = s.exists ? (s.data().items || []) : []; softRender(); }, onErr));
+    if (DBX.owner) sub(db.collection('clubRequests').onSnapshot(function (s) {
+      DBX.reqs = [];
+      s.docs.forEach(function (d) { (d.data().items || []).forEach(function (it) { DBX.reqs.push(Object.assign({ uid: d.id }, it)); }); });
+      softRender();
+    }, onErr));
+  }
+  function stopClubs() {
+    closeChat();
+    DBX.ready = false; DBX.err = false; DBX.db = null; DBX.uid = null; DBX.owner = false;
+    DBX.clubs = {}; DBX.dec = {}; DBX.members = []; DBX.cdata = {}; DBX.myReq = []; DBX.reqs = []; ens = {};
+  }
+
+  function reqCard(r) {
+    var i = esc(r.id);
+    return '<article class="post"><div class="who">' + cav(r) + '<div><b>' + esc(r.name) + '</b><small>' + esc(r.leaderName || '') + ' · ' + esc(LNAMES[r.lang] || '') + (r.grades ? ' · ' + esc(r.grades) + ' ' + t('gr') : '') + '</small></div></div>' +
+      '<p class="body">' + esc(r.purpose) + '</p><p class="meta sub">' + esc(r.sched || '') + (r.firstAt ? ' · ' + esc(fmt(r.firstAt)) : '') + '</p>' +
+      '<div class="row sub"><input type="text" id="dn-' + i + '" placeholder="' + esc(t('dnote')) + '" maxlength="200"></div>' +
+      '<div class="brow sub"><button class="btn" type="button" data-act="c_approve" data-id="' + i + '" data-uid="' + esc(r.uid) + '">' + t('approve') + '</button>' +
+      '<button class="btn alt" type="button" data-act="c_reject" data-id="' + i + '" data-uid="' + esc(r.uid) + '">' + t('reject') + '</button></div></article>';
+  }
+  function myReqCard(r) {
+    var d = DBX.dec[r.id];
+    return '<article class="post"><div class="who">' + cav(r) + '<div><b>' + esc(r.name) + '</b></div><span class="badge ' + (d ? 'b-bad' : 'b-warn') + '" style="margin-left:auto">' + (d ? t('st_rejected') : t('st_pending')) + '</span></div>' +
+      (d && d.note ? '<p class="meta">' + t('reason') + ': ' + esc(d.note) + '</p>' : '') + '</article>';
+  }
+  function clubCard(c) {
+    var cd = DBX.cdata[c.id] || {}, n = membersOf(c.id).length;
+    return '<div class="book ccard"><div class="mrow2">' + cav(c) + '<div style="min-width:0"><b>' + esc(c.name) + '</b><br><span class="pill-lang">' + n + ' ' + t('members') + ' · ' + esc(LNAMES[c.lang] || '') + (c.grades ? ' · ' + esc(c.grades) + ' ' + t('gr') : '') + '</span></div></div>' +
+      '<p class="d">' + esc(c.purpose) + '</p><p class="meta">' + t('nextm') + ': ' + esc(fmt(cd.nextAt)) + '</p>' +
+      (isMem(c.id) ? '<div><span class="badge b-ok">' + t('ismem') + '</span></div>' : '') +
+      '<div class="brow"><button class="btn alt" type="button" data-act="c_open" data-id="' + esc(c.id) + '">' + t('open2') + '</button></div></div>';
+  }
+
+  function viewClubs() {
+    var head = '<div class="head"><h2>' + t('clubs_t') + '</h2>' + (DBX.ready && DBX.uid && !ui.club && !ui.cform ? '<button class="btn" type="button" data-act="c_new">' + t('newclub') + '</button>' : '') + '</div>';
+    if (DBX.err) return head + '<p class="empty">' + t('dbfail') + '</p>';
+    if (!DBX.ready) return head + '<p class="empty">…</p>';
+    if (!DBX.uid) return head + '<p class="empty">' + t('needsignin') + '</p>';
+    if (ui.cform) return viewClubForm();
+    if (ui.club) return viewClub(ui.club);
+    var h = head;
+    if (ui.notice) h += '<p class="res b-ok" style="margin-bottom:16px">' + t(ui.notice) + '</p>';
+    var pend = DBX.reqs.filter(function (r) { return !DBX.dec[r.id]; });
+    if (DBX.owner && pend.length) h += '<div class="head"><h3>' + t('reqs') + ' · ' + pend.length + '</h3></div>' + pend.map(reqCard).join('');
+    var mine = DBX.myReq.filter(function (r) { var d = DBX.dec[r.id]; return !d || d.status !== 'approved'; });
+    if (mine.length) h += '<div class="head"><h3>' + t('myreq') + '</h3></div>' + mine.map(myReqCard).join('');
+    var list = clubsArr();
+    h += '<div class="head" style="margin-top:12px"></div>';
+    h += list.length ? '<div class="grid">' + list.map(clubCard).join('') + '</div>' : '<p class="empty">' + t('noclubs') + '</p>';
+    return h;
+  }
+
+  function viewClubForm() {
+    var v = ui.cvals || {};
+    var opts = ['kk', 'ru', 'en'].map(function (k) { return '<option value="' + k + '"' + ((v.cl || S.lang) === k ? ' selected' : '') + '>' + LNAMES[k] + '</option>'; }).join('');
+    return '<div class="head"><button class="icon-btn" type="button" data-act="c_cancel">← ' + t('back') + '</button></div>' +
+      '<section class="form"><h3>' + t('newclub') + '</h3>' +
+      '<label for="cn">' + t('cname') + '<input type="text" id="cn" maxlength="60" value="' + esc(v.cn || '') + '"></label>' +
+      '<label for="cp">' + t('purpose') + '<textarea id="cp" maxlength="800" placeholder="' + esc(t('purposeh')) + '">' + esc(v.cp || '') + '</textarea></label>' +
+      '<div class="f2"><label for="cl">' + t('langl') + '<select id="cl">' + opts + '</select></label><label for="cg">' + t('gradesl') + '<input type="text" id="cg" maxlength="12" value="' + esc(v.cg || '') + '"></label></div>' +
+      '<label for="cs">' + t('sched') + '<input type="text" id="cs" maxlength="100" value="' + esc(v.cs || '') + '"></label>' +
+      '<label for="cf">' + t('first') + '<input type="datetime-local" id="cf" value="' + esc(v.cf || '') + '"></label>' +
+      '<label for="cav-file">' + t('cavatar') + '<input type="file" id="cav-file" accept="image/*"></label>' +
+      '<img id="cav-prev" class="cav lg" alt="" ' + (ui.cavatar ? 'src="' + ui.cavatar + '"' : 'hidden') + '>' +
+      (ui.cerr ? '<p class="res b-bad">' + t(ui.cerr) + '</p>' : '') +
+      '<div class="brow"><button class="btn" type="button" data-act="c_sendreq">' + t('sendreq') + '</button><button class="btn alt" type="button" data-act="c_cancel">' + t('cancel') + '</button></div></section>';
+  }
+
+  function viewClub(id) {
+    var base = DBX.clubs[id];
+    if (!base) { ui.club = null; return viewClubs(); }
+    var c = Object.assign({ id: id }, base), cd = DBX.cdata[id] || {}, mgr = canManage(c), n = membersOf(id).length, im = isMem(id), e = esc(id);
+    var h = '<div class="head"><button class="icon-btn" type="button" data-act="c_back">← ' + t('back') + '</button></div>' +
+      '<section class="prof"><div class="top2">' + cav(c, true) + '<div style="min-width:0"><h3>' + esc(c.name) + '</h3><p class="meta">' + n + ' ' + t('members') + ' · ' + t('leaderl') + ': ' + esc(c.leaderName || '') + '</p></div></div>' +
+      '<p class="body">' + esc(c.purpose) + '</p><p class="meta">' + [LNAMES[c.lang], c.grades ? c.grades + ' ' + t('gr') : '', c.sched].filter(Boolean).map(esc).join(' · ') + '</p>' +
+      '<div class="brow"><button class="btn' + (im ? ' alt' : '') + '" type="button" data-act="' + (im ? 'c_leave' : 'c_join') + '" data-id="' + e + '">' + (im ? t('leave') : t('join')) + '</button></div></section>' +
+      '<div class="chips">' + [['info', t('cinfo')], ['chat', t('chat')]].map(function (x) { return '<button class="chip" type="button" data-act="c_tab" data-id="' + x[0] + '" aria-pressed="' + (ui.ctab === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>';
+    if (ui.ctab === 'chat' && !im) return h + '<p class="empty">' + t('joinfirst') + '</p>';
+    if (ui.ctab === 'chat') {
+      return h + '<div id="chatlist" class="chatlist" aria-live="polite"></div>' +
+        (im ? '<div class="row sub"><input type="text" id="cmsg" maxlength="500" autocomplete="off" placeholder="' + esc(t('msgph')) + '"><button class="btn" type="button" data-act="c_send" data-id="' + e + '">' + t('send') + '</button></div>' : '<p class="empty">' + t('joinfirst') + '</p>');
+    }
+    var books = cd.books || [], sess = cd.sessions || [];
+    h += '<section class="form"><h3>' + t('nextm') + '</h3><p><b>' + esc(fmt(cd.nextAt)) + '</b>' + (cd.nextPlace ? ' · ' + esc(cd.nextPlace) : '') + '</p>' +
+      (mgr ? '<div class="f2"><label for="ed-at">' + t('nextm') + '<input type="datetime-local" id="ed-at" value="' + esc(cd.nextAt || '') + '"></label><label for="ed-pl">' + t('place') + '<input type="text" id="ed-pl" maxlength="80" value="' + esc(cd.nextPlace || '') + '"></label></div><div><button class="btn alt" type="button" data-act="c_savenext" data-id="' + e + '">' + t('savee') + '</button></div>' : '') + '</section>';
+    h += '<section class="form"><h3>' + t('hw') + '</h3>' + (cd.homework ? '<p class="body">' + esc(cd.homework) + '</p>' : '<p class="meta">' + t('none2') + '</p>') +
+      (mgr ? '<label for="ed-hw">' + t('hw') + '<textarea id="ed-hw" maxlength="1500" style="min-height:90px">' + esc(cd.homework || '') + '</textarea></label><div><button class="btn alt" type="button" data-act="c_savehw" data-id="' + e + '">' + t('savee') + '</button></div>' : '') + '</section>';
+    h += '<section class="form"><h3>' + t('booksr') + ' · ' + books.length + '</h3>' +
+      (books.length ? '<ul class="list2">' + books.map(function (b, i) { return '<li><b>' + esc(b.t) + '</b>' + (b.a ? ' — ' + esc(b.a) : '') + (mgr ? ' <button class="linkbtn" type="button" data-act="c_delbook" data-id="' + e + '" data-i="' + i + '">' + t('del') + '</button>' : '') + '</li>'; }).join('') + '</ul>' : '<p class="meta">' + t('none2') + '</p>') +
+      (mgr ? '<div class="f2"><label for="ed-bt">' + t('btitle') + '<input type="text" id="ed-bt" maxlength="100"></label><label for="ed-ba">' + t('bauthor') + '<input type="text" id="ed-ba" maxlength="80"></label></div><div><button class="btn alt" type="button" data-act="c_addbook" data-id="' + e + '">' + t('add') + '</button></div>' : '') + '</section>';
+    h += '<section class="form"><h3>' + t('lessons') + ' · ' + sess.length + '</h3>' +
+      (sess.length ? sess.slice().reverse().map(function (x) { return '<div class="sess"><div><span class="badge b-ok">' + t(x.type) + '</span> <b>' + esc(x.title) + '</b>' + (x.date ? ' <span class="meta">· ' + esc(fmtD(x.date)) + '</span>' : '') + '</div>' + (x.note ? '<p class="body">' + esc(x.note) + '</p>' : '') + (mgr ? '<div><button class="linkbtn" type="button" data-act="c_delsess" data-id="' + e + '" data-sid="' + esc(x.id) + '">' + t('del') + '</button></div>' : '') + '</div>'; }).join('') : '<p class="meta">' + t('none2') + '</p>') +
+      (mgr ? '<div class="f2"><label for="ed-sn">' + t('stitle') + '<input type="text" id="ed-sn" maxlength="100"></label><label for="ed-st">' + t('stype') + '<select id="ed-st">' + STYPES.map(function (k) { return '<option value="' + k + '">' + t(k) + '</option>'; }).join('') + '</select></label></div>' +
+        '<div class="f2"><label for="ed-sm">' + t('snote') + '<input type="text" id="ed-sm" maxlength="300"></label><label for="ed-sd">' + t('datel') + '<input type="date" id="ed-sd"></label></div><div><button class="btn alt" type="button" data-act="c_addsess" data-id="' + e + '">' + t('add') + '</button></div>' : '') + '</section>';
+    return h;
+  }
+
+  /* chat */
+  function paintChat() {
+    var el = document.getElementById('chatlist');
+    if (!el) return;
+    if (!DBX.chat.length) { el.innerHTML = '<p class="empty">' + t('nomsg') + '</p>'; return; }
+    el.innerHTML = DBX.chat.map(function (m) {
+      var d = new Date(m.at || 0), hh = isNaN(d.getTime()) ? '' : ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
+      return '<div class="msg' + (m.uid === DBX.uid ? ' me' : '') + '"><small>' + esc(m.name || '') + (hh ? ' · ' + hh : '') + '</small>' + esc(m.text || '') + '</div>';
+    }).join('');
+    el.scrollTop = el.scrollHeight;
+  }
+  function closeChat() { if (DBX.unsub) DBX.unsub(); DBX.unsub = null; DBX.chatId = null; DBX.chat = []; }
+  function openChat(id) {
+    closeChat();
+    DBX.chatId = id;
+    DBX.unsub = DBX.db.doc('chat/' + id).collection('msgs').orderBy('at', 'desc').limit(50).onSnapshot(function (s) {
+      DBX.chat = s.docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); }).reverse();
+      paintChat();
+    }, onErr);
+  }
+  function afterRender() {
+    var want = route() === 'clubs' && DBX.ready && ui.club && ui.ctab === 'chat' && isMem(ui.club) && !ui.q.trim() && !ui.pv && !ui.cform;
+    if (want) { if (DBX.chatId !== ui.club) openChat(ui.club); paintChat(); }
+    else if (DBX.unsub) closeChat();
+  }
+  function sendChat(id) {
+    var inp = document.getElementById('cmsg');
+    if (!inp || !DBX.ready || !S.user || !isMem(id)) return;
+    var txt = inp.value.trim().slice(0, 500);
+    if (!txt) return;
+    if (moderate(txt).st === 'rejected') { inp.value = ''; inp.placeholder = t('r_bad'); return; }
+    inp.value = ''; dirty = false;
+    DBX.db.doc('chat/' + id).collection('msgs').add({ uid: DBX.uid, name: S.user.name, text: txt, at: Date.now() }).catch(fail);
+    inp.focus();
+  }
+
+  /* writes */
+  function upd(id, patch) {
+    return DBX.db.doc('clubData/' + id).set(Object.assign({ nextAt: '', nextPlace: '', homework: '', books: [], sessions: [] }, DBX.cdata[id] || {}, patch));
+  }
+  function submitReq() {
+    if (!need()) return;
+    if (!DBX.ready || !DBX.uid) return;
+    ui.cvals = { cn: val('cn'), cp: val('cp'), cl: val('cl'), cg: val('cg'), cs: val('cs'), cf: val('cf') };
+    var name = ui.cvals.cn.trim(), purpose = ui.cvals.cp.trim();
+    if (name.length < 3) { ui.cerr = 'e_name'; return render(); }
+    if (purpose.length < 40) { ui.cerr = 'e_purpose'; return render(); }
+    if (moderate(name + ' ' + purpose).st === 'rejected') { ui.cerr = 'r_bad'; return render(); }
+    if (DBX.myReq.filter(function (r) { return !DBX.dec[r.id]; }).length >= 3) { ui.cerr = 'e_many'; return render(); }
+    var it = { id: rid(), name: name.slice(0, 60), purpose: purpose.slice(0, 800), lang: ui.cvals.cl, grades: ui.cvals.cg.trim().slice(0, 12), sched: ui.cvals.cs.trim().slice(0, 100), firstAt: ui.cvals.cf, avatar: ui.cavatar || '', leaderName: S.user.name, at: Date.now() };
+    var items = DBX.myReq.slice(); items.push(it);
+    DBX.db.doc('clubRequests/' + DBX.uid).set({ items: items }).then(function () {
+      ui.cform = false; ui.cvals = null; ui.cavatar = ''; ui.cerr = null; ui.notice = 'reqsent'; render();
+    }).catch(function () { ui.cerr = 'e_fail'; render(); });
+  }
+  function decide(reqId, uid, ok) {
+    var it = DBX.reqs.filter(function (r) { return r.id === reqId; })[0];
+    if (!it || !DBX.owner) return;
+    var note = val('dn-' + reqId).trim().slice(0, 200);
+    var dec = { status: ok ? 'approved' : 'rejected', note: note, uid: uid, at: Date.now() };
+    var p = ok ? DBX.db.doc('clubs/' + reqId).set({ name: it.name, purpose: it.purpose, lang: it.lang, grades: it.grades || '', sched: it.sched || '', leaderId: uid, leaderName: it.leaderName || '', avatar: it.avatar || '', at: Date.now() })
+      .then(function () { return DBX.db.doc('clubData/' + reqId).set({ nextAt: it.firstAt || '', nextPlace: '', homework: '', books: [], sessions: [] }); }) : Promise.resolve();
+    p.then(function () { return DBX.db.doc('decisions/' + reqId).set(dec); }).catch(fail);
+  }
+
+  document.addEventListener('input', function (e) { if (route() === 'clubs' && inView(e.target)) dirty = true; });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && e.target && e.target.id === 'cmsg') { e.preventDefault(); sendChat(ui.club); }
+  });
+  document.addEventListener('change', function (e) {
+    if (!e.target || e.target.id !== 'cav-file' || !e.target.files || !e.target.files[0]) return;
+    var f = e.target.files[0];
+    if (!/^image\//.test(f.type)) return;
+    var img = new Image(), url = URL.createObjectURL(f);
+    img.onload = function () {
+      var c = document.createElement('canvas'); c.width = c.height = 128;
+      var x = c.getContext('2d'), sz = Math.min(img.width, img.height);
+      x.drawImage(img, (img.width - sz) / 2, (img.height - sz) / 2, sz, sz, 0, 0, 128, 128);
+      ui.cavatar = c.toDataURL('image/jpeg', 0.82);
+      URL.revokeObjectURL(url);
+      var p = document.getElementById('cav-prev');
+      if (p) { p.src = ui.cavatar; p.hidden = false; }
+    };
+    img.src = url;
+  });
+
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest('[data-act]');
+    if (!el) return;
+    var a = el.dataset.act, id = el.dataset.id;
+    if (a.indexOf('c_') !== 0) return;
+    dirty = false;
+    var live = DBX.ready && DBX.uid;
+    if (a === 'c_new') { if (!need()) return; ui.cform = true; ui.cerr = null; ui.cavatar = ''; ui.cvals = null; ui.notice = null; }
+    else if (a === 'c_cancel') { ui.cform = false; ui.cerr = null; }
+    else if (a === 'c_sendreq') { submitReq(); return; }
+    else if (a === 'c_open') { ui.club = id; ui.ctab = 'info'; ui.notice = null; window.scrollTo(0, 0); }
+    else if (a === 'c_back') { ui.club = null; }
+    else if (a === 'c_tab') { ui.ctab = id; }
+    else if (a === 'c_join') { if (!need() || !live) return; joinClub(id).catch(fail); return; }
+    else if (a === 'c_leave') { if (!live) return; DBX.db.doc('members/' + id + '__' + DBX.uid).delete().catch(fail); return; }
+    else if (a === 'c_send') { sendChat(id); return; }
+    else if (a === 'c_approve' || a === 'c_reject') { decide(id, el.dataset.uid, a === 'c_approve'); return; }
+    else if (a === 'c_savenext') { if (live) upd(id, { nextAt: val('ed-at'), nextPlace: val('ed-pl').trim().slice(0, 80) }).catch(fail); return; }
+    else if (a === 'c_savehw') { if (live) upd(id, { homework: val('ed-hw').trim().slice(0, 1500) }).catch(fail); return; }
+    else if (a === 'c_addbook') {
+      var bt = val('ed-bt').trim(); if (!bt || !live) return;
+      var bl = ((DBX.cdata[id] || {}).books || []).slice(0, 99); bl.push({ t: bt.slice(0, 100), a: val('ed-ba').trim().slice(0, 80) });
+      ['ed-bt', 'ed-ba'].forEach(function (k) { var x = document.getElementById(k); if (x) x.value = ''; });
+      upd(id, { books: bl }).catch(fail); return;
+    }
+    else if (a === 'c_delbook') { if (!live) return; var bl2 = ((DBX.cdata[id] || {}).books || []).filter(function (b, i) { return String(i) !== el.dataset.i; }); upd(id, { books: bl2 }).catch(fail); return; }
+    else if (a === 'c_addsess') {
+      var st = val('ed-sn').trim(); if (!st || !live) return;
+      var sl = ((DBX.cdata[id] || {}).sessions || []).slice(-99); sl.push({ id: rid(), type: val('ed-st'), title: st.slice(0, 100), date: val('ed-sd'), note: val('ed-sm').trim().slice(0, 300) });
+      ['ed-sn', 'ed-sm', 'ed-sd'].forEach(function (k) { var x = document.getElementById(k); if (x) x.value = ''; });
+      upd(id, { sessions: sl }).catch(fail); return;
+    }
+    else if (a === 'c_delsess') { if (!live) return; var sl2 = ((DBX.cdata[id] || {}).sessions || []).filter(function (x) { return x.id !== el.dataset.sid; }); upd(id, { sessions: sl2 }).catch(fail); return; }
+    render();
+  });
+
+  window.addEventListener('hashchange', function () { render(); });
+  render();
+  boot();
+})();
+</script>
+</body>
+</html>
