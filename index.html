@@ -195,6 +195,9 @@ img.ava { object-fit: cover; }
 .fbar { display: flex; gap: 10px; margin: 6px 0 14px; }
 .fbar .sel { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: var(--mute); }
 .fbar select { width: 100%; }
+.pgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin: 14px 0; }
+.ptile { padding: 0; border: 0; background: var(--surface); aspect-ratio: 1; overflow: hidden; border-radius: 8px; cursor: pointer; }
+.ptile img { width: 100%; height: 100%; object-fit: cover; display: block; }
 </style>
 </head>
 <body>
@@ -398,7 +401,7 @@ img.ava { object-fit: cover; }
   ['kk', 'ru', 'en'].forEach(function (l) { for (var k in TB[l]) T[l][k] = TB[l][k]; });
 
   var TD = {
-    kk: { followers: 'Жазылушылар', sortl: 'Реті', genrel: 'Түрі', e_perm: 'Рұқсат жоқ. Firebase ережелері (Rules) жаңартылғанын және поштаңыз расталғанын тексеріңіз.', dm: 'Хаттар', plan: 'Жоспар',
+    kk: { photo_pub: 'Фото жариялау', photo_pick: 'Галереядан немесе файлдан таңдаңыз', photo_cap: 'Сурет астына жазу', photo_do: 'Жариялау', photo_ok: 'Фото жарияланды', photo_wait: 'Фото модераторға жіберілді. Мақұлданған соң көрінеді.', followers: 'Жазылушылар', sortl: 'Реті', genrel: 'Түрі', e_perm: 'Рұқсат жоқ. Firebase ережелері (Rules) жаңартылғанын және поштаңыз расталғанын тексеріңіз.', dm: 'Хаттар', plan: 'Жоспар',
       libgate: 'Кітапхананы көру үшін жүйеге кіріңіз.', addbook: 'Кітап қосу', bk_title: 'Атауы', bk_author: 'Автор', bk_lang: 'Тілі', bk_grades: 'Сыныптар (мысалы: 5–8)', bk_desc: 'Қысқаша сипаттама',
       bk_file: 'PDF файл аты (мысалы: k7x2m9q4.pdf)', bk_hint: 'PDF файлды GitHub репозиторийіндегі books папкасына жүктеп, файл атын осында жазыңыз.', e_file: 'Файл аты дұрыс емес: тек латын әріптері мен сандар, соңы .pdf болсын.', e_bk: 'Атауы мен авторын жазыңыз.',
       readb: 'Оқу', share: 'Бөлісу', linkcopied: 'Сілтеме көшірілді', openpdf: 'PDF-ті жаңа бетте ашу', pdfhint: 'Телефонда кітап көрінбесе, «PDF-ті жаңа бетте ашу» түймесін басыңыз.', bkdel: 'Кітапты өшіру', sampleb: 'Әзірге кітап қосылмаған.',
@@ -410,7 +413,7 @@ img.ava { object-fit: cover; }
       bd_t: 'Белгілерім', bd_first: 'Алғашқы шығарма', bd_likes: '10 ұнату алды', bd_books: '5 кітап оқыды', bd_club: 'Клуб мүшесі', bd_goal: 'Мақсатқа жетті', newact: 'Жаңа ұнату мен пікір',
       ch_t: 'Челлендж', ch_join: 'Қатысу', ch_set: 'Челлендж қою', ch_title: 'Тақырып', ch_desc: 'Сипаттама', ch_until: 'Соңғы күні', ch_clear: 'Челленджді өшіру', ch_to: 'дейін',
       stats: 'Статистика', st_users: 'Профиль', st_posts: 'Шығарма', st_clubs: 'Клуб', st_members: 'Мүшелік', st_books: 'Кітап', st_count: 'Санау', rp_dm: 'Хат' },
-    ru: { followers: 'Подписчики', sortl: 'Порядок', genrel: 'Жанр', e_perm: 'Нет доступа. Проверьте, что правила Firebase (Rules) обновлены и почта подтверждена.', dm: 'Сообщения', plan: 'План',
+    ru: { photo_pub: 'Опубликовать фото', photo_pick: 'Выберите из галереи или файлов', photo_cap: 'Подпись к фото', photo_do: 'Опубликовать', photo_ok: 'Фото опубликовано', photo_wait: 'Фото отправлено модератору. Появится после одобрения.', followers: 'Подписчики', sortl: 'Порядок', genrel: 'Жанр', e_perm: 'Нет доступа. Проверьте, что правила Firebase (Rules) обновлены и почта подтверждена.', dm: 'Сообщения', plan: 'План',
       libgate: 'Войдите, чтобы смотреть библиотеку.', addbook: 'Добавить книгу', bk_title: 'Название', bk_author: 'Автор', bk_lang: 'Язык', bk_grades: 'Классы (например: 5–8)', bk_desc: 'Краткое описание',
       bk_file: 'Имя PDF-файла (например: k7x2m9q4.pdf)', bk_hint: 'Загрузите PDF в папку books репозитория на GitHub и впишите здесь имя файла.', e_file: 'Неверное имя файла: только латиница и цифры, в конце .pdf.', e_bk: 'Укажите название и автора.',
       readb: 'Читать', share: 'Поделиться', linkcopied: 'Ссылка скопирована', openpdf: 'Открыть PDF в новой вкладке', pdfhint: 'Если на телефоне книга не видна, нажмите «Открыть PDF в новой вкладке».', bkdel: 'Удалить книгу', sampleb: 'Книги пока не добавлены.',
@@ -422,7 +425,7 @@ img.ava { object-fit: cover; }
       bd_t: 'Мои значки', bd_first: 'Первое произведение', bd_likes: '10 лайков', bd_books: 'Прочитано 5 книг', bd_club: 'Участник клуба', bd_goal: 'Цель достигнута', newact: 'Новые лайки и комментарии',
       ch_t: 'Челлендж', ch_join: 'Участвовать', ch_set: 'Объявить челлендж', ch_title: 'Тема', ch_desc: 'Описание', ch_until: 'До какого числа', ch_clear: 'Убрать челлендж', ch_to: 'до',
       stats: 'Статистика', st_users: 'Профили', st_posts: 'Произведения', st_clubs: 'Клубы', st_members: 'Участия', st_books: 'Книги', st_count: 'Посчитать', rp_dm: 'Сообщение' },
-    en: { followers: 'Followers', sortl: 'Order', genrel: 'Type', e_perm: 'Access denied. Check that the Firebase Rules are updated and your email is confirmed.', dm: 'Messages', plan: 'Plan',
+    en: { photo_pub: 'Post a photo', photo_pick: 'Pick from gallery or files', photo_cap: 'Caption', photo_do: 'Post', photo_ok: 'Photo posted', photo_wait: 'Photo sent to a moderator. It will appear once approved.', followers: 'Followers', sortl: 'Order', genrel: 'Type', e_perm: 'Access denied. Check that the Firebase Rules are updated and your email is confirmed.', dm: 'Messages', plan: 'Plan',
       libgate: 'Sign in to see the library.', addbook: 'Add a book', bk_title: 'Title', bk_author: 'Author', bk_lang: 'Language', bk_grades: 'Grades (for example: 5-8)', bk_desc: 'Short description',
       bk_file: 'PDF file name (for example: k7x2m9q4.pdf)', bk_hint: 'Upload the PDF to the books folder of the GitHub repository and type the file name here.', e_file: 'Invalid file name: Latin letters and digits only, ending in .pdf.', e_bk: 'Enter a title and an author.',
       readb: 'Read', share: 'Share', linkcopied: 'Link copied', openpdf: 'Open the PDF in a new tab', pdfhint: 'If the book does not show on your phone, press “Open the PDF in a new tab”.', bkdel: 'Delete book', sampleb: 'No books added yet.',
@@ -710,7 +713,7 @@ img.ava { object-fit: cover; }
     if (!ME.ready) return head + '<p class="empty">…</p>';
     if (!ME.uid) return head + gate(t('feedgate'), 'openreg', t('login'));
     if (!D.feedReady) return head + '<p class="empty">…</p>';
-    var g = ['all', 'poem', 'story', 'novel'];
+    var g = ['all', 'poem', 'story', 'novel', 'photo'];
     var useSample = !D.feed.length;
     var list = (useSample ? SEED : D.feed).filter(function (p) { return (ui.filter === 'all' || p.genre === ui.filter) && match(p.title + ' ' + p.text + ' ' + p.author); });
     if (!useSample) list = list.slice().sort(function (a, b) { return hot(b) - hot(a); });
@@ -739,7 +742,7 @@ img.ava { object-fit: cover; }
     if (ui.last) res = '<p class="res ' + (ui.last.st === 'published' ? 'b-ok' : ui.last.st === 'review' ? 'b-warn' : 'b-bad') + '"><b>' + t('bot') + ':</b> ' + t(ui.last.r) + '</p>';
     var h = '<div class="head"><h2>' + t('me') + '</h2><span class="brow"><button class="icon-btn" type="button" data-act="editp">' + t('editp') + '</button><button class="icon-btn" type="button" data-act="logout">' + t('logout') + '</button></span></div>' +
       '<section class="prof"><div class="top2">' + avaHtml(u.name, u.ava) + '<div><h3>' + esc(u.name) + (badgeOf(ME.uid).teacher ? ' <span class="vt" title="' + esc(t('vteacher')) + '">✓</span>' : '') + '</h3><p class="meta">' + plabel(u) + ' · ' + n + ' ' + t('readn') + (ME.admin ? ' · ' + t('adminl') : '') + (badgeOf(ME.uid).trusted ? ' · ' + t('trustedl') : '') + '</p></div></div>' +
-      (u.bio ? '<p>' + esc(u.bio) + '</p>' : '') + folBox(ME.uid) + levelBox(n) + (ui.engNote ? '<p class="res b-ok">' + t('newact') + ': ' + ui.engNote + '</p>' : '') +
+      (u.bio ? '<p>' + esc(u.bio) + '</p>' : '') + folBox(ME.uid) + levelBox(n) + '<div class="brow sub"><button class="btn" type="button" data-act="photonew">＋ ' + t('photo_pub') + '</button></div>' + photoGrid(D.my) + (ui.engNote ? '<p class="res b-ok">' + t('newact') + ': ' + ui.engNote + '</p>' : '') +
       (myBadges().length ? '<div class="chips" style="margin:12px 0 0"><b class="meta">' + t('bd_t') + ':</b> ' + myBadges().map(function (k) { return '<span class="badge b-ok">' + t(k) + '</span>'; }).join('') + '</div>' : '') + '<p class="meta">' + t('sharedpc') + '</p></section>';
     if (ME.admin) {
       var chv = D.challenge || {};
@@ -838,6 +841,8 @@ img.ava { object-fit: cover; }
         '<div class="brow"><button class="btn" type="button" data-act="delyes"' + busy + '>' + t('delyes') + '</button><button class="btn alt" type="button" data-act="close">' + t('cancel') + '</button></div>');
     }
     if (m.t === 'reader') return readerModal(m.id);
+    if (m.t === 'photo') return photoModal(m.id);
+    if (m.t === 'photonew') return photoNewModal();
     var b = allBooks().filter(function (x) { return x.id === m.id; })[0];
     if (!b) return '';
     return wrap('<h3 id="mt">' + esc(b.t) + '</h3><p class="meta">' + esc(b.a) + '</p><p>' + esc(b.d) + '</p>' +
@@ -873,7 +878,7 @@ img.ava { object-fit: cover; }
     var ws = D.pubp[ui.pv] || [], n = (u.read || []).length;
     return '<div class="head"><button class="icon-btn" type="button" data-act="back">← ' + t('back') + '</button></div>' +
       '<section class="prof"><div class="top2">' + avaHtml(u.name, u.ava) + '<div><h3>' + esc(u.name) + (badgeOf(ui.pv).teacher ? ' <span class="vt" title="' + esc(t('vteacher')) + '">✓</span>' : '') + '</h3><p class="meta">' + plabel(u) + ' · ' + n + ' ' + t('readn') + (D.blocked[ui.pv] ? ' · ' + t('isblocked') : '') + '</p></div></div>' +
-      (u.bio ? '<p>' + esc(u.bio) + '</p>' : '') + folBox(ui.pv) + levelBox(n) +
+      (u.bio ? '<p>' + esc(u.bio) + '</p>' : '') + folBox(ui.pv) + levelBox(n) + photoGrid(ws) +
       (ME.uid && ui.pv !== ME.uid ? '<div class="brow sub"><button class="btn' + (has(D.follows, ui.pv) ? ' alt' : '') + '" type="button" data-act="follow" data-id="' + esc(ui.pv) + '">' + t(has(D.follows, ui.pv) ? 'unfollow' : 'follow') + '</button>' +
         ((roleOf(u) === 'student' && roleOf(ME.profile) !== 'student' && !ME.admin) ? '' : '<button class="btn alt" type="button" data-act="dmnew" data-id="' + esc(ui.pv) + '">' + t('dm_write') + '</button>') + '</div>' : '') +
       (ME.admin ? '<div class="brow sub"><button class="btn alt" type="button" data-act="setteach" data-id="' + esc(ui.pv) + '">' + t(badgeOf(ui.pv).teacher ? 'unteach' : 'setteach') + '</button>' +
@@ -1263,6 +1268,26 @@ img.ava { object-fit: cover; }
       '<div class="brow"><a class="btn alt" href="' + src + '" target="_blank" rel="noopener">' + t('openpdf') + '</a><button class="btn alt" type="button" data-act="bookshare" data-id="' + esc(b.id) + '">' + t('share') + '</button>' +
       '<button class="btn ' + (has(myRead(), b.id) ? 'gold' : 'alt') + '" type="button" data-act="mark" data-id="' + esc(b.id) + '">' + (has(myRead(), b.id) ? t('unmark') : t('mark')) + '</button><button class="btn" type="button" data-act="bookclose">' + t('close') + '</button></div></div></div>';
   }
+  function allPostsFor() { return [].concat(D.my || [], D.feed || [], Object.keys(D.pubp || {}).reduce(function (a, k) { return a.concat(D.pubp[k] || []); }, [])); }
+  function photoGrid(list) {
+    var ph = (list || []).filter(function (p) { return imgOk(p.img) && (p.status === undefined || p.status === 'published'); }).sort(function (a, b) { return (b.at || 0) - (a.at || 0); });
+    if (!ph.length) return '';
+    return '<div class="pgrid">' + ph.map(function (p) { return '<button class="ptile" type="button" data-act="photoopen" data-id="' + esc(p.id) + '" aria-label="' + esc(p.title) + '"><img alt="" loading="lazy" src="' + p.img + '"></button>'; }).join('') + '</div>';
+  }
+  function photoModal(id) {
+    var p = allPostsFor().filter(function (x) { return x.id === id; })[0];
+    if (!p || !imgOk(p.img)) return '';
+    return '<div class="back"><div class="card wide" role="dialog" aria-modal="true" aria-labelledby="mt"><img class="pimg" style="max-height:70vh;margin:0 auto" alt="" src="' + p.img + '"><h3 id="mt">' + esc(p.title) + '</h3><p class="meta">' + esc(p.author || '') + '</p><p class="body">' + esc(p.text) + '</p><div class="brow"><button class="btn" type="button" data-act="mclose">' + t('close') + '</button></div></div></div>';
+  }
+  function photoNewModal() {
+    var im = ui.pimg;
+    return '<div class="back"><div class="card" role="dialog" aria-modal="true" aria-labelledby="mt"><h3 id="mt">' + t('photo_pub') + '</h3>' +
+      (imgOk(im) ? '<img class="pimg" alt="" src="' + im + '">' : '') +
+      '<label class="form" style="border:0;padding:0" for="pimg">' + t('photo_pick') + '<input type="file" id="pimg" accept="image/*"></label>' +
+      '<label for="pcap">' + t('photo_cap') + '<textarea id="pcap" maxlength="300"></textarea></label>' +
+      (ui.perr ? '<p class="res b-bad">' + t(ui.perr) + '</p>' : '') +
+      '<div class="brow"><button class="btn" type="button" data-act="photopub">' + t('photo_do') + '</button><button class="btn alt" type="button" data-act="mclose">' + t('close') + '</button></div></div></div>';
+  }
   function shareBook(id) {
     var b = allBooks().filter(function (x) { return x.id === id; })[0], url = bookLink(id);
     if (navigator.share) { navigator.share({ title: b ? b.t : 'ZERDE', text: (b ? b.t + ' · ' : '') + 'ZERDE', url: url }).catch(function () {}); return; }
@@ -1401,12 +1426,28 @@ img.ava { object-fit: cover; }
   }
 
   /* ----- actions ----- */
-  ['bookopen', 'bookclose', 'bookshare', 'addbook', 'delbook', 'goalset', 'goalclear', 'planadd', 'plantoggle', 'plandel', 'follow', 'dmnew', 'dmopen', 'dmback', 'dmsendreq', 'dmacc', 'dmdec', 'dmsend', 'chset', 'chclear', 'chjoin', 'statsrun', 'rmava', 'rmwimg'].forEach(function (k) { MORE[k] = 1; });
+  ['bookopen', 'photoopen', 'photonew', 'photopub', 'mclose', 'bookclose', 'bookshare', 'addbook', 'delbook', 'goalset', 'goalclear', 'planadd', 'plantoggle', 'plandel', 'follow', 'dmnew', 'dmopen', 'dmback', 'dmsendreq', 'dmacc', 'dmdec', 'dmsend', 'chset', 'chclear', 'chjoin', 'statsrun', 'rmava', 'rmwimg'].forEach(function (k) { MORE[k] = 1; });
   document.addEventListener('click', function (e) {
     var el = e.target.closest('[data-act]');
     if (!el || !MORE[el.dataset.act]) return;
     var a = el.dataset.act, id = el.dataset.id;
-    if (a === 'bookopen') { ui.modal = { t: 'reader', id: id }; }
+    if (a === 'mclose') { ui.modal = null; }
+    else if (a === 'photonew') { if (!need()) return; ui.pimg = null; ui.perr = null; ui.modal = { t: 'photonew' }; }
+    else if (a === 'photopub') {
+      if (!need()) return;
+      if (!imgOk(ui.pimg)) { ui.perr = 'e_img'; return render(true); }
+      var cap = val('pcap').trim(), mm = cap ? moderate(cap) : { st: 'published', r: 'r_ok' };
+      if (mm.st === 'rejected') { ui.perr = 'r_bad'; return render(true); }
+      var rl3 = roleOf(ME.profile), pid3 = rid();
+      var pb = { uid: ME.uid, author: S.user.name, grade: rl3 === 'student' ? String(S.user.grade) : '', role: rl3, genre: 'photo', title: (cap || t('photo')).slice(0, 80), text: (cap || t('photo')).slice(0, 300), likes: [], cc: 0, at: Date.now(), img: ui.pimg };
+      if (ME.profile && imgOk(ME.profile.ava)) pb.ava = ME.profile.ava;
+      var direct = mm.st === 'published' && isTrusted();
+      var wr = direct ? F.setDoc(F.doc(fs, 'posts', pid3), Object.assign(pb, { status: 'published' })) : F.setDoc(F.doc(fs, 'reviewQueue', pid3), Object.assign(pb, { status: 'review', reason: mm.st === 'review' ? mm.r : 'r_pending' }));
+      wr.then(function () { ui.modal = null; ui.pimg = null; toast(t(direct ? 'photo_ok' : 'photo_wait')); render(); }).catch(function (err) { ui.perr = 'e_fail'; fail(err); render(true); });
+      return;
+    }
+    else if (a === 'photoopen') { ui.modal = { t: 'photo', id: id }; }
+    else if (a === 'bookopen') { ui.modal = { t: 'reader', id: id }; }
     else if (a === 'bookclose') { ui.modal = null; ui.autoBook = id || ui.autoBook; try { history.replaceState(null, '', location.pathname + '#library'); } catch (_) {} }
     else if (a === 'bookshare') { shareBook(id); return; }
     else if (a === 'addbook') {
@@ -1512,6 +1553,7 @@ img.ava { object-fit: cover; }
     var f = el.files[0], id = el.id;
     function bad() { toast(t('e_img')); }
     if (id === 'avf') readImage(f, 96, 0.82, 12000, true).then(function (d) { if (ui.edit) ui.edit.ava = d; render(true); }).catch(bad);
+    else if (id === 'pimg') readImage(f, 640, 0.72, 110000, false).then(function (d) { ui.pimg = d; ui.perr = null; render(true); }).catch(bad);
     else if (id === 'wimg') readImage(f, 640, 0.72, 110000, false).then(function (d) { ui.wimg = d; render(true); }).catch(bad);
     else if (id === 'cimg') readImage(f, 480, 0.65, 80000, false).then(function (d) { sendChatImg(ui.club, d); }).catch(bad);
     else if (id === 'dmimg') readImage(f, 480, 0.65, 80000, false).then(function (d) { sendDm(ui.dmOpen, d); }).catch(bad);
