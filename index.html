@@ -198,6 +198,68 @@ img.ava { object-fit: cover; }
 .pgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin: 14px 0; }
 .ptile { padding: 0; border: 0; background: var(--surface); aspect-ratio: 1; overflow: hidden; border-radius: 8px; cursor: pointer; }
 .ptile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.goal { background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 14%, var(--surface)), var(--surface)); border: 1px solid var(--line); border-radius: 22px; padding: 18px; margin: 12px 0; }
+.goal.empty0 { background: var(--surface); }
+.goalr { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+.goali { flex: 1; min-width: 180px; }
+.goali h3 { margin: 0 0 6px; }
+.goali p { margin: 4px 0; }
+.ring { position: relative; width: 112px; height: 112px; flex: none; }
+.ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.rg0 { fill: none; stroke: var(--line); stroke-width: 10; }
+.rg1 { fill: none; stroke: var(--accent); stroke-width: 10; stroke-linecap: round; transition: stroke-dashoffset .6s; }
+.rgt { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.rgt b { font-size: 24px; line-height: 1; }
+.rgt small { color: var(--mute); font-size: 12px; margin-top: 2px; }
+.chipd { display: inline-block; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; font-size: 13px; margin-right: 6px; }
+.chipd.ok { color: #2f9e6b; } .chipd.bad { color: #d9483b; }
+.stats3 { margin: 8px 0; }
+.emos { display: flex; gap: 8px; flex-wrap: wrap; margin: 4px 0 10px; }
+.emo { font-size: 22px; width: 46px; height: 46px; border-radius: 14px; border: 2px solid var(--line); background: var(--surface); cursor: pointer; padding: 0; }
+.emo[aria-pressed="true"] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, var(--surface)); transform: scale(1.06); }
+.mxq { border-left: 5px solid var(--line); }
+.mxq.q1 { border-left-color: #e0607e; background: color-mix(in srgb, #e0607e 7%, var(--surface)); }
+.mxq.q2 { border-left-color: #f2b84b; background: color-mix(in srgb, #f2b84b 8%, var(--surface)); }
+.mxq.q3 { border-left-color: #5b73e8; background: color-mix(in srgb, #5b73e8 7%, var(--surface)); }
+.mxq.q4 { border-left-color: #3cc08a; background: color-mix(in srgb, #3cc08a 8%, var(--surface)); }
+.mxq h4 small { margin-left: auto; color: var(--mute); font-weight: 600; }
+.qn { font-size: 14px; background: transparent !important; width: auto; height: auto; }
+.te { font-size: 16px; }
+.chk { display: flex; align-items: center; justify-content: center; color: #fff; font-size: 14px; font-weight: 800; }
+.charch { margin: 6px 0 12px; }
+.moreb { margin: 6px 0; }
+.mem { display: flex; gap: 8px; align-items: center; padding: 4px 0; }
+.jarbox { display: flex; gap: 14px; align-items: center; margin: 8px 0 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.jar { position: relative; width: 52px; height: 68px; flex: none; border: 3px solid var(--accent); border-radius: 8px 8px 16px 16px; overflow: hidden; background: transparent; }
+.jar::before { content: ""; position: absolute; left: -3px; right: -3px; top: -3px; height: 8px; border-bottom: 3px solid var(--accent); z-index: 2; }
+.jarfill { position: absolute; left: 0; right: 0; bottom: 0; background: var(--accent); opacity: .75; transition: height .6s; }
+.jdots { display: flex; gap: 6px; margin-top: 6px; }
+.jd { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--accent); }
+.jd.on { background: var(--accent); }
+.quizl { display: grid; gap: 8px; margin: 10px 0; }
+.quizo { text-align: left; white-space: normal; }
+.rate { display: block; width: 100%; text-align: left; margin: 0 0 16px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; }
+.rate > span { display: block; }
+.rate .rh { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+.rate .rr, .rtop { display: flex; align-items: center; gap: 8px; margin: 5px 0; }
+.rate .rr { display: flex; }
+.rm { width: 28px; text-align: center; flex: none; }
+.rn { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rate .rbar { flex: 0 0 34%; }
+.rbar { height: 8px; border-radius: 6px; background: var(--line); overflow: hidden; }
+.rbar i { display: block; height: 100%; background: var(--accent); border-radius: 6px; }
+.rp { font-weight: 700; flex: none; }
+.rmore { margin-top: 8px; color: var(--accent); font-size: 13px; }
+.rrow { padding: 12px 0; border-top: 1px solid var(--line); }
+.rrow .rbar { margin: 8px 0; }
+.vopt { padding: 8px 0; border-top: 1px solid var(--line); }
+.vtop { display: flex; justify-content: space-between; gap: 8px; }
+.vopt .rbar { margin: 6px 0; }
+.news { border-left: 4px solid var(--accent); }
+.rsvp { margin: 6px 0; }
+.foot-ig a { color: var(--mute); text-decoration: none; }
+.foot-ig a:hover { color: var(--accent); text-decoration: underline; }
+.foot-ig { text-align: center; margin: 22px 0 6px; font-size: 13px; }
 </style>
 </head>
 <body>
@@ -401,7 +463,7 @@ img.ava { object-fit: cover; }
   ['kk', 'ru', 'en'].forEach(function (l) { for (var k in TB[l]) T[l][k] = TB[l][k]; });
 
   var TD = {
-    kk: { google_btn: 'Google арқылы кіру', google_or: 'немесе почтамен тіркеліңіз:', e_google_off: 'Google арқылы кіру әлі қосылмаған. Жетекші Firebase-те қосуы керек.', photo_pub: 'Фото жариялау', photo_pick: 'Галереядан немесе файлдан таңдаңыз', photo_cap: 'Сурет астына жазу', photo_do: 'Жариялау', photo_ok: 'Фото жарияланды', photo_wait: 'Фото модераторға жіберілді. Мақұлданған соң көрінеді.', followers: 'Жазылушылар', sortl: 'Реті', genrel: 'Түрі', e_perm: 'Рұқсат жоқ. Firebase ережелері (Rules) жаңартылғанын және поштаңыз расталғанын тексеріңіз.', dm: 'Хаттар', plan: 'Жоспар',
+    kk: { newsl: 'Клуб жаңалықтары', rsvp_y: 'Келемін', rsvp_n: 'Келмеймін', rsvp_cnt: 'Келетіндер', rsvp_no: 'Келмейтіндер', mbook_t: 'Айдың кітабы', mbook_hint: 'Клуб мүшелері кітапқа дауыс береді. 🏆 — көшбасшы.', votes_n: 'дауыс', vote: 'Дауыс беру', voted: 'Дауыс бердіңіз', opt_ph: 'Ұсынылатын кітап атауы', votereset: 'Жаңа дауыс беруді бастау', jar_t: 'Оқу банкасы', jar_d: 'күн', jar_min: 'мин', jar_today: 'Бүгін', jar_hint: 'Күніне 15 минут оқысаңыз, банка толады. 5 күннен кейін сұрақ шығады.', jar_full: 'Банка толды! «Оқыдым» түймесін басып, сұраққа жауап беріңіз.', jar_not: 'Банка әлі толған жоқ: {n}/{m} күн. Күніне 15 минут оқыңыз.', quiz_t: 'Бақылау сұрағы', quiz_ok: 'Дұрыс! Кітап оқылғандар тізіміне қосылды 🎉', quiz_bad: 'Қате жауап. Кітапқа қайта қарап, қайталап көріңіз.', bk_q: 'Бақылау сұрағы (міндетті емес)', bk_o0: 'Дұрыс жауап', bk_o1: 'Қате жауап 1', bk_o2: 'Қате жауап 2 (міндетті емес)', bk_o3: 'Қате жауап 3 (міндетті емес)', e_bkq: 'Сұрақ үшін дұрыс жауап пен кемінде бір қате жауап жазыңыз.', rate_t: 'Клубтар рейтингі', rate_sub: 'Ұпай = жиын × 10 + кітап × 5 (сол айда)', rate_open: 'Толық көру', sessm: 'Жиын', booksm: 'Кітап', pts: 'ұпай', rate_all: 'Барлығы', rate_none: 'Бұл айда әзірге белсенділік жоқ.', ig: 'Zerde club · Instagram', more_all: 'Барлығын көрсету', more_less: 'Жасыру', memberl: 'Мүшелер', kick: 'Шығару', timel: 'Уақыты', rp_cm: 'Шағым', quad: 'Маңыздылығы', ch_prev: 'Өткен челлендждер', google_btn: 'Google арқылы кіру', google_or: 'немесе почтамен тіркеліңіз:', e_google_off: 'Google арқылы кіру әлі қосылмаған. Жетекші Firebase-те қосуы керек.', photo_pub: 'Фото жариялау', photo_pick: 'Галереядан немесе файлдан таңдаңыз', photo_cap: 'Сурет астына жазу', photo_do: 'Жариялау', photo_ok: 'Фото жарияланды', photo_wait: 'Фото модераторға жіберілді. Мақұлданған соң көрінеді.', followers: 'Жазылушылар', sortl: 'Реті', genrel: 'Түрі', e_perm: 'Рұқсат жоқ. Firebase ережелері (Rules) жаңартылғанын және поштаңыз расталғанын тексеріңіз.', dm: 'Хаттар', plan: 'Жоспар',
       libgate: 'Кітапхананы көру үшін жүйеге кіріңіз.', addbook: 'Кітап қосу', bk_title: 'Атауы', bk_author: 'Автор', bk_lang: 'Тілі', bk_grades: 'Сыныптар (мысалы: 5–8)', bk_desc: 'Қысқаша сипаттама',
       bk_file: 'PDF файл аты (мысалы: k7x2m9q4.pdf)', bk_hint: 'PDF файлды GitHub репозиторийіндегі books папкасына жүктеп, файл атын осында жазыңыз.', e_file: 'Файл аты дұрыс емес: тек латын әріптері мен сандар, соңы .pdf болсын.', e_bk: 'Атауы мен авторын жазыңыз.',
       readb: 'Оқу', share: 'Бөлісу', linkcopied: 'Сілтеме көшірілді', openpdf: 'PDF-ті жаңа бетте ашу', pdfhint: 'Телефонда кітап көрінбесе, «PDF-ті жаңа бетте ашу» түймесін басыңыз.', bkdel: 'Кітапты өшіру', sampleb: 'Әзірге кітап қосылмаған.',
@@ -413,7 +475,7 @@ img.ava { object-fit: cover; }
       bd_t: 'Белгілерім', bd_first: 'Алғашқы шығарма', bd_likes: '10 ұнату алды', bd_books: '5 кітап оқыды', bd_club: 'Клуб мүшесі', bd_goal: 'Мақсатқа жетті', newact: 'Жаңа ұнату мен пікір',
       ch_t: 'Челлендж', ch_join: 'Қатысу', ch_set: 'Челлендж қою', ch_title: 'Тақырып', ch_desc: 'Сипаттама', ch_until: 'Соңғы күні', ch_clear: 'Челленджді өшіру', ch_to: 'дейін',
       stats: 'Статистика', st_users: 'Профиль', st_posts: 'Шығарма', st_clubs: 'Клуб', st_members: 'Мүшелік', st_books: 'Кітап', st_count: 'Санау', rp_dm: 'Хат' },
-    ru: { google_btn: 'Войти через Google', google_or: 'или зарегистрируйтесь по почте:', e_google_off: 'Вход через Google ещё не включён. Руководитель должен включить его в Firebase.', photo_pub: 'Опубликовать фото', photo_pick: 'Выберите из галереи или файлов', photo_cap: 'Подпись к фото', photo_do: 'Опубликовать', photo_ok: 'Фото опубликовано', photo_wait: 'Фото отправлено модератору. Появится после одобрения.', followers: 'Подписчики', sortl: 'Порядок', genrel: 'Жанр', e_perm: 'Нет доступа. Проверьте, что правила Firebase (Rules) обновлены и почта подтверждена.', dm: 'Сообщения', plan: 'План',
+    ru: { newsl: 'Новости клуба', rsvp_y: 'Приду', rsvp_n: 'Не приду', rsvp_cnt: 'Придут', rsvp_no: 'Не придут', mbook_t: 'Книга месяца', mbook_hint: 'Участники клуба голосуют за книгу. 🏆 — лидер.', votes_n: 'гол.', vote: 'Голосовать', voted: 'Ваш голос', opt_ph: 'Название книги для голосования', votereset: 'Начать новое голосование', jar_t: 'Банка чтения', jar_d: 'дн.', jar_min: 'мин', jar_today: 'Сегодня', jar_hint: 'Читайте по 15 минут в день — банка наполняется. Через 5 дней появится вопрос.', jar_full: 'Банка полная! Нажмите «Прочитал(а)» и ответьте на вопрос.', jar_not: 'Банка ещё не полная: {n}/{m} дн. Читайте по 15 минут в день.', quiz_t: 'Контрольный вопрос', quiz_ok: 'Верно! Книга добавлена в прочитанные 🎉', quiz_bad: 'Неверно. Загляните в книгу и попробуйте снова.', bk_q: 'Контрольный вопрос (необязательно)', bk_o0: 'Правильный ответ', bk_o1: 'Неверный ответ 1', bk_o2: 'Неверный ответ 2 (необязательно)', bk_o3: 'Неверный ответ 3 (необязательно)', e_bkq: 'Для вопроса укажите правильный ответ и хотя бы один неверный.', rate_t: 'Рейтинг клубов', rate_sub: 'Баллы = встречи × 10 + книги × 5 (за месяц)', rate_open: 'Подробнее', sessm: 'Встречи', booksm: 'Книги', pts: 'б.', rate_all: 'Всего', rate_none: 'В этом месяце пока нет активности.', ig: 'Zerde club · Instagram', more_all: 'Показать все', more_less: 'Скрыть', memberl: 'Участники', kick: 'Исключить', timel: 'Время', rp_cm: 'Жалоба', quad: 'Важность', ch_prev: 'Прошлые челленджи', google_btn: 'Войти через Google', google_or: 'или зарегистрируйтесь по почте:', e_google_off: 'Вход через Google ещё не включён. Руководитель должен включить его в Firebase.', photo_pub: 'Опубликовать фото', photo_pick: 'Выберите из галереи или файлов', photo_cap: 'Подпись к фото', photo_do: 'Опубликовать', photo_ok: 'Фото опубликовано', photo_wait: 'Фото отправлено модератору. Появится после одобрения.', followers: 'Подписчики', sortl: 'Порядок', genrel: 'Жанр', e_perm: 'Нет доступа. Проверьте, что правила Firebase (Rules) обновлены и почта подтверждена.', dm: 'Сообщения', plan: 'План',
       libgate: 'Войдите, чтобы смотреть библиотеку.', addbook: 'Добавить книгу', bk_title: 'Название', bk_author: 'Автор', bk_lang: 'Язык', bk_grades: 'Классы (например: 5–8)', bk_desc: 'Краткое описание',
       bk_file: 'Имя PDF-файла (например: k7x2m9q4.pdf)', bk_hint: 'Загрузите PDF в папку books репозитория на GitHub и впишите здесь имя файла.', e_file: 'Неверное имя файла: только латиница и цифры, в конце .pdf.', e_bk: 'Укажите название и автора.',
       readb: 'Читать', share: 'Поделиться', linkcopied: 'Ссылка скопирована', openpdf: 'Открыть PDF в новой вкладке', pdfhint: 'Если на телефоне книга не видна, нажмите «Открыть PDF в новой вкладке».', bkdel: 'Удалить книгу', sampleb: 'Книги пока не добавлены.',
@@ -425,7 +487,7 @@ img.ava { object-fit: cover; }
       bd_t: 'Мои значки', bd_first: 'Первое произведение', bd_likes: '10 лайков', bd_books: 'Прочитано 5 книг', bd_club: 'Участник клуба', bd_goal: 'Цель достигнута', newact: 'Новые лайки и комментарии',
       ch_t: 'Челлендж', ch_join: 'Участвовать', ch_set: 'Объявить челлендж', ch_title: 'Тема', ch_desc: 'Описание', ch_until: 'До какого числа', ch_clear: 'Убрать челлендж', ch_to: 'до',
       stats: 'Статистика', st_users: 'Профили', st_posts: 'Произведения', st_clubs: 'Клубы', st_members: 'Участия', st_books: 'Книги', st_count: 'Посчитать', rp_dm: 'Сообщение' },
-    en: { google_btn: 'Sign in with Google', google_or: 'or sign up with email:', e_google_off: 'Google sign-in is not enabled yet. The leader must enable it in Firebase.', photo_pub: 'Post a photo', photo_pick: 'Pick from gallery or files', photo_cap: 'Caption', photo_do: 'Post', photo_ok: 'Photo posted', photo_wait: 'Photo sent to a moderator. It will appear once approved.', followers: 'Followers', sortl: 'Order', genrel: 'Type', e_perm: 'Access denied. Check that the Firebase Rules are updated and your email is confirmed.', dm: 'Messages', plan: 'Plan',
+    en: { newsl: 'Club news', rsvp_y: 'I will come', rsvp_n: 'I cannot come', rsvp_cnt: 'Coming', rsvp_no: 'Not coming', mbook_t: 'Book of the month', mbook_hint: 'Club members vote for a book. 🏆 = leading.', votes_n: 'votes', vote: 'Vote', voted: 'Your vote', opt_ph: 'Book title to vote on', votereset: 'Start a new vote', jar_t: 'Reading jar', jar_d: 'days', jar_min: 'min', jar_today: 'Today', jar_hint: 'Read 15 minutes a day to fill the jar. After 5 days a question appears.', jar_full: 'The jar is full! Press “I read it” and answer the question.', jar_not: 'The jar is not full yet: {n}/{m} days. Read 15 minutes a day.', quiz_t: 'Control question', quiz_ok: 'Correct! The book is added to your read list 🎉', quiz_bad: 'Wrong answer. Look at the book again and retry.', bk_q: 'Control question (optional)', bk_o0: 'Correct answer', bk_o1: 'Wrong answer 1', bk_o2: 'Wrong answer 2 (optional)', bk_o3: 'Wrong answer 3 (optional)', e_bkq: 'For a question, give the correct answer and at least one wrong one.', rate_t: 'Club ranking', rate_sub: 'Points = meetings × 10 + books × 5 (this month)', rate_open: 'Details', sessm: 'Meetings', booksm: 'Books', pts: 'pts', rate_all: 'Total', rate_none: 'No activity this month yet.', ig: 'Zerde club · Instagram', more_all: 'Show all', more_less: 'Hide', memberl: 'Members', kick: 'Remove', timel: 'Time', rp_cm: 'Reported', quad: 'Priority', ch_prev: 'Past challenges', google_btn: 'Sign in with Google', google_or: 'or sign up with email:', e_google_off: 'Google sign-in is not enabled yet. The leader must enable it in Firebase.', photo_pub: 'Post a photo', photo_pick: 'Pick from gallery or files', photo_cap: 'Caption', photo_do: 'Post', photo_ok: 'Photo posted', photo_wait: 'Photo sent to a moderator. It will appear once approved.', followers: 'Followers', sortl: 'Order', genrel: 'Type', e_perm: 'Access denied. Check that the Firebase Rules are updated and your email is confirmed.', dm: 'Messages', plan: 'Plan',
       libgate: 'Sign in to see the library.', addbook: 'Add a book', bk_title: 'Title', bk_author: 'Author', bk_lang: 'Language', bk_grades: 'Grades (for example: 5-8)', bk_desc: 'Short description',
       bk_file: 'PDF file name (for example: k7x2m9q4.pdf)', bk_hint: 'Upload the PDF to the books folder of the GitHub repository and type the file name here.', e_file: 'Invalid file name: Latin letters and digits only, ending in .pdf.', e_bk: 'Enter a title and an author.',
       readb: 'Read', share: 'Share', linkcopied: 'Link copied', openpdf: 'Open the PDF in a new tab', pdfhint: 'If the book does not show on your phone, press “Open the PDF in a new tab”.', bkdel: 'Delete book', sampleb: 'No books added yet.',
@@ -505,7 +567,7 @@ img.ava { object-fit: cover; }
   var ME = { ready: false, uid: null, verified: false, admin: false, blocked: false, profile: null, registering: false };
   var D = null, subs = [], MORE = {};
   function resetD() {
-    D = { feed: [], feedReady: false, feedErr: false, my: [], review: [], queue: [], us: { q: '', list: null }, comments: {}, csub: {}, pubu: {}, pubp: {}, badges: {}, blocked: {}, reports: [], books: [], follows: [], plan: null, dms: [], challenge: null, stats: null };
+    D = { feed: [], feedReady: false, feedErr: false, my: [], review: [], queue: [], us: { q: '', list: null }, comments: {}, csub: {}, pubu: {}, pubp: {}, badges: {}, blocked: {}, reports: [], books: [], chArch: [], rdg: null, follows: [], plan: null, dms: [], challenge: null, stats: null };
   }
   resetD();
   function sub(fn) { subs.push(fn); return fn; }
@@ -612,6 +674,7 @@ img.ava { object-fit: cover; }
     sub(F.onSnapshot(F.doc(fs, 'follows', uid), function (s) { D.follows = s.exists() ? (s.data().list || []) : []; softRender(); }, onErr));
     sub(F.onSnapshot(F.doc(fs, 'plans', uid), function (s) { D.plan = s.exists() ? s.data() : null; softRender(); }, onErr));
     sub(F.onSnapshot(F.query(F.collection(fs, 'dms'), F.where('users', 'array-contains', uid)), function (s) { D.dms = dd(s); softRender(); }, onErr));
+    sub(F.onSnapshot(F.query(F.collection(fs, 'challenges'), F.orderBy('at', 'desc'), F.limit(20)), function (s) { D.chArch = dd(s); softRender(); }, onErr));
     sub(F.onSnapshot(F.doc(fs, 'config', 'challenge'), function (s) { D.challenge = s.exists() ? s.data() : null; softRender(); }, onErr));
     sub(F.onSnapshot(F.collection(fs, 'badges'), function (s) { D.badges = {}; s.docs.forEach(function (d) { D.badges[d.id] = d.data(); }); softRender(); }, onErr));
     if (ME.admin) {
@@ -688,6 +751,20 @@ img.ava { object-fit: cover; }
     return (1 + lk * 2 + (p.cc || 0) * 3) / Math.pow(age + 1, 1.2);
   }
 
+  function workForm(res) {
+    if (!res && ui.modal && ui.modal.t === 'work' && ui.last) res = '<p class="res ' + (ui.last.st === 'published' ? 'b-ok' : ui.last.st === 'review' ? 'b-warn' : 'b-bad') + '"><b>' + t('bot') + ':</b> ' + t(ui.last.r) + '</p>';
+    return '<div class="f2"><label for="wt">' + t('title') + '<input type="text" id="wt" maxlength="80" value="' + esc(ui.prefill || '') + '"></label>' +
+      '<label for="wg">' + t('genre') + '<select id="wg"><option value="poem">' + t('poem') + '</option><option value="story">' + t('story') + '</option><option value="novel">' + t('novel') + '</option></select></label></div>' +
+      '<label for="wx">' + t('text') + '<textarea id="wx" maxlength="6000"></textarea></label>' +
+      '<label class="form" style="border:0;padding:0" for="wimg">' + t('photo_w') + '<input type="file" id="wimg" accept="image/*"></label>' + (imgOk(ui.wimg) ? '<div><img class="pimg" alt="" src="' + ui.wimg + '"> <button class="lnk" type="button" data-act="rmwimg">' + t('rmimg') + '</button></div>' : '') + (res || '') +
+      '<div><button class="btn" type="button" data-act="publish">' + t('publish') + '</button></div>';
+  }
+  function cmRep(pid, cid) {
+    if (!ME.admin) return '';
+    var r = D.reports.filter(function (x) { return x.kind === 'comment' && x.pid === pid && x.cid === cid; })[0];
+    if (!r) return '';
+    return ' <span class="badge b-warn">⚑ ' + t('rp_cm') + '</span> <button class="lnk" type="button" data-act="repdel" data-id="' + esc(r.id) + '">' + t('rp_del') + '</button> <button class="lnk" type="button" data-act="repok" data-id="' + esc(r.id) + '">' + t('rp_dismiss') + '</button>';
+  }
   function postCard(p) {
     var likes = Array.isArray(p.likes) ? p.likes : [], liked = !!ME.uid && has(likes, ME.uid), saved = has(mySaved(), p.id), cs = D.comments[p.id], open = ui.openC[p.id];
     var h = '<article class="post"><div class="who">' + avaHtml(p.author, p.ava) + '<div>' + authorLink(p) + '<small>' + plabel(p) + '</small></div>' +
@@ -699,9 +776,10 @@ img.ava { object-fit: cover; }
       '<button class="act" type="button" data-act="tc" data-id="' + esc(p.id) + '" aria-pressed="' + !!open + '">' + ICON.comment + (cs ? cs.length : (p.cc || '')) + '<span class="sr"> ' + t('comment') + '</span></button>' +
       '<button class="act" type="button" data-act="saveP" data-id="' + esc(p.id) + '" aria-pressed="' + saved + '">' + ICON.save + t('save') + '</button>' +
       (p.uid !== ME.uid ? '<button class="act" type="button" data-act="rep" data-kind="post" data-id="' + esc(p.id) + '">⚑ ' + t('report') + '</button>' : '') +
-      (ME.admin ? '<button class="act" type="button" data-act="adel" data-id="' + esc(p.id) + '">' + t('adel') + '</button>' : '') + '</div>';
+      (ME.admin ? '<button class="act" type="button" data-act="adel" data-id="' + esc(p.id) + '">' + t('adel') + '</button>' : '') +
+      (ME.admin && D.reports.some(function (x) { return x.kind === 'comment' && x.pid === p.id; }) ? '<span class="badge b-warn">⚑ ' + t('rp_cm') + '</span>' : '') + '</div>';
     if (open) {
-      h += '<div class="cm">' + (cs || []).map(function (c) { return '<p><b>' + esc(c.name) + '</b>' + esc(c.text) + (c.uid !== ME.uid ? ' <button class="lnk" type="button" data-act="rep" data-kind="comment" data-id="' + esc(p.id) + '" data-cid="' + esc(c.id) + '" title="' + esc(t('report')) + '">⚑</button>' : '') + '</p>'; }).join('') +
+      h += '<div class="cm">' + (cs || []).map(function (c) { return '<p><b>' + esc(c.name) + '</b>' + esc(c.text) + (c.uid !== ME.uid ? ' <button class="lnk" type="button" data-act="rep" data-kind="comment" data-id="' + esc(p.id) + '" data-cid="' + esc(c.id) + '" title="' + esc(t('report')) + '">⚑</button>' : '') + cmRep(p.id, c.id) + '</p>'; }).join('') +
         '<div class="row"><input type="text" id="ci-' + esc(p.id) + '" placeholder="' + esc(t('addc')) + '" maxlength="300"><button class="btn" type="button" data-act="sc" data-id="' + esc(p.id) + '">' + t('send') + '</button></div></div>';
     }
     return h + '</article>';
@@ -750,7 +828,8 @@ img.ava { object-fit: cover; }
         '<label for="ch-d">' + t('ch_desc') + '<input type="text" id="ch-d" maxlength="200" value="' + esc(chv.desc || '') + '"></label><div class="brow"><button class="btn alt" type="button" data-act="chset">' + t('save') + '</button><button class="lnk" type="button" data-act="chclear">' + t('ch_clear') + '</button></div></section>';
       h += '<section class="form"><h3>' + t('stats') + '</h3>' + (D.stats ? '<p>' + ['users', 'posts', 'clubs', 'members', 'books'].map(function (k) { return t('st_' + k) + ': <b>' + D.stats[k] + '</b>'; }).join(' · ') + '</p>' : '') + '<div><button class="btn alt" type="button" data-act="statsrun">' + t('st_count') + '</button></div></section>';
       h += '<section class="form"><h3>' + t('backup') + '</h3><p class="meta">' + t('backupnote') + '</p><div><button class="btn alt" type="button" data-act="backup">' + t('backup') + '</button></div></section>';
-      if (D.reports.length) h += '<div class="head"><h3>' + t('reports') + ' · ' + D.reports.length + '</h3></div>' + D.reports.map(function (x) {
+      var repL = D.reports.filter(function (x) { return x.kind !== 'comment'; });
+      if (repL.length) h += '<div class="head"><h3>' + t('reports') + ' · ' + repL.length + '</h3></div>' + repL.map(function (x) {
         return '<article class="post"><div class="who"><span class="tag">' + t('rp_' + x.kind) + '</span><small>' + esc(x.byName || '') + '</small></div><p class="body">' + esc(x.excerpt || '') + '</p>' +
           '<div class="brow sub"><button class="btn" type="button" data-act="repdel" data-id="' + esc(x.id) + '">' + t('rp_del') + '</button><button class="btn alt" type="button" data-act="repok" data-id="' + esc(x.id) + '">' + t('rp_dismiss') + '</button>' +
           (x.target ? '<button class="lnk" type="button" data-act="openp" data-id="' + esc(x.target) + '">' + t('sp') + '</button>' : '') + '</div></article>';
@@ -762,11 +841,7 @@ img.ava { object-fit: cover; }
           '<p class="meta sub">' + t(p.reason || 'r_link') + '</p><div class="brow sub"><button class="btn" type="button" data-act="approveQ" data-id="' + esc(p.id) + '">' + t('approve') + '</button><button class="btn alt" type="button" data-act="rejectQ" data-id="' + esc(p.id) + '">' + t('reject') + '</button></div></article>';
       }).join('');
     }
-    h += '<section class="form"><h3>' + t('newwork') + '</h3><div class="f2"><label for="wt">' + t('title') + '<input type="text" id="wt" maxlength="80" value="' + esc(ui.prefill || '') + '"></label>' +
-      '<label for="wg">' + t('genre') + '<select id="wg"><option value="poem">' + t('poem') + '</option><option value="story">' + t('story') + '</option><option value="novel">' + t('novel') + '</option></select></label></div>' +
-      '<label for="wx">' + t('text') + '<textarea id="wx" maxlength="6000"></textarea></label>' +
-      '<label class="form" style="border:0;padding:0" for="wimg">' + t('photo_w') + '<input type="file" id="wimg" accept="image/*"></label>' + (imgOk(ui.wimg) ? '<div><img class="pimg" alt="" src="' + ui.wimg + '"> <button class="lnk" type="button" data-act="rmwimg">' + t('rmimg') + '</button></div>' : '') + res +
-      '<div><button class="btn" type="button" data-act="publish">' + t('publish') + '</button></div></section>' +
+    h += '<section class="form"><h3>' + t('newwork') + '</h3>' + workForm(res) + '</section>' +
       '<div class="head"><h2>' + t('mywork') + '</h2></div>' +
       (mine.length ? mine.map(function (p) {
         return '<article class="post"><div class="who"><b>' + esc(p.title) + '</b><span class="tag">' + t(p.genre) + '</span><span class="badge ' + (p.col === 'posts' ? 'b-ok' : 'b-warn') + '">' + t(p.col === 'posts' ? 'st_published' : 'st_review') + '</span></div><p class="body">' + esc(p.text) + '</p>' + (imgOk(p.img) ? '<img class="pimg" alt="" src="' + p.img + '">' : '') +
@@ -846,6 +921,9 @@ img.ava { object-fit: cover; }
     if (m.t === 'reader') return readerModal(m.id);
     if (m.t === 'photo') return photoModal(m.id);
     if (m.t === 'photonew') return photoNewModal();
+    if (m.t === 'work') return workModal();
+    if (m.t === 'quiz') return quizModal();
+    if (m.t === 'rating') return ratingModal();
     var b = allBooks().filter(function (x) { return x.id === m.id; })[0];
     if (!b) return '';
     return wrap('<h3 id="mt">' + esc(b.t) + '</h3><p class="meta">' + esc(b.a) + '</p><p>' + esc(b.d) + '</p>' +
@@ -915,7 +993,7 @@ img.ava { object-fit: cover; }
     $('#theme').innerHTML = ico('<path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/>');
     $('#theme').setAttribute('aria-label', t('themeb'));
     $('#theme').title = t('themeb');
-    $('#foot').innerHTML = esc(t('foot')) + ' <button class="lnk" type="button" data-act="privacy">' + t('privacy') + '</button>';
+    $('#foot').innerHTML = esc(t('foot')) + ' <button class="lnk" type="button" data-act="privacy">' + t('privacy') + '</button><div class="foot-ig"><a href="https://www.instagram.com/zerde_club_/" target="_blank" rel="noopener">📷 ' + esc(t('ig')) + '</a></div>';
     var bh = location.hash.match(/^#book-(.+)$/);
     if (bh && ME.uid && !ui.modal && ui.autoBook !== bh[1] && allBooks().some(function (x) { return x.id === bh[1] && x.real; })) { ui.autoBook = bh[1]; ui.modal = { t: 'reader', id: bh[1] }; }
     if (r === 'profile' && ui.lastRoute !== 'profile' && ME.uid) { var sv = lsGet(engKey(), null), tot = engTotal(); ui.engNote = sv === null ? 0 : Math.max(0, tot - sv); if (D.my.length || sv === null) lsSet(engKey(), tot); }
@@ -1118,6 +1196,7 @@ img.ava { object-fit: cover; }
     }
     else if (a === 'mark') {
       if (!need()) return;
+      if (!markGate(id)) return;
       F.updateDoc(F.doc(fs, 'users', ME.uid), { read: has(myRead(), id) ? F.arrayRemove(id) : F.arrayUnion(id) }).catch(fail);
       return;
     }
@@ -1167,7 +1246,7 @@ img.ava { object-fit: cover; }
           F.setDoc(F.doc(fs, 'reviewQueue', pid), Object.assign(base, { status: 'review', reason: ui.last.r })).catch(bad2);
         }
       }
-      if (!keep) ui.wimg = null;
+      if (!keep) { ui.wimg = null; if (ui.modal && ui.modal.t === 'work') { ui.modal = null; toast(t(ui.last.r)); } }
       return render(keep);
     }
     render();
@@ -1220,7 +1299,7 @@ img.ava { object-fit: cover; }
 
   /* ----- books ----- */
   function allBooks() {
-    return D.books.length ? D.books.map(function (b) { return { id: b.id, t: b.title, a: b.author, l: b.lang || 'kk', g: b.grades || '', d: b.desc || '', o: 1, file: b.file, real: 1 }; }) : [];
+    return D.books.length ? D.books.map(function (b) { return { id: b.id, t: b.title, a: b.author, l: b.lang || 'kk', g: b.grades || '', d: b.desc || '', o: 1, file: b.file, real: 1, q: b.q || '', o: b.o || null }; }) : [];
   }
   function folLoad(uid) {
     ui.fc = ui.fc || {};
@@ -1245,6 +1324,7 @@ img.ava { object-fit: cover; }
       h += '<section class="form"><h3>' + t('addbook') + '</h3><p class="meta">' + t('bk_hint') + '</p>' +
         '<div class="f2"><label for="bk-t">' + t('bk_title') + '<input type="text" id="bk-t" maxlength="100"></label><label for="bk-a">' + t('bk_author') + '<input type="text" id="bk-a" maxlength="80"></label></div>' +
         '<div class="f2"><label for="bk-l">' + t('bk_lang') + '<select id="bk-l"><option value="kk">Қазақша</option><option value="ru">Русский</option><option value="en">English</option></select></label><label for="bk-g">' + t('bk_grades') + '<input type="text" id="bk-g" maxlength="12"></label></div>' +
+        '<label for="bk-q">' + t('bk_q') + '<input type="text" id="bk-q" maxlength="200"></label><div class="f2"><label for="bk-o0">' + t('bk_o0') + '<input type="text" id="bk-o0" maxlength="100"></label><label for="bk-o1">' + t('bk_o1') + '<input type="text" id="bk-o1" maxlength="100"></label></div><div class="f2"><label for="bk-o2">' + t('bk_o2') + '<input type="text" id="bk-o2" maxlength="100"></label><label for="bk-o3">' + t('bk_o3') + '<input type="text" id="bk-o3" maxlength="100"></label></div>' +
         '<label for="bk-d">' + t('bk_desc') + '<input type="text" id="bk-d" maxlength="300"></label><label for="bk-f">' + t('bk_file') + '<input type="text" id="bk-f" maxlength="80" autocomplete="off"></label>' +
         (ui.bkerr ? '<p class="res b-bad">' + t(ui.bkerr) + '</p>' : '') + '<div><button class="btn" type="button" data-act="addbook">' + t('add') + '</button></div></section>';
     }
@@ -1253,7 +1333,7 @@ img.ava { object-fit: cover; }
     h += list.length ? '<div class="grid">' + list.map(function (b) {
       var done = has(rd, b.id);
       return '<div class="book"><div class="cover c' + hue(b.id + b.t) + '">' + esc(b.t) + '</div><div><b>' + esc(b.a) + '</b><br><span class="pill-lang">' + nm[b.l] + (b.g ? ' · ' + esc(b.g) + ' ' + t('gr') : '') + '</span></div>' +
-        '<p class="d">' + esc(b.d) + '</p>' + (b.real ? '' : '<div><span class="badge ' + (b.o ? 'b-ok' : 'b-warn') + '">' + (b.o ? t('open') : t('cardonly')) + '</span></div>') +
+        '<p class="d">' + esc(b.d) + '</p>' + (b.real && D.rdg && rdDays(b.id) + rdToday(b.id) > 0 && !done ? '<p class="meta">🫙 ' + rdDays(b.id) + '/' + RD_DAYS + ' ' + t('jar_d') + '</p>' : '') + (b.real ? '' : '<div><span class="badge ' + (b.o ? 'b-ok' : 'b-warn') + '">' + (b.o ? t('open') : t('cardonly')) + '</span></div>') +
         '<div class="brow">' + (b.real ? '<button class="btn" type="button" data-act="bookopen" data-id="' + esc(b.id) + '">' + t('readb') + '</button><button class="btn alt" type="button" data-act="bookshare" data-id="' + esc(b.id) + '">' + t('share') + '</button>'
           : '<button class="btn alt" type="button" data-act="book" data-id="' + b.id + '">' + (b.o ? t('rd') : t('info')) + '</button>') +
         (b.real ? '' : '<button class="btn ' + (done ? 'gold' : 'alt') + '" type="button" data-act="mark" data-id="' + b.id + '" aria-pressed="' + done + '">' + (done ? t('unmark') : t('mark')) + '</button>') + '</div>' +
@@ -1267,7 +1347,7 @@ img.ava { object-fit: cover; }
     if (!b) return '';
     var src = 'books/' + encodeURIComponent(b.file);
     return '<div class="back"><div class="card wide" role="dialog" aria-modal="true" aria-labelledby="mt"><h3 id="mt">' + esc(b.t) + '</h3><p class="meta">' + esc(b.a) + '</p>' +
-      '<iframe class="pdf" title="' + esc(b.t) + '" src="' + src + '"></iframe><p class="meta">' + t('pdfhint') + '</p>' +
+      jarBox(b.id) + '<iframe class="pdf" title="' + esc(b.t) + '" src="' + src + '"></iframe><p class="meta">' + t('pdfhint') + '</p>' +
       '<div class="brow"><a class="btn alt" href="' + src + '" target="_blank" rel="noopener">' + t('openpdf') + '</a><button class="btn alt" type="button" data-act="bookshare" data-id="' + esc(b.id) + '">' + t('share') + '</button>' +
       '<button class="btn ' + (has(myRead(), b.id) ? 'gold' : 'alt') + '" type="button" data-act="mark" data-id="' + esc(b.id) + '">' + (has(myRead(), b.id) ? t('unmark') : t('mark')) + '</button><button class="btn" type="button" data-act="bookclose">' + t('close') + '</button></div></div></div>';
   }
@@ -1303,31 +1383,40 @@ img.ava { object-fit: cover; }
   function planObj() { var p = D.plan || {}; return { goal: p.goal || null, items: (p.items || []).slice() }; }
   function savePlan(p) { return F.setDoc(F.doc(fs, 'plans', ME.uid), { goal: p.goal || null, items: p.items }).catch(fail); }
   function goalProgress(g) { return g ? Math.max(0, myRead().length - (g.base || 0)) : 0; }
+  var EMO = ['📚', '✍️', '🎧', '📝', '🎯', '⭐'], QEM = ['🔥', '🎯', '⚡', '🌿'];
+  function ring(pct, big, small) {
+    var C = 2 * Math.PI * 46, off = C * (1 - pct / 100);
+    return '<div class="ring"><svg viewBox="0 0 110 110" aria-hidden="true"><circle cx="55" cy="55" r="46" class="rg0"/><circle cx="55" cy="55" r="46" class="rg1" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + off.toFixed(1) + '"/></svg><div class="rgt"><b>' + big + '</b><small>' + small + '</small></div></div>';
+  }
   function viewPlan() {
-    var head = '<div class="head"><h2>' + t('plan_t') + '</h2><p class="meta">' + t('plan_sub') + '</p></div>';
+    var head = '<div class="head"><h2>' + t('plan_t') + '</h2><p class="meta">🔒 ' + t('plan_sub') + '</p></div>';
     if (FBFAIL) return head + '<p class="empty">' + t('dbfail') + '</p>';
     if (!ME.ready) return head + '<p class="empty">…</p>';
     if (!ME.uid) return head + gate(t('feedgate'), 'openreg', t('login'));
     var pl = planObj(), g = pl.goal, h = head, td = today();
+    var tot = pl.items.length, dn0 = pl.items.filter(function (x) { return x.done; }).length, ov = pl.items.filter(function (x) { return x.due && x.due < td && !x.done; }).length;
     if (g) {
       var dn = goalProgress(g), pct = Math.min(100, Math.round(dn / g.n * 100)), left = Math.ceil((new Date(g.by + 'T23:59:59') - Date.now()) / 86400000);
-      var st = dn >= g.n ? '<span class="badge b-ok">' + t('goal_done') + '</span>' : left < 0 ? '<span class="badge b-bad">' + t('goal_over') + '</span>' : '<span class="meta">' + left + ' ' + t('goal_left') + '</span>';
-      h += '<section class="prof"><h3>' + t('goal_t') + '</h3><p>' + g.n + ' ' + t('goal_text') + ' ' + esc(g.by) + '</p>' +
-        '<div class="meter" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + pct + '%"></i></div><p class="meta">' + dn + '/' + g.n + ' ' + t('goal_prog') + ' · ' + st + '</p>' +
-        '<div><button class="lnk" type="button" data-act="goalclear">' + t('goal_clear') + '</button></div></section>';
+      var em = dn >= g.n ? '🏆' : pct >= 75 ? '🚀' : pct >= 25 ? '🔥' : '🌱';
+      var st = dn >= g.n ? '<span class="badge b-ok">' + t('goal_done') + '</span>' : left < 0 ? '<span class="badge b-bad">' + t('goal_over') + '</span>' : '<span class="chipd">⏳ ' + left + ' ' + t('goal_left') + '</span>';
+      h += '<section class="goal"><div class="goalr">' + ring(pct, pct + '%', dn + '/' + g.n) + '<div class="goali"><h3>🎯 ' + t('goal_t') + ' ' + em + '</h3><p>📚 ' + g.n + ' ' + t('goal_text') + ' <b>' + esc(fmtD(g.by)) + '</b></p><p>' + st + '</p>' +
+        '<div><button class="lnk" type="button" data-act="goalclear">' + t('goal_clear') + '</button></div></div></div></section>';
     } else {
-      h += '<section class="form"><h3>' + t('goal_set') + '</h3><div class="f2"><label for="pg-n">' + t('goal_n') + '<input type="number" id="pg-n" min="1" max="100"></label><label for="pg-by">' + t('goal_by') + '<input type="date" id="pg-by" min="' + td + '"></label></div>' +
+      h += '<section class="goal empty0"><h3>🎯 ' + t('goal_set') + '</h3><div class="f2"><label for="pg-n">📚 ' + t('goal_n') + '<input type="number" id="pg-n" min="1" max="100"></label><label for="pg-by">📅 ' + t('goal_by') + '<input type="date" id="pg-by" min="' + td + '"></label></div>' +
         (ui.perr ? '<p class="res b-bad">' + t(ui.perr) + '</p>' : '') + '<div><button class="btn" type="button" data-act="goalset">' + t('goal_set') + '</button></div></section>';
     }
-    h += '<section class="form"><h3>' + t('task_new') + '</h3><label for="pt-t">' + t('task_t') + '<input type="text" id="pt-t" maxlength="100"></label><div class="f2"><label for="pt-q">' + ROM.join('/') + '<select id="pt-q">' +
-      [1, 2, 3, 4].map(function (q) { return '<option value="' + q + '">' + ROM[q - 1] + ' · ' + t('q' + q) + '</option>'; }).join('') + '</select></label><label for="pt-d">' + t('task_d') + '<input type="date" id="pt-d"></label></div>' +
+    if (tot) h += '<div class="stats3"><span class="chipd">📋 ' + tot + '</span><span class="chipd ok">✅ ' + dn0 + '</span>' + (ov ? '<span class="chipd bad">⏰ ' + ov + '</span>' : '') + '</div>';
+    var pe = ui.pemo || EMO[0];
+    h += '<section class="form addtask"><h3>＋ ' + t('task_new') + '</h3><div class="emos" role="group">' + EMO.map(function (e) { return '<button type="button" class="emo" data-act="planemo" data-e="' + e + '" aria-pressed="' + (e === pe) + '">' + e + '</button>'; }).join('') + '</div>' +
+      '<label for="pt-t">' + t('task_t') + '<input type="text" id="pt-t" maxlength="100"></label><div class="f2"><label for="pt-q">' + t('quad') + '<select id="pt-q">' +
+      [1, 2, 3, 4].map(function (q) { return '<option value="' + q + '">' + QEM[q - 1] + ' ' + t('q' + q) + '</option>'; }).join('') + '</select></label><label for="pt-d">' + t('task_d') + '<input type="date" id="pt-d"></label></div>' +
       (ui.terr ? '<p class="res b-bad">' + t(ui.terr) + '</p>' : '') + '<div><button class="btn" type="button" data-act="planadd">' + t('add') + '</button></div></section>';
     h += '<div class="mx">' + [1, 2, 3, 4].map(function (q) {
-      var its = pl.items.filter(function (x) { return x.q === q; });
-      return '<div class="mxq q' + q + '"><h4><span class="qn">' + ROM[q - 1] + '</span>' + t('q' + q) + '</h4>' + (its.length ? its.map(function (x) {
+      var its = pl.items.filter(function (x) { return x.q === q; }).sort(function (a, b) { var da = a.done ? 1 : 0, db = b.done ? 1 : 0; if (da !== db) return da - db; return (a.due || '9') < (b.due || '9') ? -1 : 1; });
+      return '<div class="mxq q' + q + '"><h4><span class="qn">' + QEM[q - 1] + '</span><span>' + t('q' + q) + '</span><small>' + its.filter(function (x) { return x.done; }).length + '/' + its.length + '</small></h4>' + (its.length ? its.map(function (x) {
         var over = x.due && x.due < td && !x.done;
-        return '<div class="mxi"><button class="chk" type="button" data-act="plantoggle" data-id="' + esc(x.id) + '" aria-pressed="' + !!x.done + '" aria-label="' + esc(x.t) + '"></button><div class="mxt' + (x.done ? ' dn' : '') + '">' + esc(x.t) +
-          (x.due ? '<small class="due' + (over ? ' over' : '') + '">' + esc(fmtD(x.due)) + '</small>' : '') + '</div><button class="lnk" type="button" data-act="plandel" data-id="' + esc(x.id) + '" aria-label="' + t('del') + '">×</button></div>';
+        return '<div class="mxi"><button class="chk" type="button" data-act="plantoggle" data-id="' + esc(x.id) + '" aria-pressed="' + !!x.done + '" aria-label="' + esc(x.t) + '">' + (x.done ? '✓' : '') + '</button><div class="mxt' + (x.done ? ' dn' : '') + '">' + (x.e ? '<span class="te">' + esc(x.e) + '</span> ' : '') + esc(x.t) +
+          (x.due ? '<small class="due' + (over ? ' over' : '') + '">' + (over ? '⏰ ' : '📅 ') + esc(fmtD(x.due)) + '</small>' : '') + '</div><button class="lnk" type="button" data-act="plandel" data-id="' + esc(x.id) + '" aria-label="' + t('del') + '">×</button></div>';
       }).join('') : '<p class="meta">' + t('none2') + '</p>') + '</div>';
     }).join('') + '</div>';
     return h;
@@ -1402,7 +1491,7 @@ img.ava { object-fit: cover; }
     if (!ME.uid) return 0;
     if (id === 'dm') return D.dms.filter(function (c) { return dmIn(c) || dmUnread(c); }).length;
     if (id === 'clubs') { var n = DBX.jr.filter(function (r) { return DBX.owner || r.leaderId === ME.uid; }).length; if (DBX.owner) n += DBX.reqs.filter(function (r) { return !DBX.dec[r.id]; }).length; return n; }
-    if (id === 'profile') { var m = engNew(); if (ME.admin) m += D.queue.length + D.reports.length; return m; }
+    if (id === 'profile') { var m = engNew(); if (ME.admin) m += D.queue.length + D.reports.filter(function (x) { return x.kind !== 'comment'; }).length; return m; }
     return 0;
   }
   function myBadges() {
@@ -1417,7 +1506,80 @@ img.ava { object-fit: cover; }
   }
 
   /* ----- after-render hook and challenge banner ----- */
+
+  /* ---------- reading jar: 15 minutes a day, 5 days, then a control question ---------- */
+  var RD_SEC = 900, RD_DAYS = 5, rdDirty = {}, rdTicks = 0, rdBusy = false;
+  function rdDoc(bid) { return (D.rdg && D.rdg[bid]) || { days: {} }; }
+  function rdDays(bid) { var d = rdDoc(bid).days || {}; return Object.keys(d).filter(function (k) { return d[k] >= RD_SEC; }).length; }
+  function rdToday(bid) { var v = (rdDoc(bid).days || {})[today()] || 0; return v >= RD_SEC ? 0 : v; }
+  function rdFull(bid) { return rdDays(bid) >= RD_DAYS; }
+  function rdFrac(bid) { return Math.min(1, (rdDays(bid) + rdToday(bid) / RD_SEC) / RD_DAYS); }
+  function rdLoad(force) {
+    if ((D.rdg && !force) || rdBusy || !ME.uid) return;
+    rdBusy = true;
+    F.getDocs(F.query(F.collection(fs, 'reading'), F.where('uid', '==', ME.uid))).then(function (s) {
+      var m = D.rdg || {};
+      s.docs.forEach(function (d) {
+        var x = d.data(); if (!x || !x.bookId) return;
+        var l = m[x.bookId];
+        if (l) Object.keys(x.days || {}).forEach(function (k) { l.days[k] = Math.max(l.days[k] || 0, x.days[k]); }); else m[x.bookId] = x;
+      });
+      D.rdg = m; rdBusy = false;
+      if (ui.modal && ui.modal.t === 'reader') rdPaint(ui.modal.id); else softRender();
+    }).catch(function () { D.rdg = D.rdg || {}; rdBusy = false; });
+  }
+  function rdFlush() {
+    if (!ME.uid || !D || !D.rdg) return;
+    Object.keys(rdDirty).forEach(function (bid) {
+      var d = D.rdg[bid]; delete rdDirty[bid];
+      if (!d) return;
+      var ks = Object.keys(d.days).sort();
+      while (ks.length > 35) delete d.days[ks.shift()];
+      F.setDoc(F.doc(fs, 'reading', ME.uid + '__' + bid), { uid: ME.uid, bookId: bid, days: d.days, at: Date.now() }).catch(function () {});
+    });
+  }
+  function jarBox(bid) {
+    return '<div class="jarbox"><div class="jar" aria-hidden="true"><div class="jarfill" id="jarfill" style="height:' + Math.round(rdFrac(bid) * 100) + '%"></div></div><div style="min-width:0"><b id="jartxt"></b><p class="meta" id="jarsub"></p><div class="jdots" id="jardots"></div></div></div>';
+  }
+  function rdPaint(bid) {
+    var f = document.getElementById('jarfill');
+    if (!f) return;
+    var n = rdDays(bid), td = rdToday(bid), full = rdFull(bid);
+    f.style.height = Math.round(rdFrac(bid) * 100) + '%';
+    var a = document.getElementById('jartxt'), b2 = document.getElementById('jarsub'), c = document.getElementById('jardots');
+    if (a) a.textContent = '🫙 ' + t('jar_t') + ': ' + n + '/' + RD_DAYS + ' ' + t('jar_d');
+    if (b2) b2.textContent = full ? t('jar_full') : (td ? t('jar_today') + ': ' + Math.floor(td / 60) + '/' + (RD_SEC / 60) + ' ' + t('jar_min') + ' · ' : '') + (full ? '' : t('jar_hint'));
+    if (c) { var h = ''; for (var i = 0; i < RD_DAYS; i++) h += '<span class="jd' + (i < n ? ' on' : '') + '"></span>'; c.innerHTML = h; }
+  }
+  function markGate(id) {
+    if (has(myRead(), id)) return true;
+    var b = allBooks().filter(function (x) { return x.id === id; })[0];
+    if (!b) return true;
+    if (!rdFull(id)) { toast(t('jar_not').replace('{n}', rdDays(id)).replace('{m}', RD_DAYS)); return false; }
+    if (b.q && b.o && b.o.length >= 2) { ui.modal = { t: 'quiz', id: id }; ui.quizres = null; render(); return false; }
+    return true;
+  }
+  function hsh(s) { var h = 7; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 100003; return h; }
+  function quizModal() {
+    var b = allBooks().filter(function (x) { return x.id === ui.modal.id; })[0];
+    if (!b || !b.o) return '';
+    var ord = b.o.map(function (_, i) { return i; }).sort(function (x, y) { return hsh(ME.uid + b.id + x) - hsh(ME.uid + b.id + y) || x - y; });
+    return '<div class="back"><div class="card" role="dialog" aria-modal="true" aria-labelledby="mt"><h3 id="mt">' + t('quiz_t') + '</h3><p class="meta">' + esc(b.t) + '</p><p><b>' + esc(b.q) + '</b></p><div class="quizl">' +
+      ord.map(function (i) { return '<button class="btn alt quizo" type="button" data-act="quizans" data-id="' + esc(b.id) + '" data-i="' + i + '">' + esc(b.o[i]) + '</button>'; }).join('') + '</div>' +
+      (ui.quizres === 'bad' ? '<p class="res b-bad">' + t('quiz_bad') + '</p>' : '') + '<div class="brow"><button class="btn alt" type="button" data-act="mclose">' + t('close') + '</button></div></div></div>';
+  }
+  setInterval(function () {
+    var m = ui.modal, reading = m && m.t === 'reader' && ME.uid && ME.verified && D && D.rdg && document.visibilityState === 'visible';
+    if (reading) {
+      var bid = m.id, d = D.rdg[bid] || (D.rdg[bid] = { uid: ME.uid, bookId: bid, days: {} }), k = today();
+      d.days[k] = Math.min(3600, (d.days[k] || 0) + 10); rdDirty[bid] = 1; rdPaint(bid); rdTicks++;
+      if (rdTicks % 6 === 0) rdFlush();
+    } else if (Object.keys(rdDirty).length) rdFlush();
+  }, 10000);
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') rdFlush(); });
   function moreAfter() {
+    rdLoad();
+    if (ui.modal && ui.modal.t === 'reader') rdPaint(ui.modal.id);
     var c = ui.dmOpen && D.dms.filter(function (x) { return x.id === ui.dmOpen; })[0];
     var want = route() === 'dm' && ME.uid && c && c.status === 'open' && !ui.q.trim() && !ui.pv && !ui.dmNew;
     if (want) { if (dmSubId !== ui.dmOpen) openDm(ui.dmOpen); paintDm(); } else if (dmSub) closeDm();
@@ -1425,11 +1587,20 @@ img.ava { object-fit: cover; }
   function chBanner() {
     var c = D.challenge;
     if (!c || !c.title || (c.until && c.until < today())) return '';
-    return '<div class="res b-ok banner"><span><b>' + t('ch_t') + ':</b> ' + esc(c.title) + (c.desc ? ' · ' + esc(c.desc) : '') + (c.until ? ' · ' + t('ch_to') + ' ' + esc(fmtD(c.until)) : '') + '</span><button class="btn" type="button" data-act="chjoin">' + t('ch_join') + '</button></div>';
+    return '<div class="res b-ok banner"><span><b>🏁 ' + t('ch_t') + ':</b> ' + esc(c.title) + (c.desc ? ' · ' + esc(c.desc) : '') + (c.until ? ' · ' + t('ch_to') + ' ' + esc(fmtD(c.until)) : '') + '</span><button class="btn" type="button" data-act="chjoin">' + t('ch_join') + '</button></div>' + chArchive();
+  }
+  function chArchive() {
+    var cur = D.challenge && D.challenge.aid, ar = (D.chArch || []).filter(function (x) { return x.id !== cur; });
+    if (!ar.length) return '';
+    return '<div class="charch"><button class="lnk" type="button" data-act="charch">' + (ui.charch ? '▾ ' : '▸ ') + t('ch_prev') + ' · ' + ar.length + '</button>' + (ui.charch ? '<ul class="list2">' + ar.map(function (x) { return '<li><b>' + esc(x.title) + '</b>' + (x.desc ? ' · ' + esc(x.desc) : '') + (x.until ? ' <span class="meta">(' + t('ch_to') + ' ' + esc(fmtD(x.until)) + ')</span>' : '') + '</li>'; }).join('') + '</ul>' : '') + '</div>';
+  }
+  function workModal() {
+    return '<div class="back"><div class="card" role="dialog" aria-modal="true" aria-labelledby="mt"><h3 id="mt">' + t('newwork') + '</h3>' + workForm('') +
+      '<div class="brow"><button class="btn alt" type="button" data-act="mclose">' + t('close') + '</button></div></div></div>';
   }
 
   /* ----- actions ----- */
-  ['bookopen', 'photoopen', 'photonew', 'photopub', 'mclose', 'google', 'bookclose', 'bookshare', 'addbook', 'delbook', 'goalset', 'goalclear', 'planadd', 'plantoggle', 'plandel', 'follow', 'dmnew', 'dmopen', 'dmback', 'dmsendreq', 'dmacc', 'dmdec', 'dmsend', 'chset', 'chclear', 'chjoin', 'statsrun', 'rmava', 'rmwimg'].forEach(function (k) { MORE[k] = 1; });
+  ['bookopen', 'photoopen', 'photonew', 'photopub', 'mclose', 'planemo', 'charch', 'chwork', 'google', 'bookclose', 'bookshare', 'addbook', 'delbook', 'goalset', 'goalclear', 'planadd', 'plantoggle', 'plandel', 'follow', 'dmnew', 'dmopen', 'dmback', 'dmsendreq', 'dmacc', 'dmdec', 'dmsend', 'chset', 'chclear', 'chjoin', 'statsrun', 'rmava', 'rmwimg', 'quizans'].forEach(function (k) { MORE[k] = 1; });
   document.addEventListener('click', function (e) {
     var el = e.target.closest('[data-act]');
     if (!el || !MORE[el.dataset.act]) return;
@@ -1445,7 +1616,14 @@ img.ava { object-fit: cover; }
       });
       return;
     }
-    else if (a === 'mclose') { ui.modal = null; }
+    else if (a === 'mclose') { ui.modal = null; ui.quizres = null; }
+    else if (a === 'quizans') {
+      if (!need()) return;
+      if (el.dataset.i === '0') {
+        F.updateDoc(F.doc(fs, 'users', ME.uid), { read: F.arrayUnion(id) }).catch(fail);
+        ui.modal = null; ui.quizres = null; toast(t('quiz_ok'));
+      } else { ui.quizres = 'bad'; return render(true); }
+    }
     else if (a === 'photonew') { if (!need()) return; ui.pimg = null; ui.perr = null; ui.modal = { t: 'photonew' }; }
     else if (a === 'photopub') {
       if (!need()) return;
@@ -1461,7 +1639,7 @@ img.ava { object-fit: cover; }
       return;
     }
     else if (a === 'photoopen') { ui.modal = { t: 'photo', id: id }; }
-    else if (a === 'bookopen') { ui.modal = { t: 'reader', id: id }; }
+    else if (a === 'bookopen') { rdFlush(); rdLoad(true); ui.modal = { t: 'reader', id: id }; }
     else if (a === 'bookclose') { ui.modal = null; ui.autoBook = id || ui.autoBook; try { history.replaceState(null, '', location.pathname + '#library'); } catch (_) {} }
     else if (a === 'bookshare') { shareBook(id); return; }
     else if (a === 'addbook') {
@@ -1469,9 +1647,14 @@ img.ava { object-fit: cover; }
       var bt = val('bk-t').trim(), ba = val('bk-a').trim(), bf = val('bk-f').trim();
       if (!bt || !ba) { ui.bkerr = 'e_bk'; return render(true); }
       if (!/^[A-Za-z0-9_.\-]{1,80}\.pdf$/i.test(bf)) { ui.bkerr = 'e_file'; return render(true); }
+      var bq = val('bk-q').trim(), bo = ['bk-o0', 'bk-o1', 'bk-o2', 'bk-o3'].map(function (k) { return val(k).trim().slice(0, 100); });
+      var bo0 = bo[0], bwr = bo.slice(1).filter(Boolean);
+      if (bq && (!bo0 || !bwr.length)) { ui.bkerr = 'e_bkq'; return render(true); }
       ui.bkerr = null;
-      F.addDoc(F.collection(fs, 'books'), { title: bt.slice(0, 100), author: ba.slice(0, 80), lang: val('bk-l'), grades: val('bk-g').trim().slice(0, 12), desc: val('bk-d').trim().slice(0, 300), file: bf, at: Date.now() }).then(function () { toast(t('savedok')); }).catch(fail);
-      ['bk-t', 'bk-a', 'bk-g', 'bk-d', 'bk-f'].forEach(function (k) { var x = document.getElementById(k); if (x) x.value = ''; });
+      var bdoc = { title: bt.slice(0, 100), author: ba.slice(0, 80), lang: val('bk-l'), grades: val('bk-g').trim().slice(0, 12), desc: val('bk-d').trim().slice(0, 300), file: bf, at: Date.now() };
+      if (bq) { bdoc.q = bq.slice(0, 200); bdoc.o = [bo0].concat(bwr); }
+      F.addDoc(F.collection(fs, 'books'), bdoc).then(function () { toast(t('savedok')); }).catch(fail);
+      ['bk-t', 'bk-a', 'bk-g', 'bk-d', 'bk-f', 'bk-q', 'bk-o0', 'bk-o1', 'bk-o2', 'bk-o3'].forEach(function (k) { var x = document.getElementById(k); if (x) x.value = ''; });
       return render(true);
     }
     else if (a === 'delbook') { if (ME.admin) F.deleteDoc(F.doc(fs, 'books', id)).catch(fail); return; }
@@ -1488,10 +1671,11 @@ img.ava { object-fit: cover; }
       if (!tt) { ui.terr = 'e_task'; return render(true); }
       if (moderate(tt).st === 'rejected') { ui.terr = 'r_bad'; return render(true); }
       var p3 = planObj(); if (p3.items.length >= 60) return;
-      p3.items.push({ id: rid(), t: tt.slice(0, 100), q: q >= 1 && q <= 4 ? q : 1, due: dd2 || '', done: false }); ui.terr = null;
+      p3.items.push({ id: rid(), t: tt.slice(0, 100), q: q >= 1 && q <= 4 ? q : 1, due: dd2 || '', done: false, e: ui.pemo || EMO[0] }); ui.terr = null;
       ['pt-t', 'pt-d'].forEach(function (k) { var x = document.getElementById(k); if (x) x.value = ''; });
       savePlan(p3); return render(true);
     }
+    else if (a === 'planemo') { ui.pemo = el.dataset.e; return render(true); }
     else if (a === 'plantoggle') { var p4 = planObj(); p4.items.forEach(function (x) { if (x.id === id) x.done = !x.done; }); savePlan(p4); return; }
     else if (a === 'plandel') { var p5 = planObj(); p5.items = p5.items.filter(function (x) { return x.id !== id; }); savePlan(p5); return; }
     else if (a === 'follow') {
@@ -1525,10 +1709,17 @@ img.ava { object-fit: cover; }
     else if (a === 'chset') {
       if (!ME.admin) return;
       var ct = val('ch-t').trim(); if (!ct) return;
-      F.setDoc(F.doc(fs, 'config', 'challenge'), { title: ct.slice(0, 80), desc: val('ch-d').trim().slice(0, 200), until: val('ch-u') || '' }).then(function () { toast(t('savedok')); }).catch(fail); return;
+      var cd0 = { title: ct.slice(0, 80), desc: val('ch-d').trim().slice(0, 200), until: val('ch-u') || '', at: Date.now(), aid: rid() };
+      F.setDoc(F.doc(fs, 'challenges', cd0.aid), cd0).then(function () { return F.setDoc(F.doc(fs, 'config', 'challenge'), cd0); }).then(function () { toast(t('savedok')); }).catch(fail); return;
     }
-    else if (a === 'chclear') { if (ME.admin) F.deleteDoc(F.doc(fs, 'config', 'challenge')).catch(fail); return; }
-    else if (a === 'chjoin') { ui.prefill = D.challenge ? D.challenge.title : ''; if (location.hash === '#profile') render(); else location.hash = '#profile'; return; }
+    else if (a === 'chclear') {
+      if (!ME.admin) return;
+      var cc0 = D.challenge, pr = Promise.resolve();
+      if (cc0 && !cc0.aid) { pr = F.setDoc(F.doc(fs, 'challenges', rid()), { title: cc0.title || '', desc: cc0.desc || '', until: cc0.until || '', at: Date.now() }); }
+      pr.then(function () { return F.deleteDoc(F.doc(fs, 'config', 'challenge')); }).then(function () { toast(t('savedok')); }).catch(fail); return;
+    }
+    else if (a === 'charch') { ui.charch = !ui.charch; return render(true); }
+    else if (a === 'chjoin') { if (!need()) return; ui.prefill = D.challenge ? D.challenge.title : ''; ui.wimg = null; ui.last = null; ui.modal = { t: 'work' }; }
     else if (a === 'statsrun') {
       if (!ME.admin) return;
       var cols = ['users', 'posts', 'clubs', 'members', 'books'];
@@ -1578,7 +1769,7 @@ img.ava { object-fit: cover; }
 
     /* ---------- Clubs: shared store (db capability) ---------- */
   var dirty = false;
-  var DBX = { ready: false, err: false, db: null, uid: null, owner: false, clubs: {}, dec: {}, members: [], cdata: {}, myReq: [], reqs: [], jr: [], chat: [], chatId: null, unsub: null };
+  var DBX = { ready: false, err: false, db: null, uid: null, owner: false, clubs: {}, dec: {}, members: [], cdata: {}, polls: {}, pollsReady: false, myReq: [], reqs: [], jr: [], chat: [], chatId: null, unsub: null };
   var LNAMES = { kk: 'Қазақша', ru: 'Русский', en: 'English' };
   var STYPES = ['quiz', 'debate', 'disc', 'other'];
   var ens = {};
@@ -1590,7 +1781,8 @@ img.ava { object-fit: cover; }
     if (!iso) return t('tbd');
     var d = new Date(iso);
     if (isNaN(d.getTime())) return t('tbd');
-    return p2(d.getDate()) + '.' + p2(d.getMonth() + 1) + '.' + d.getFullYear() + ', ' + p2(d.getHours()) + ':' + p2(d.getMinutes());
+    var ds = p2(d.getDate()) + '.' + p2(d.getMonth() + 1) + '.' + d.getFullYear();
+    return String(iso).length <= 10 ? ds : ds + ', ' + p2(d.getHours()) + ':' + p2(d.getMinutes());
   }
   function fmtD(iso) {
     if (!iso) return '';
@@ -1610,12 +1802,26 @@ img.ava { object-fit: cover; }
   }
   function membersOf(id) { return DBX.members.filter(function (m) { return m.clubId === id; }); }
   function isMem(id) { return !!DBX.uid && membersOf(id).some(function (m) { return m.uid === DBX.uid; }); }
+  function moreOn(id, k) { return !!(ui.cx && ui.cx[id + ':' + k]); }
+  function moreBtn(id, k, n) {
+    if (n <= 4) return '';
+    return '<div class="moreb"><button class="lnk" type="button" data-act="c_more" data-id="' + esc(id) + '" data-k="' + k + '">' + (moreOn(id, k) ? '▴ ' + t('more_less') : '▾ ' + t('more_all') + ' (' + n + ')') + '</button></div>';
+  }
+  function memberSection(id, c) {
+    var ms = membersOf(id).slice().sort(function (a, b) { return (a.at || 0) - (b.at || 0); });
+    if (!ms.length) return '';
+    var shown = ms.filter(function (m, k) { return moreOn(id, 'm') || k < 6; });
+    return '<section class="form"><h3>' + t('memberl') + ' · ' + ms.length + '</h3>' + shown.map(function (m) {
+      return '<div class="mem"><b>' + esc(m.name || '?') + '</b>' + (m.uid === c.leaderId ? ' <span class="badge b-ok">' + t('leaderl') + '</span>' : ' <button class="linkbtn" type="button" data-act="c_kick" data-id="' + esc(id) + '" data-u="' + esc(m.uid) + '">' + t('kick') + '</button>') + '</div>';
+    }).join('') + (ms.length > 6 ? '<div class="moreb"><button class="lnk" type="button" data-act="c_more" data-id="' + esc(id) + '" data-k="m">' + (moreOn(id, 'm') ? '▴ ' + t('more_less') : '▾ ' + t('more_all') + ' (' + ms.length + ')') + '</button></div>' : '') + '</section>';
+  }
   function canManage(c) { return DBX.owner || (!!DBX.uid && c.leaderId === DBX.uid); }
   function joinClub(id) { return DBX.db.doc('members/' + id + '__' + DBX.uid).set({ clubId: id, uid: DBX.uid, name: S.user.name, at: Date.now() }); }
   function ensureLeader() {
     if (!DBX.uid || !S.user || !DBX.ready || !ME.verified) return;
     clubsArr().forEach(function (c) {
       if (c.leaderId === DBX.uid && !isMem(c.id) && !ens[c.id]) { ens[c.id] = 1; joinClub(c.id).catch(fail); }
+      if (DBX.pollsReady && (c.leaderId === DBX.uid || DBX.owner) && !DBX.polls[c.id] && !ens['p' + c.id]) { ens['p' + c.id] = 1; DBX.db.doc('clubPolls/' + c.id).set({ options: [], votes: {}, rsvp: {} }).catch(function () {}); }
     });
   }
 
@@ -1626,6 +1832,7 @@ img.ava { object-fit: cover; }
     sub(db.collection('clubs').onSnapshot(function (s) { DBX.clubs = smap(s); ensureLeader(); softRender(); }, bad));
     sub((DBX.owner ? db.collection('decisions') : db.collection('decisions').where('uid', '==', uid)).onSnapshot(function (s) { DBX.dec = smap(s); softRender(); }, onErr));
     sub(db.collection('members').onSnapshot(function (s) { DBX.members = s.docs.map(function (d) { return d.data(); }); ensureLeader(); softRender(); }, onErr));
+    sub(db.collection('clubPolls').onSnapshot(function (s) { DBX.polls = smap(s); DBX.pollsReady = true; ensureLeader(); softRender(); }, onErr));
     sub(db.collection('clubData').onSnapshot(function (s) { DBX.cdata = smap(s); softRender(); }, onErr));
     sub(db.doc('clubRequests/' + uid).onSnapshot(function (s) { DBX.myReq = s.exists ? (s.data().items || []) : []; softRender(); }, onErr));
     var jmap = {};
@@ -1648,7 +1855,7 @@ img.ava { object-fit: cover; }
   function stopClubs() {
     closeChat();
     DBX.ready = false; DBX.err = false; DBX.db = null; DBX.uid = null; DBX.owner = false;
-    DBX.clubs = {}; DBX.dec = {}; DBX.members = []; DBX.cdata = {}; DBX.myReq = []; DBX.reqs = []; DBX.jr = []; ens = {};
+    DBX.clubs = {}; DBX.dec = {}; DBX.members = []; DBX.cdata = {}; DBX.polls = {}; DBX.pollsReady = false; DBX.myReq = []; DBX.reqs = []; DBX.jr = []; ens = {};
   }
 
   function reqCard(r) {
@@ -1672,6 +1879,43 @@ img.ava { object-fit: cover; }
       '<div class="brow"><button class="btn alt" type="button" data-act="c_open" data-id="' + esc(c.id) + '">' + t('open2') + '</button></div></div>';
   }
 
+
+  /* ---------- monthly rating of clubs ---------- */
+  function rateData(off) {
+    var d = new Date(); d.setDate(1); d.setMonth(d.getMonth() + off);
+    var y = d.getFullYear(), mo = d.getMonth(), pre = y + '-' + p2(mo + 1);
+    var rows = clubsArr().map(function (c) {
+      var cd = DBX.cdata[c.id] || {}, sl = cd.sessions || [], bl = cd.books || [];
+      var ss = sl.filter(function (x) { return String(x.date || '').indexOf(pre) === 0; });
+      var bs = bl.filter(function (b) { if (!b.at) return false; var q = new Date(b.at); return q.getFullYear() === y && q.getMonth() === mo; });
+      return { c: c, s: ss.length, b: bs.length, pts: ss.length * 10 + bs.length * 5, mem: membersOf(c.id).length, ts: sl.length, tb: bl.length };
+    }).sort(function (a, b) { return b.pts - a.pts || b.mem - a.mem; });
+    var MN = { kk: ['Қаңтар', 'Ақпан', 'Наурыз', 'Сәуір', 'Мамыр', 'Маусым', 'Шілде', 'Тамыз', 'Қыркүйек', 'Қазан', 'Қараша', 'Желтоқсан'], ru: ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'], en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'] };
+    var lab = (MN[S.lang] || MN.kk)[mo] + ' ' + y;
+    return { rows: rows, label: lab };
+  }
+  var MEDAL = ['🥇', '🥈', '🥉'];
+  function rateCard() {
+    var r = rateData(0), top = r.rows.slice(0, 3), max = Math.max(1, top.length ? top[0].pts : 1);
+    if (!r.rows.length) return '';
+    return '<button class="rate" type="button" data-act="c_rate"><span class="rh"><b>🏆 ' + t('rate_t') + '</b><small>' + esc(r.label) + '</small></span>' +
+      top.map(function (x, i) { return '<span class="rr"><span class="rm">' + MEDAL[i] + '</span><span class="rn">' + esc(x.c.name) + '</span><span class="rbar"><i style="width:' + Math.round(x.pts / max * 100) + '%"></i></span><span class="rp">' + x.pts + '</span></span>'; }).join('') +
+      '<span class="rmore">' + t('rate_open') + ' ›</span></button>';
+  }
+  function ratingModal() {
+    var off = ui.rmon || 0, r = rateData(off), max = Math.max(1, r.rows.length ? r.rows[0].pts : 1);
+    return '<div class="back"><div class="card wide" role="dialog" aria-modal="true" aria-labelledby="mt"><h3 id="mt">🏆 ' + t('rate_t') + '</h3>' +
+      '<div class="brow"><button class="btn alt" type="button" data-act="c_rmon" data-d="-1"' + (off <= -12 ? ' disabled' : '') + ' aria-label="‹">‹</button><b style="align-self:center">' + esc(r.label) + '</b><button class="btn alt" type="button" data-act="c_rmon" data-d="1"' + (off >= 0 ? ' disabled' : '') + ' aria-label="›">›</button></div>' +
+      '<p class="meta">' + t('rate_sub') + '</p>' +
+      r.rows.map(function (x, i) {
+        return '<div class="rrow"><div class="rtop"><span class="rm">' + (x.pts > 0 && i < 3 ? MEDAL[i] : (i + 1)) + '</span>' + cav(x.c) + '<b class="rn">' + esc(x.c.name) + '</b><span class="rp">' + x.pts + ' ' + t('pts') + '</span></div>' +
+          '<div class="rbar"><i style="width:' + Math.round(x.pts / max * 100) + '%"></i></div>' +
+          '<div class="chipd"><span>📅 ' + t('sessm') + ': ' + x.s + '</span><span>📚 ' + t('booksm') + ': ' + x.b + '</span><span>👥 ' + x.mem + ' ' + t('members') + '</span></div>' +
+          '<p class="meta">' + t('rate_all') + ': ' + t('sessm').toLowerCase() + ' ' + x.ts + ' · ' + t('booksm').toLowerCase() + ' ' + x.tb + '</p>' +
+          '<button class="lnk" type="button" data-act="c_open" data-id="' + esc(x.c.id) + '">' + t('open2') + ' ›</button></div>';
+      }).join('') + (r.rows.every(function (x) { return !x.pts; }) ? '<p class="meta">' + t('rate_none') + '</p>' : '') +
+      '<div class="brow"><button class="btn" type="button" data-act="mclose">' + t('close') + '</button></div></div></div>';
+  }
   function viewClubs() {
     var head = '<div class="head"><h2>' + t('clubs_t') + '</h2>' + (DBX.ready && DBX.uid && !ui.club && !ui.cform ? '<button class="btn" type="button" data-act="c_new">' + t('newclub') + '</button>' : '') + '</div>';
     if (DBX.err) return head + '<p class="empty">' + t('dbfail') + '</p>';
@@ -1686,7 +1930,7 @@ img.ava { object-fit: cover; }
     var mine = DBX.myReq.filter(function (r) { var d = DBX.dec[r.id]; return !d || d.status !== 'approved'; });
     if (mine.length) h += '<div class="head"><h3>' + t('myreq') + '</h3></div>' + mine.map(myReqCard).join('');
     var list = clubsArr();
-    h += '<div class="head" style="margin-top:12px"></div>';
+    h += rateCard() + '<div class="head" style="margin-top:12px"></div>';
     h += list.length ? '<div class="grid">' + list.map(clubCard).join('') + '</div>' : '<p class="empty">' + t('noclubs') + '</p>';
     return h;
   }
@@ -1724,6 +1968,40 @@ img.ava { object-fit: cover; }
       return '<div class="sess"><div><b>' + esc(x.name || '') + '</b></div><div class="brow sub"><button class="btn" type="button" data-act="c_jok" data-id="' + esc(x.id) + '">' + t('approve') + '</button><button class="btn alt" type="button" data-act="c_jno" data-id="' + esc(x.id) + '">' + t('reject') + '</button></div></div>';
     }).join('') + '</section>';
   }
+
+  function nameOf(u) { var m = DBX.members.filter(function (x) { return x.uid === u; })[0]; return m ? m.name : '?'; }
+  function rsvpSec(id, cd, pl, mgr, im) {
+    if (!cd.nextAt || !pl) return '';
+    var y = [], n = [], mine = '';
+    Object.keys(pl.rsvp || {}).forEach(function (u) {
+      var v = pl.rsvp[u];
+      if (v === 'y@' + cd.nextAt) y.push(u); else if (v === 'n@' + cd.nextAt) n.push(u);
+      if (u === DBX.uid) mine = v === 'y@' + cd.nextAt ? 'y' : v === 'n@' + cd.nextAt ? 'n' : '';
+    });
+    return '<div class="rsvp">' + (im ? '<div class="brow"><button class="btn ' + (mine === 'y' ? '' : 'alt') + '" type="button" data-act="c_rsvp" data-id="' + esc(id) + '" data-v="y" aria-pressed="' + (mine === 'y') + '">✓ ' + t('rsvp_y') + '</button><button class="btn ' + (mine === 'n' ? '' : 'alt') + '" type="button" data-act="c_rsvp" data-id="' + esc(id) + '" data-v="n" aria-pressed="' + (mine === 'n') + '">✗ ' + t('rsvp_n') + '</button></div>' : '') +
+      '<p class="meta">' + t('rsvp_cnt') + ': <b>' + y.length + '</b> · ' + t('rsvp_no') + ': ' + n.length + '</p>' +
+      (mgr && y.length ? '<p class="meta">' + y.map(function (u) { return esc(nameOf(u)); }).join(', ') + '</p>' : '') + '</div>';
+  }
+  function bookVoteSec(id, pl, mgr, im) {
+    var opts = (pl && pl.options) || [];
+    if (!pl || (!opts.length && !mgr)) return '';
+    var cnt = {}, mine = '', total = 0;
+    Object.keys(pl.votes || {}).forEach(function (u) {
+      var o = pl.votes[u];
+      if (!opts.some(function (x) { return x.id === o; })) return;
+      cnt[o] = (cnt[o] || 0) + 1; total++;
+      if (u === DBX.uid) mine = o;
+    });
+    var best = Math.max.apply(null, [0].concat(opts.map(function (x) { return cnt[x.id] || 0; })));
+    return '<section class="form"><h3>📚 ' + t('mbook_t') + '</h3>' + (opts.length ? '<p class="meta">' + t('mbook_hint') + '</p>' : '<p class="meta">' + t('none2') + '</p>') +
+      opts.map(function (x) {
+        var n = cnt[x.id] || 0, pc = total ? Math.round(n / total * 100) : 0;
+        return '<div class="vopt"><div class="vtop"><b>' + (best > 0 && n === best ? '🏆 ' : '') + esc(x.t) + '</b><span class="rp">' + n + ' ' + t('votes_n') + '</span></div><div class="rbar"><i style="width:' + pc + '%"></i></div>' +
+          '<div class="brow">' + (im ? '<button class="btn ' + (mine === x.id ? '' : 'alt') + '" type="button" data-act="c_vote" data-id="' + esc(id) + '" data-o="' + esc(x.id) + '" aria-pressed="' + (mine === x.id) + '">' + (mine === x.id ? '✓ ' + t('voted') : t('vote')) + '</button>' : '') +
+          (mgr ? '<button class="lnk" type="button" data-act="c_optdel" data-id="' + esc(id) + '" data-o="' + esc(x.id) + '">' + t('del') + '</button>' : '') + '</div></div>';
+      }).join('') +
+      (mgr ? '<div class="f2"><label for="ed-ot">' + t('opt_ph') + '<input type="text" id="ed-ot" maxlength="100"></label></div><div class="brow"><button class="btn alt" type="button" data-act="c_optadd" data-id="' + esc(id) + '">' + t('add') + '</button>' + (opts.length ? '<button class="lnk" type="button" data-act="c_votereset" data-id="' + esc(id) + '">' + t('votereset') + '</button>' : '') + '</div>' : '') + '</section>';
+  }
   function viewClub(id) {
     var base = DBX.clubs[id];
     if (!base) { ui.club = null; return viewClubs(); }
@@ -1738,17 +2016,19 @@ img.ava { object-fit: cover; }
       return h + '<div id="chatlist" class="chatlist" aria-live="polite"></div>' +
         (im ? '<div class="row sub"><input type="text" id="cmsg" maxlength="500" autocomplete="off" placeholder="' + esc(t('msgph')) + '"><button class="btn" type="button" data-act="c_send" data-id="' + e + '">' + t('send') + '</button></div>' : '<p class="empty">' + t('joinfirst') + '</p>');
     }
-    if (mgr) h += joinReqSection(id);
-    var books = cd.books || [], sess = cd.sessions || [];
-    h += '<section class="form"><h3>' + t('nextm') + '</h3><p><b>' + esc(fmt(cd.nextAt)) + '</b>' + (cd.nextPlace ? ' · ' + esc(cd.nextPlace) : '') + '</p>' +
-      (mgr ? '<div class="f2"><label for="ed-at">' + t('nextm') + '<input type="datetime-local" id="ed-at" value="' + esc(cd.nextAt || '') + '"></label><label for="ed-pl">' + t('place') + '<input type="text" id="ed-pl" maxlength="80" value="' + esc(cd.nextPlace || '') + '"></label></div><div><button class="btn alt" type="button" data-act="c_savenext" data-id="' + e + '">' + t('savee') + '</button></div>' : '') + '</section>';
+    if (mgr) h += joinReqSection(id) + memberSection(id, c);
+    var books = cd.books || [], sess = cd.sessions || [], pl = DBX.polls[id];
+    if (cd.news || mgr) h += '<section class="form news"><h3>📣 ' + t('newsl') + '</h3>' + (cd.news ? '<p class="body">' + esc(cd.news) + '</p>' : '<p class="meta">' + t('none2') + '</p>') + (mgr ? '<label for="ed-nw">' + t('newsl') + '<textarea id="ed-nw" maxlength="500" style="min-height:70px">' + esc(cd.news || '') + '</textarea></label><div><button class="btn alt" type="button" data-act="c_savenews" data-id="' + e + '">' + t('savee') + '</button></div>' : '') + '</section>';
+    h += '<section class="form"><h3>' + t('nextm') + '</h3><p><b>' + esc(fmt(cd.nextAt)) + '</b>' + (cd.nextPlace ? ' · ' + esc(cd.nextPlace) : '') + '</p>' + rsvpSec(id, cd, pl, mgr, im) +
+      (mgr ? '<div class="f2"><label for="ed-ad">' + t('datel') + '<input type="date" id="ed-ad" value="' + esc((cd.nextAt || '').slice(0, 10)) + '"></label><label for="ed-at">' + t('timel') + '<input type="time" id="ed-at" value="' + esc((cd.nextAt || '').slice(11, 16)) + '"></label></div><div class="f2"><label for="ed-pl">' + t('place') + '<input type="text" id="ed-pl" maxlength="80" value="' + esc(cd.nextPlace || '') + '"></label></div><div><button class="btn alt" type="button" data-act="c_savenext" data-id="' + e + '">' + t('savee') + '</button></div>' : '') + '</section>';
+    h += bookVoteSec(id, pl, mgr, im);
     h += '<section class="form"><h3>' + t('hw') + '</h3>' + (cd.homework ? '<p class="body">' + esc(cd.homework) + '</p>' : '<p class="meta">' + t('none2') + '</p>') +
       (mgr ? '<label for="ed-hw">' + t('hw') + '<textarea id="ed-hw" maxlength="1500" style="min-height:90px">' + esc(cd.homework || '') + '</textarea></label><div><button class="btn alt" type="button" data-act="c_savehw" data-id="' + e + '">' + t('savee') + '</button></div>' : '') + '</section>';
     h += '<section class="form"><h3>' + t('booksr') + ' · ' + books.length + '</h3>' +
-      (books.length ? '<ul class="list2">' + books.map(function (b, i) { return '<li><b>' + esc(b.t) + '</b>' + (b.a ? ' — ' + esc(b.a) : '') + (mgr ? ' <button class="linkbtn" type="button" data-act="c_delbook" data-id="' + e + '" data-i="' + i + '">' + t('del') + '</button>' : '') + '</li>'; }).join('') + '</ul>' : '<p class="meta">' + t('none2') + '</p>') +
+      (books.length ? '<ul class="list2">' + books.map(function (b, i) { return [b, i]; }).filter(function (z, k) { return moreOn(id, 'b') || k < 4; }).map(function (z) { var b = z[0], i = z[1]; return '<li><b>' + esc(b.t) + '</b>' + (b.a ? ' — ' + esc(b.a) : '') + (mgr ? ' <button class="linkbtn" type="button" data-act="c_delbook" data-id="' + e + '" data-i="' + i + '">' + t('del') + '</button>' : '') + '</li>'; }).join('') + '</ul>' + moreBtn(id, 'b', books.length) : '<p class="meta">' + t('none2') + '</p>') +
       (mgr ? '<div class="f2"><label for="ed-bt">' + t('btitle') + '<input type="text" id="ed-bt" maxlength="100"></label><label for="ed-ba">' + t('bauthor') + '<input type="text" id="ed-ba" maxlength="80"></label></div><div><button class="btn alt" type="button" data-act="c_addbook" data-id="' + e + '">' + t('add') + '</button></div>' : '') + '</section>';
     h += '<section class="form"><h3>' + t('lessons') + ' · ' + sess.length + '</h3>' +
-      (sess.length ? sess.slice().reverse().map(function (x) { return '<div class="sess"><div><span class="badge b-ok">' + t(x.type) + '</span> <b>' + esc(x.title) + '</b>' + (x.date ? ' <span class="meta">· ' + esc(fmtD(x.date)) + '</span>' : '') + '</div>' + (x.note ? '<p class="body">' + esc(x.note) + '</p>' : '') + (mgr ? '<div><button class="linkbtn" type="button" data-act="c_delsess" data-id="' + e + '" data-sid="' + esc(x.id) + '">' + t('del') + '</button></div>' : '') + '</div>'; }).join('') : '<p class="meta">' + t('none2') + '</p>') +
+      (sess.length ? sess.slice().reverse().filter(function (z, k) { return moreOn(id, 's') || k < 4; }).map(function (x) { return '<div class="sess"><div><span class="badge b-ok">' + t(x.type) + '</span> <b>' + esc(x.title) + '</b>' + (x.date ? ' <span class="meta">· ' + esc(fmtD(x.date)) + '</span>' : '') + '</div>' + (x.note ? '<p class="body">' + esc(x.note) + '</p>' : '') + (mgr ? '<div><button class="linkbtn" type="button" data-act="c_delsess" data-id="' + e + '" data-sid="' + esc(x.id) + '">' + t('del') + '</button></div>' : '') + '</div>'; }).join('') + moreBtn(id, 's', sess.length) : '<p class="meta">' + t('none2') + '</p>') +
       (mgr ? '<div class="f2"><label for="ed-sn">' + t('stitle') + '<input type="text" id="ed-sn" maxlength="100"></label><label for="ed-st">' + t('stype') + '<select id="ed-st">' + STYPES.map(function (k) { return '<option value="' + k + '">' + t(k) + '</option>'; }).join('') + '</select></label></div>' +
         '<div class="f2"><label for="ed-sm">' + t('snote') + '<input type="text" id="ed-sm" maxlength="300"></label><label for="ed-sd">' + t('datel') + '<input type="date" id="ed-sd"></label></div><div><button class="btn alt" type="button" data-act="c_addsess" data-id="' + e + '">' + t('add') + '</button></div>' : '') + '</section>';
     return h;
@@ -1851,8 +2131,33 @@ img.ava { object-fit: cover; }
     if (a === 'c_new') { if (!need()) return; ui.cform = true; ui.cerr = null; ui.cavatar = ''; ui.cvals = null; ui.notice = null; }
     else if (a === 'c_cancel') { ui.cform = false; ui.cerr = null; }
     else if (a === 'c_sendreq') { submitReq(); return; }
-    else if (a === 'c_open') { ui.club = id; ui.ctab = 'info'; ui.notice = null; window.scrollTo(0, 0); }
+    else if (a === 'c_open') { ui.modal = null; ui.club = id; ui.ctab = 'info'; ui.notice = null; window.scrollTo(0, 0); }
     else if (a === 'c_back') { ui.club = null; }
+    else if (a === 'c_rsvp') {
+      var cdx = DBX.cdata[id] || {};
+      if (!live || !isMem(id) || !cdx.nextAt || !DBX.polls[id]) return;
+      var pu = {}; pu['rsvp.' + DBX.uid] = el.dataset.v + '@' + cdx.nextAt;
+      DBX.db.doc('clubPolls/' + id).update(pu).catch(fail); return;
+    }
+    else if (a === 'c_vote') {
+      if (!live || !isMem(id) || !DBX.polls[id]) return;
+      var vu = {}; vu['votes.' + DBX.uid] = el.dataset.o;
+      DBX.db.doc('clubPolls/' + id).update(vu).catch(fail); return;
+    }
+    else if (a === 'c_optadd') {
+      var ot = val('ed-ot').trim(), pl0 = DBX.polls[id];
+      if (!live || !ot || !pl0 || (pl0.options || []).length >= 10) return;
+      DBX.db.doc('clubPolls/' + id).update({ options: (pl0.options || []).concat([{ id: rid(), t: ot.slice(0, 100) }]) }).catch(fail);
+      var oe = document.getElementById('ed-ot'); if (oe) oe.value = ''; return;
+    }
+    else if (a === 'c_optdel') {
+      var pl1 = DBX.polls[id]; if (!live || !pl1) return;
+      DBX.db.doc('clubPolls/' + id).update({ options: (pl1.options || []).filter(function (x) { return x.id !== el.dataset.o; }) }).catch(fail); return;
+    }
+    else if (a === 'c_votereset') { if (!live) return; DBX.db.doc('clubPolls/' + id).update({ options: [], votes: {} }).catch(fail); return; }
+    else if (a === 'c_savenews') { if (!live) return; upd(id, { news: val('ed-nw').trim().slice(0, 500) }).then(function () { toast(t('savedok')); }).catch(fail); return; }
+    else if (a === 'c_rate') { ui.modal = { t: 'rating' }; ui.rmon = 0; }
+    else if (a === 'c_rmon') { ui.rmon = Math.max(-12, Math.min(0, (ui.rmon || 0) + parseInt(el.dataset.d, 10))); }
     else if (a === 'c_tab') { ui.ctab = id; }
     else if (a === 'c_join') { if (!need() || !live) return; joinClub(id).catch(fail); return; }
     else if (a === 'c_reqjoin') {
@@ -1869,11 +2174,13 @@ img.ava { object-fit: cover; }
     else if (a === 'c_leave') { if (!live) return; DBX.db.doc('members/' + id + '__' + DBX.uid).delete().catch(fail); return; }
     else if (a === 'c_send') { sendChat(id); return; }
     else if (a === 'c_approve' || a === 'c_reject') { decide(id, el.dataset.uid, a === 'c_approve'); return; }
-    else if (a === 'c_savenext') { if (live) upd(id, { nextAt: val('ed-at'), nextPlace: val('ed-pl').trim().slice(0, 80) }).catch(fail); return; }
-    else if (a === 'c_savehw') { if (live) upd(id, { homework: val('ed-hw').trim().slice(0, 1500) }).catch(fail); return; }
+    else if (a === 'c_savenext') { if (live) { var dd0 = val('ed-ad'), tt0 = val('ed-at'); upd(id, { nextAt: dd0 ? (tt0 ? dd0 + 'T' + tt0 : dd0) : '', nextPlace: val('ed-pl').trim().slice(0, 80) }).then(function () { toast(t('savedok')); }).catch(fail); } return; }
+    else if (a === 'c_savehw') { if (live) upd(id, { homework: val('ed-hw').trim().slice(0, 1500) }).then(function () { toast(t('savedok')); }).catch(fail); return; }
+    else if (a === 'c_more') { ui.cx = ui.cx || {}; var kx = id + ':' + el.dataset.k; ui.cx[kx] = !ui.cx[kx]; return render(true); }
+    else if (a === 'c_kick') { if (live && el.dataset.u) DBX.db.doc('members/' + id + '__' + el.dataset.u).delete().catch(fail); return; }
     else if (a === 'c_addbook') {
       var bt = val('ed-bt').trim(); if (!bt || !live) return;
-      var bl = ((DBX.cdata[id] || {}).books || []).slice(0, 99); bl.push({ t: bt.slice(0, 100), a: val('ed-ba').trim().slice(0, 80) });
+      var bl = ((DBX.cdata[id] || {}).books || []).slice(0, 99); bl.push({ t: bt.slice(0, 100), a: val('ed-ba').trim().slice(0, 80), at: Date.now() });
       ['ed-bt', 'ed-ba'].forEach(function (k) { var x = document.getElementById(k); if (x) x.value = ''; });
       upd(id, { books: bl }).catch(fail); return;
     }
