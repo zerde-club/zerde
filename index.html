@@ -294,6 +294,9 @@ img.ava { object-fit: cover; }
 .cover.cimg { padding: 0; overflow: hidden; min-height: 0; aspect-ratio: 3 / 4; display: block; background: var(--line); }
 .cover.cimg img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .rhead { display: flex; gap: 12px; align-items: flex-start; }
+#toast { border-radius: 16px !important; max-width: min(92vw, 420px); padding: 12px 18px !important; text-align: center; }
+#foot { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+@media (min-width: 900px) { #foot { padding-bottom: 28px; } }
 .foot-ig a { color: var(--mute); text-decoration: none; }
 .foot-ig a:hover { color: var(--accent); text-decoration: underline; }
 .foot-ig { text-align: center; margin: 22px 0 6px; font-size: 13px; }
@@ -617,7 +620,7 @@ img.ava { object-fit: cover; }
     clearTimeout(toastT); toastT = setTimeout(function () { el.hidden = true; }, 4500);
   }
   function onErr(e) { try { console.warn(e && e.code ? e.code : e); } catch (_) {} }
-  function fail(e) { onErr(e); toast(t(e && e.code === 'permission-denied' ? 'e_perm' : 'e_fail')); }
+  function fail(e) { onErr(e); toast(t(e && e.code === 'permission-denied' && ME.admin ? 'e_perm' : 'e_fail')); }
   function aerr(e) {
     var c = (e && e.code) || '';
     if (c === 'auth/email-already-in-use') return 'e_inuse';
@@ -2074,7 +2077,7 @@ img.ava { object-fit: cover; }
 
     /* ---------- Clubs: shared store (db capability) ---------- */
   var dirty = false;
-  var DBX = { ready: false, err: false, db: null, uid: null, owner: false, clubs: {}, dec: {}, members: [], cdata: {}, polls: {}, pollsReady: false, dist: [], invIn: [], invOut: [], myReq: [], reqs: [], jr: [], chat: [], chatId: null, unsub: null };
+  var DBX = { ready: false, err: false, db: null, uid: null, owner: false, clubs: {}, dec: {}, members: [], cdata: {}, polls: {}, pollsReady: false, mReady: false, dist: [], invIn: [], invOut: [], myReq: [], reqs: [], jr: [], chat: [], chatId: null, unsub: null };
   var LNAMES = { kk: 'Қазақша', ru: 'Русский', en: 'English' };
   var STYPES = ['quiz', 'debate', 'disc', 'other'];
   var ens = {};
@@ -2123,9 +2126,9 @@ img.ava { object-fit: cover; }
   function canManage(c) { return DBX.owner || (!!DBX.uid && c.leaderId === DBX.uid); }
   function joinClub(id) { return DBX.db.doc('members/' + id + '__' + DBX.uid).set({ clubId: id, uid: DBX.uid, name: S.user.name, at: Date.now() }); }
   function ensureLeader() {
-    if (!DBX.uid || !S.user || !DBX.ready || !ME.verified) return;
+    if (!DBX.uid || !S.user || !DBX.ready || !ME.verified || !DBX.mReady) return;
     clubsArr().forEach(function (c) {
-      if (c.leaderId === DBX.uid && !isMem(c.id) && !ens[c.id]) { ens[c.id] = 1; joinClub(c.id).catch(fail); }
+      if (c.leaderId === DBX.uid && !isMem(c.id) && !ens[c.id]) { ens[c.id] = 1; joinClub(c.id).catch(onErr); }
       if (DBX.pollsReady && (c.leaderId === DBX.uid || DBX.owner) && !DBX.polls[c.id] && !ens['p' + c.id]) { ens['p' + c.id] = 1; DBX.db.doc('clubPolls/' + c.id).set({ options: [], votes: {}, rsvp: {} }).catch(function () {}); }
     });
   }
@@ -2136,7 +2139,7 @@ img.ava { object-fit: cover; }
     function bad(e) { onErr(e); DBX.err = true; softRender(); }
     sub(db.collection('clubs').onSnapshot(function (s) { DBX.clubs = smap(s); ensureLeader(); softRender(); }, bad));
     sub((DBX.owner ? db.collection('decisions') : db.collection('decisions').where('uid', '==', uid)).onSnapshot(function (s) { DBX.dec = smap(s); softRender(); }, onErr));
-    sub(db.collection('members').onSnapshot(function (s) { DBX.members = s.docs.map(function (d) { return d.data(); }); ensureLeader(); softRender(); }, onErr));
+    sub(db.collection('members').onSnapshot(function (s) { DBX.members = s.docs.map(function (d) { return d.data(); }); DBX.mReady = true; ensureLeader(); softRender(); }, onErr));
     sub(db.collection('clubPolls').onSnapshot(function (s) { DBX.polls = smap(s); DBX.pollsReady = true; ensureLeader(); softRender(); }, onErr));
     sub(F.onSnapshot(F.doc(fs, 'config', 'districts'), function (s) { DBX.dist = s.exists() ? (s.data().list || []) : []; softRender(); }, onErr));
     sub(db.collection('clubInvites').where('uid', '==', uid).onSnapshot(function (s) { DBX.invIn = s.docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); }); softRender(); }, onErr));
@@ -2163,7 +2166,7 @@ img.ava { object-fit: cover; }
   function stopClubs() {
     closeChat();
     DBX.ready = false; DBX.err = false; DBX.db = null; DBX.uid = null; DBX.owner = false;
-    DBX.clubs = {}; DBX.dec = {}; DBX.members = []; DBX.cdata = {}; DBX.polls = {}; DBX.pollsReady = false; DBX.dist = []; DBX.invIn = []; DBX.invOut = []; DBX.myReq = []; DBX.reqs = []; DBX.jr = []; ens = {};
+    DBX.clubs = {}; DBX.dec = {}; DBX.members = []; DBX.cdata = {}; DBX.polls = {}; DBX.pollsReady = false; DBX.mReady = false; DBX.dist = []; DBX.invIn = []; DBX.invOut = []; DBX.myReq = []; DBX.reqs = []; DBX.jr = []; ens = {};
   }
 
   function reqCard(r) {
