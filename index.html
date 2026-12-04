@@ -257,6 +257,43 @@ img.ava { object-fit: cover; }
 .vopt .rbar { margin: 6px 0; }
 .news { border-left: 4px solid var(--accent); }
 .rsvp { margin: 6px 0; }
+.flame { display: inline-block; font-size: 34px; line-height: 1; transform-origin: 50% 90%; flex: none; }
+.flame.xl { font-size: 54px; }
+.flame.big { animation: flick 0.9s ease-in-out infinite alternate; filter: drop-shadow(0 0 10px #ff8a00) drop-shadow(0 0 22px #ff4500); }
+.flame.sm { animation: flick 2.4s ease-in-out infinite alternate; filter: drop-shadow(0 0 4px #ffb347); opacity: .9; }
+.flame.sm:not(.xl) { font-size: 28px; }
+.flame.ice { filter: drop-shadow(0 0 10px #6cc9ff) drop-shadow(0 0 18px #2f8fff); }
+.flame.pend { opacity: .6; }
+@keyframes flick { 0% { transform: scale(1) rotate(-3deg); } 50% { transform: scale(1.12) rotate(2deg); } 100% { transform: scale(0.97) rotate(-2deg); } }
+.fl { display: inline-flex; align-items: center; gap: 2px; margin-left: 6px; padding: 1px 7px; border-radius: 12px; font-size: 12px; background: #fff1e0; color: #b34700; vertical-align: middle; }
+.fl.ice { background: #e3f3ff; color: #1a5f99; }
+.fl.big { box-shadow: 0 0 8px #ff8a0088; }
+.fl.pend { opacity: .65; }
+.fl.mile { background: linear-gradient(135deg, #ffe08a, #ffb300); color: #5a3a00; box-shadow: 0 0 10px #ffb300aa; }
+.firebox { display: flex; align-items: center; gap: 14px; margin: 10px 0; padding: 10px 14px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface); }
+.firebox.lit { border-color: #ff9a3c; }
+.firebox.ice { border-color: #6cc9ff; }
+.fnum { font-size: 18px; } .fnum b { font-size: 28px; }
+.badge.mile { background: linear-gradient(135deg, #ffe08a, #ffb300); color: #5a3a00; }
+.dq { margin: 0 0 16px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+.dqh { display: flex; align-items: center; gap: 12px; }
+.dqh .lnk { margin-left: auto; white-space: nowrap; }
+.dqq { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+.dqq input[type=text] { flex: 1; min-width: 0; }
+.rrow.me { background: var(--accent-soft, #fff1e0); border-radius: 10px; padding-left: 8px; }
+@media (prefers-reduced-motion: reduce) { .flame { animation: none !important; } }
+.distmgr { margin: 8px 0 14px; } .distmgr summary { cursor: pointer; color: var(--mute); font-size: 13px; }
+#helpfab { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(84px + env(safe-area-inset-bottom, 0px)); z-index: 40; width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--accent); color: #fff; font-size: 22px; font-weight: 700; box-shadow: 0 4px 14px rgba(0,0,0,.25); cursor: pointer; }
+@media (min-width: 900px) { #helpfab { bottom: 24px; } }
+.helpl { margin: 10px 0; max-height: 55vh; overflow-y: auto; }
+.hitem { border-top: 1px solid var(--line); }
+.hq { display: flex; justify-content: space-between; align-items: center; gap: 10px; width: 100%; padding: 12px 2px; background: none; border: 0; color: var(--ink); font: inherit; font-weight: 600; text-align: left; cursor: pointer; }
+.hitem.open .hq i { transform: rotate(180deg); }
+.ha { padding: 0 2px 14px; line-height: 1.55; }
+#help-q { width: 100%; }
+.cover.cimg { padding: 0; overflow: hidden; min-height: 0; aspect-ratio: 3 / 4; display: block; background: var(--line); }
+.cover.cimg img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.rhead { display: flex; gap: 12px; align-items: flex-start; }
 .foot-ig a { color: var(--mute); text-decoration: none; }
 .foot-ig a:hover { color: var(--accent); text-decoration: underline; }
 .foot-ig { text-align: center; margin: 22px 0 6px; font-size: 13px; }
@@ -463,7 +500,7 @@ img.ava { object-fit: cover; }
   ['kk', 'ru', 'en'].forEach(function (l) { for (var k in TB[l]) T[l][k] = TB[l][k]; });
 
   var TD = {
-    kk: { newsl: 'Клуб жаңалықтары', rsvp_y: 'Келемін', rsvp_n: 'Келмеймін', rsvp_cnt: 'Келетіндер', rsvp_no: 'Келмейтіндер', mbook_t: 'Айдың кітабы', mbook_hint: 'Клуб мүшелері кітапқа дауыс береді. 🏆 — көшбасшы.', votes_n: 'дауыс', vote: 'Дауыс беру', voted: 'Дауыс бердіңіз', opt_ph: 'Ұсынылатын кітап атауы', votereset: 'Жаңа дауыс беруді бастау', jar_t: 'Оқу банкасы', jar_d: 'күн', jar_min: 'мин', jar_today: 'Бүгін', jar_hint: 'Күніне 15 минут оқысаңыз, банка толады. 5 күннен кейін сұрақ шығады.', jar_full: 'Банка толды! «Оқыдым» түймесін басып, сұраққа жауап беріңіз.', jar_not: 'Банка әлі толған жоқ: {n}/{m} күн. Күніне 15 минут оқыңыз.', quiz_t: 'Бақылау сұрағы', quiz_ok: 'Дұрыс! Кітап оқылғандар тізіміне қосылды 🎉', quiz_bad: '', bk_q: 'Бақылау сұрағы (міндетті емес)', bk_o0: 'Дұрыс жауап', bk_o1: 'Дұрыс жауаптың басқа жазылуы 1 (міндетті емес)', bk_o2: 'Дұрыс жауаптың басқа жазылуы 2 (міндетті емес)', quiz_ans: 'Жауабың', quiz_hint: 'Қысқаша жауап жазыңыз. Қате болса да кітап оқылғандарға қосылады.', quiz_do: 'Жауап беру', quiz_bad2: 'Дұрыс жауап: {a}. Кітап оқылғандарға қосылды.', e_bkq: 'Сұрақ үшін дұрыс жауап жазыңыз.', rate_t: 'Клубтар рейтингі', rate_sub: 'Ұпай = жиын × 10 + кітап × 5 (сол айда)', rate_open: 'Толық көру', sessm: 'Жиын', booksm: 'Кітап', pts: 'ұпай', rate_all: 'Барлығы', rate_none: 'Бұл айда әзірге белсенділік жоқ.', ig: 'Zerde club · Instagram', more_all: 'Барлығын көрсету', more_less: 'Жасыру', memberl: 'Мүшелер', kick: 'Шығару', timel: 'Уақыты', rp_cm: 'Шағым', quad: 'Маңыздылығы', ch_prev: 'Өткен челлендждер', google_btn: 'Google арқылы кіру', google_or: 'немесе почтамен тіркеліңіз:', e_google_off: 'Google арқылы кіру әлі қосылмаған. Жетекші Firebase-те қосуы керек.', photo_pub: 'Фото жариялау', photo_pick: 'Галереядан немесе файлдан таңдаңыз', photo_cap: 'Сурет астына жазу', photo_do: 'Жариялау', photo_ok: 'Фото жарияланды', photo_wait: 'Фото модераторға жіберілді. Мақұлданған соң көрінеді.', followers: 'Жазылушылар', sortl: 'Реті', genrel: 'Түрі', e_perm: 'Рұқсат жоқ. Firebase ережелері (Rules) жаңартылғанын және поштаңыз расталғанын тексеріңіз.', dm: 'Хаттар', plan: 'Жоспар',
+    kk: { bk_cv: 'Мұқаба (сурет, міндетті емес)', help_t: 'Көмекші', help_ph: 'Сұрақты іздеу…', help_none: 'Ештеңе табылмады', help_more: 'Жауап таппасаңыз, клубқа жазыңыз:', setl: 'Клуб баптаулары', districtl: 'Аудан', alld: 'Барлық аудандар', distmgr: 'Аудандарды басқару (админге)', dist_ph: 'Ауданның аты', inv_t: 'Адамды клубқа шақыру', inv_ph: 'Оқушының аты (бас әріппен емес те болады)', inv_search: 'Іздеу', inv_do: 'Шақыру', inv_sent: 'Шақыру жіберілді', inv_none: 'Ешкім табылмады', inv_pending: 'Жіберілген шақырулар', inv_cancel: 'Қайтару', inv_you: 'Сізді клубқа шақырды', inv_acc: 'Қосылу', inv_dec: 'Бас тарту', rp_by: 'Шағым жіберген', rp_author: 'Автор', rp_gone: 'жұмыс табылмады (өшірілген болуы мүмкін)', fire_t: 'Оқу оты', fire_days: 'күн', fire_mile: 'күн оты', fire_lit: 'Бүгінгі от жанды ✓', fire_wait: 'Бүгін отты жандыр: 15 минут оқы немесе күн сұрағына жауап бер.', fire_ice: '❄️ От қатып қалды! Бүгін оқысаң, ол қайта жанып, жалғасады. Бүгін де кірмесең, сөнеді.', fire_dead: 'От сөнген. Бүгіннен бастап қайта жандыр: 15 минут оқы немесе күн сұрағына жауап бер.', fire_on: '🔥 Оқу оты жанды: {n} күн!', fire_rank: 'От рейтингі', fire_rank_none: 'Әзірге оты бар адам жоқ.', you: 'сен', dq_t: 'Күн сұрағы', dq_ph: 'Жауабың', dq_do: 'Жауап беру', dq_done: '✓ Бүгінгі сұраққа жауап бердің, от жанды 🔥', dq_ok: 'Дұрыс! Бүгінгі от жанды 🔥', dq_bad: 'Дұрыс жауап: {a}. Бүгінгі от жанды 🔥', dq_hint: 'Кітап оқымасаң да, сұраққа жауап берсең, от жанады.', dq_empty: 'Алдымен жауап жазыңыз.', dq_adm: 'Күн сұрақтары (тек админдер)', dq_today: 'Бүгінгі сұрақ', dq_q: 'Сұрақ', dq_a0: 'Дұрыс жауап', dq_a1: 'Дұрыс жауаптың басқа жазылуы 1 (міндетті емес)', dq_a2: 'Дұрыс жауаптың басқа жазылуы 2 (міндетті емес)', dq_e: 'Сұрақ пен дұрыс жауапты жазыңыз.', newsl: 'Клуб жаңалықтары', rsvp_y: 'Келемін', rsvp_n: 'Келмеймін', rsvp_cnt: 'Келетіндер', rsvp_no: 'Келмейтіндер', mbook_t: 'Айдың кітабы', mbook_hint: 'Клуб мүшелері кітапқа дауыс береді. 🏆 — көшбасшы.', votes_n: 'дауыс', vote: 'Дауыс беру', voted: 'Дауыс бердіңіз', opt_ph: 'Ұсынылатын кітап атауы', votereset: 'Жаңа дауыс беруді бастау', jar_t: 'Оқу банкасы', jar_d: 'күн', jar_min: 'мин', jar_today: 'Бүгін', jar_hint: 'Күніне 15 минут оқысаңыз, банка толады. 5 күннен кейін сұрақ шығады.', jar_full: 'Банка толды! «Оқыдым» түймесін басып, сұраққа жауап беріңіз.', jar_not: 'Банка әлі толған жоқ: {n}/{m} күн. Күніне 15 минут оқыңыз.', quiz_t: 'Бақылау сұрағы', quiz_ok: 'Дұрыс! Кітап оқылғандар тізіміне қосылды 🎉', quiz_bad: '', bk_q: 'Бақылау сұрағы (міндетті емес)', bk_o0: 'Дұрыс жауап', bk_o1: 'Дұрыс жауаптың басқа жазылуы 1 (міндетті емес)', bk_o2: 'Дұрыс жауаптың басқа жазылуы 2 (міндетті емес)', quiz_ans: 'Жауабың', quiz_hint: 'Қысқаша жауап жазыңыз. Қате болса да кітап оқылғандарға қосылады.', quiz_do: 'Жауап беру', quiz_bad2: 'Дұрыс жауап: {a}. Кітап оқылғандарға қосылды.', e_bkq: 'Сұрақ үшін дұрыс жауап жазыңыз.', rate_t: 'Клубтар рейтингі', rate_sub: 'Ұпай = жиын × 10 + кітап × 5 (сол айда)', rate_open: 'Толық көру', sessm: 'Жиын', booksm: 'Кітап', pts: 'ұпай', rate_all: 'Барлығы', rate_none: 'Бұл айда әзірге белсенділік жоқ.', ig: 'Zerde club · Instagram', more_all: 'Барлығын көрсету', more_less: 'Жасыру', memberl: 'Мүшелер', kick: 'Шығару', timel: 'Уақыты', rp_cm: 'Шағым', quad: 'Маңыздылығы', ch_prev: 'Өткен челлендждер', google_btn: 'Google арқылы кіру', google_or: 'немесе почтамен тіркеліңіз:', e_google_off: 'Google арқылы кіру әлі қосылмаған. Жетекші Firebase-те қосуы керек.', photo_pub: 'Фото жариялау', photo_pick: 'Галереядан немесе файлдан таңдаңыз', photo_cap: 'Сурет астына жазу', photo_do: 'Жариялау', photo_ok: 'Фото жарияланды', photo_wait: 'Фото модераторға жіберілді. Мақұлданған соң көрінеді.', followers: 'Жазылушылар', sortl: 'Реті', genrel: 'Түрі', e_perm: 'Рұқсат жоқ. Firebase ережелері (Rules) жаңартылғанын және поштаңыз расталғанын тексеріңіз.', dm: 'Хаттар', plan: 'Жоспар',
       libgate: 'Кітапхананы көру үшін жүйеге кіріңіз.', addbook: 'Кітап қосу', bk_title: 'Атауы', bk_author: 'Автор', bk_lang: 'Тілі', bk_grades: 'Сыныптар (мысалы: 5–8)', bk_desc: 'Қысқаша сипаттама',
       bk_file: 'PDF файл аты (мысалы: k7x2m9q4.pdf)', bk_hint: 'PDF файлды GitHub репозиторийіндегі books папкасына жүктеп, файл атын осында жазыңыз.', e_file: 'Файл аты дұрыс емес: тек латын әріптері мен сандар, соңы .pdf болсын.', e_bk: 'Атауы мен авторын жазыңыз.',
       readb: 'Оқу', share: 'Бөлісу', linkcopied: 'Сілтеме көшірілді', openpdf: 'PDF-ті жаңа бетте ашу', pdfhint: 'Телефонда кітап көрінбесе, «PDF-ті жаңа бетте ашу» түймесін басыңыз.', bkdel: 'Кітапты өшіру', sampleb: 'Әзірге кітап қосылмаған.',
@@ -475,7 +512,7 @@ img.ava { object-fit: cover; }
       bd_t: 'Белгілерім', bd_first: 'Алғашқы шығарма', bd_likes: '10 ұнату алды', bd_books: '5 кітап оқыды', bd_club: 'Клуб мүшесі', bd_goal: 'Мақсатқа жетті', newact: 'Жаңа ұнату мен пікір',
       ch_t: 'Челлендж', ch_join: 'Қатысу', ch_set: 'Челлендж қою', ch_title: 'Тақырып', ch_desc: 'Сипаттама', ch_until: 'Соңғы күні', ch_clear: 'Челленджді өшіру', ch_to: 'дейін',
       stats: 'Статистика', st_users: 'Профиль', st_posts: 'Шығарма', st_clubs: 'Клуб', st_members: 'Мүшелік', st_books: 'Кітап', st_count: 'Санау', rp_dm: 'Хат' },
-    ru: { newsl: 'Новости клуба', rsvp_y: 'Приду', rsvp_n: 'Не приду', rsvp_cnt: 'Придут', rsvp_no: 'Не придут', mbook_t: 'Книга месяца', mbook_hint: 'Участники клуба голосуют за книгу. 🏆 — лидер.', votes_n: 'гол.', vote: 'Голосовать', voted: 'Ваш голос', opt_ph: 'Название книги для голосования', votereset: 'Начать новое голосование', jar_t: 'Банка чтения', jar_d: 'дн.', jar_min: 'мин', jar_today: 'Сегодня', jar_hint: 'Читайте по 15 минут в день — банка наполняется. Через 5 дней появится вопрос.', jar_full: 'Банка полная! Нажмите «Прочитал(а)» и ответьте на вопрос.', jar_not: 'Банка ещё не полная: {n}/{m} дн. Читайте по 15 минут в день.', quiz_t: 'Контрольный вопрос', quiz_ok: 'Верно! Книга добавлена в прочитанные 🎉', quiz_bad: '', bk_q: 'Контрольный вопрос (необязательно)', bk_o0: 'Правильный ответ', bk_o1: 'Другая запись правильного ответа 1 (необязательно)', bk_o2: 'Другая запись правильного ответа 2 (необязательно)', quiz_ans: 'Ваш ответ', quiz_hint: 'Напишите коротко. Даже если ответ неверный, книга засчитается.', quiz_do: 'Ответить', quiz_bad2: 'Правильный ответ: {a}. Книга добавлена в прочитанные.', e_bkq: 'Для вопроса укажите правильный ответ.', rate_t: 'Рейтинг клубов', rate_sub: 'Баллы = встречи × 10 + книги × 5 (за месяц)', rate_open: 'Подробнее', sessm: 'Встречи', booksm: 'Книги', pts: 'б.', rate_all: 'Всего', rate_none: 'В этом месяце пока нет активности.', ig: 'Zerde club · Instagram', more_all: 'Показать все', more_less: 'Скрыть', memberl: 'Участники', kick: 'Исключить', timel: 'Время', rp_cm: 'Жалоба', quad: 'Важность', ch_prev: 'Прошлые челленджи', google_btn: 'Войти через Google', google_or: 'или зарегистрируйтесь по почте:', e_google_off: 'Вход через Google ещё не включён. Руководитель должен включить его в Firebase.', photo_pub: 'Опубликовать фото', photo_pick: 'Выберите из галереи или файлов', photo_cap: 'Подпись к фото', photo_do: 'Опубликовать', photo_ok: 'Фото опубликовано', photo_wait: 'Фото отправлено модератору. Появится после одобрения.', followers: 'Подписчики', sortl: 'Порядок', genrel: 'Жанр', e_perm: 'Нет доступа. Проверьте, что правила Firebase (Rules) обновлены и почта подтверждена.', dm: 'Сообщения', plan: 'План',
+    ru: { bk_cv: 'Обложка (фото, необязательно)', help_t: 'Помощник', help_ph: 'Поиск вопроса…', help_none: 'Ничего не найдено', help_more: 'Не нашли ответ? Напишите клубу:', setl: 'Настройки клуба', districtl: 'Район', alld: 'Все районы', distmgr: 'Управление районами (для админа)', dist_ph: 'Название района', inv_t: 'Пригласить в клуб', inv_ph: 'Имя ученика', inv_search: 'Найти', inv_do: 'Пригласить', inv_sent: 'Приглашение отправлено', inv_none: 'Никого не найдено', inv_pending: 'Отправленные приглашения', inv_cancel: 'Отозвать', inv_you: 'Вас приглашают в клуб', inv_acc: 'Вступить', inv_dec: 'Отклонить', rp_by: 'Пожаловался', rp_author: 'Автор', rp_gone: 'работа не найдена (возможно, удалена)', fire_t: 'Огонь чтения', fire_days: 'дн.', fire_mile: 'дн. огня', fire_lit: 'Огонь на сегодня горит ✓', fire_wait: 'Зажгите огонь сегодня: читайте 15 минут или ответьте на вопрос дня.', fire_ice: '❄️ Огонь замёрз! Если сегодня почитаете, он снова загорится и серия продолжится. Если снова не зайдёте, он погаснет.', fire_dead: 'Огонь погас. Зажгите заново: читайте 15 минут или ответьте на вопрос дня.', fire_on: '🔥 Огонь горит: {n} дн.!', fire_rank: 'Рейтинг огня', fire_rank_none: 'Пока ни у кого нет огня.', you: 'вы', dq_t: 'Вопрос дня', dq_ph: 'Ваш ответ', dq_do: 'Ответить', dq_done: '✓ Вы ответили на вопрос дня, огонь горит 🔥', dq_ok: 'Верно! Огонь на сегодня горит 🔥', dq_bad: 'Правильный ответ: {a}. Огонь на сегодня горит 🔥', dq_hint: 'Даже если вы не читали, ответ на вопрос зажигает огонь.', dq_empty: 'Сначала напишите ответ.', dq_adm: 'Вопросы дня (только админы)', dq_today: 'Вопрос на сегодня', dq_q: 'Вопрос', dq_a0: 'Правильный ответ', dq_a1: 'Другая запись правильного ответа 1 (необязательно)', dq_a2: 'Другая запись правильного ответа 2 (необязательно)', dq_e: 'Укажите вопрос и правильный ответ.', newsl: 'Новости клуба', rsvp_y: 'Приду', rsvp_n: 'Не приду', rsvp_cnt: 'Придут', rsvp_no: 'Не придут', mbook_t: 'Книга месяца', mbook_hint: 'Участники клуба голосуют за книгу. 🏆 — лидер.', votes_n: 'гол.', vote: 'Голосовать', voted: 'Ваш голос', opt_ph: 'Название книги для голосования', votereset: 'Начать новое голосование', jar_t: 'Банка чтения', jar_d: 'дн.', jar_min: 'мин', jar_today: 'Сегодня', jar_hint: 'Читайте по 15 минут в день — банка наполняется. Через 5 дней появится вопрос.', jar_full: 'Банка полная! Нажмите «Прочитал(а)» и ответьте на вопрос.', jar_not: 'Банка ещё не полная: {n}/{m} дн. Читайте по 15 минут в день.', quiz_t: 'Контрольный вопрос', quiz_ok: 'Верно! Книга добавлена в прочитанные 🎉', quiz_bad: '', bk_q: 'Контрольный вопрос (необязательно)', bk_o0: 'Правильный ответ', bk_o1: 'Другая запись правильного ответа 1 (необязательно)', bk_o2: 'Другая запись правильного ответа 2 (необязательно)', quiz_ans: 'Ваш ответ', quiz_hint: 'Напишите коротко. Даже если ответ неверный, книга засчитается.', quiz_do: 'Ответить', quiz_bad2: 'Правильный ответ: {a}. Книга добавлена в прочитанные.', e_bkq: 'Для вопроса укажите правильный ответ.', rate_t: 'Рейтинг клубов', rate_sub: 'Баллы = встречи × 10 + книги × 5 (за месяц)', rate_open: 'Подробнее', sessm: 'Встречи', booksm: 'Книги', pts: 'б.', rate_all: 'Всего', rate_none: 'В этом месяце пока нет активности.', ig: 'Zerde club · Instagram', more_all: 'Показать все', more_less: 'Скрыть', memberl: 'Участники', kick: 'Исключить', timel: 'Время', rp_cm: 'Жалоба', quad: 'Важность', ch_prev: 'Прошлые челленджи', google_btn: 'Войти через Google', google_or: 'или зарегистрируйтесь по почте:', e_google_off: 'Вход через Google ещё не включён. Руководитель должен включить его в Firebase.', photo_pub: 'Опубликовать фото', photo_pick: 'Выберите из галереи или файлов', photo_cap: 'Подпись к фото', photo_do: 'Опубликовать', photo_ok: 'Фото опубликовано', photo_wait: 'Фото отправлено модератору. Появится после одобрения.', followers: 'Подписчики', sortl: 'Порядок', genrel: 'Жанр', e_perm: 'Нет доступа. Проверьте, что правила Firebase (Rules) обновлены и почта подтверждена.', dm: 'Сообщения', plan: 'План',
       libgate: 'Войдите, чтобы смотреть библиотеку.', addbook: 'Добавить книгу', bk_title: 'Название', bk_author: 'Автор', bk_lang: 'Язык', bk_grades: 'Классы (например: 5–8)', bk_desc: 'Краткое описание',
       bk_file: 'Имя PDF-файла (например: k7x2m9q4.pdf)', bk_hint: 'Загрузите PDF в папку books репозитория на GitHub и впишите здесь имя файла.', e_file: 'Неверное имя файла: только латиница и цифры, в конце .pdf.', e_bk: 'Укажите название и автора.',
       readb: 'Читать', share: 'Поделиться', linkcopied: 'Ссылка скопирована', openpdf: 'Открыть PDF в новой вкладке', pdfhint: 'Если на телефоне книга не видна, нажмите «Открыть PDF в новой вкладке».', bkdel: 'Удалить книгу', sampleb: 'Книги пока не добавлены.',
@@ -487,7 +524,7 @@ img.ava { object-fit: cover; }
       bd_t: 'Мои значки', bd_first: 'Первое произведение', bd_likes: '10 лайков', bd_books: 'Прочитано 5 книг', bd_club: 'Участник клуба', bd_goal: 'Цель достигнута', newact: 'Новые лайки и комментарии',
       ch_t: 'Челлендж', ch_join: 'Участвовать', ch_set: 'Объявить челлендж', ch_title: 'Тема', ch_desc: 'Описание', ch_until: 'До какого числа', ch_clear: 'Убрать челлендж', ch_to: 'до',
       stats: 'Статистика', st_users: 'Профили', st_posts: 'Произведения', st_clubs: 'Клубы', st_members: 'Участия', st_books: 'Книги', st_count: 'Посчитать', rp_dm: 'Сообщение' },
-    en: { newsl: 'Club news', rsvp_y: 'I will come', rsvp_n: 'I cannot come', rsvp_cnt: 'Coming', rsvp_no: 'Not coming', mbook_t: 'Book of the month', mbook_hint: 'Club members vote for a book. 🏆 = leading.', votes_n: 'votes', vote: 'Vote', voted: 'Your vote', opt_ph: 'Book title to vote on', votereset: 'Start a new vote', jar_t: 'Reading jar', jar_d: 'days', jar_min: 'min', jar_today: 'Today', jar_hint: 'Read 15 minutes a day to fill the jar. After 5 days a question appears.', jar_full: 'The jar is full! Press “I read it” and answer the question.', jar_not: 'The jar is not full yet: {n}/{m} days. Read 15 minutes a day.', quiz_t: 'Control question', quiz_ok: 'Correct! The book is added to your read list 🎉', quiz_bad: '', bk_q: 'Control question (optional)', bk_o0: 'Correct answer', bk_o1: 'Other spelling of the correct answer 1 (optional)', bk_o2: 'Other spelling of the correct answer 2 (optional)', quiz_ans: 'Your answer', quiz_hint: 'Write a short answer. Even if it is wrong, the book still counts.', quiz_do: 'Answer', quiz_bad2: 'Correct answer: {a}. The book is added to your read list.', e_bkq: 'For a question, give the correct answer.', rate_t: 'Club ranking', rate_sub: 'Points = meetings × 10 + books × 5 (this month)', rate_open: 'Details', sessm: 'Meetings', booksm: 'Books', pts: 'pts', rate_all: 'Total', rate_none: 'No activity this month yet.', ig: 'Zerde club · Instagram', more_all: 'Show all', more_less: 'Hide', memberl: 'Members', kick: 'Remove', timel: 'Time', rp_cm: 'Reported', quad: 'Priority', ch_prev: 'Past challenges', google_btn: 'Sign in with Google', google_or: 'or sign up with email:', e_google_off: 'Google sign-in is not enabled yet. The leader must enable it in Firebase.', photo_pub: 'Post a photo', photo_pick: 'Pick from gallery or files', photo_cap: 'Caption', photo_do: 'Post', photo_ok: 'Photo posted', photo_wait: 'Photo sent to a moderator. It will appear once approved.', followers: 'Followers', sortl: 'Order', genrel: 'Type', e_perm: 'Access denied. Check that the Firebase Rules are updated and your email is confirmed.', dm: 'Messages', plan: 'Plan',
+    en: { bk_cv: 'Cover (photo, optional)', help_t: 'Helper', help_ph: 'Search a question…', help_none: 'Nothing found', help_more: 'No answer? Write to the club:', setl: 'Club settings', districtl: 'District', alld: 'All districts', distmgr: 'Manage districts (admin)', dist_ph: 'District name', inv_t: 'Invite to the club', inv_ph: 'Student name', inv_search: 'Search', inv_do: 'Invite', inv_sent: 'Invitation sent', inv_none: 'Nobody found', inv_pending: 'Sent invitations', inv_cancel: 'Withdraw', inv_you: 'You are invited to the club', inv_acc: 'Join', inv_dec: 'Decline', rp_by: 'Reported by', rp_author: 'Author', rp_gone: 'work not found (maybe deleted)', fire_t: 'Reading fire', fire_days: 'days', fire_mile: 'day fire', fire_lit: 'Today’s fire is lit ✓', fire_wait: 'Light today’s fire: read for 15 minutes or answer the daily question.', fire_ice: '❄️ The fire froze! Read today and it lights up again and the streak continues. Skip today too and it goes out.', fire_dead: 'The fire went out. Light it again: read for 15 minutes or answer the daily question.', fire_on: '🔥 Fire lit: {n} days!', fire_rank: 'Fire ranking', fire_rank_none: 'Nobody has a fire yet.', you: 'you', dq_t: 'Daily question', dq_ph: 'Your answer', dq_do: 'Answer', dq_done: '✓ You answered today’s question, the fire is lit 🔥', dq_ok: 'Correct! Today’s fire is lit 🔥', dq_bad: 'Correct answer: {a}. Today’s fire is lit 🔥', dq_hint: 'Even if you did not read, answering the question lights the fire.', dq_empty: 'Write an answer first.', dq_adm: 'Daily questions (admins only)', dq_today: 'Today’s question', dq_q: 'Question', dq_a0: 'Correct answer', dq_a1: 'Other spelling of the correct answer 1 (optional)', dq_a2: 'Other spelling of the correct answer 2 (optional)', dq_e: 'Enter a question and the correct answer.', newsl: 'Club news', rsvp_y: 'I will come', rsvp_n: 'I cannot come', rsvp_cnt: 'Coming', rsvp_no: 'Not coming', mbook_t: 'Book of the month', mbook_hint: 'Club members vote for a book. 🏆 = leading.', votes_n: 'votes', vote: 'Vote', voted: 'Your vote', opt_ph: 'Book title to vote on', votereset: 'Start a new vote', jar_t: 'Reading jar', jar_d: 'days', jar_min: 'min', jar_today: 'Today', jar_hint: 'Read 15 minutes a day to fill the jar. After 5 days a question appears.', jar_full: 'The jar is full! Press “I read it” and answer the question.', jar_not: 'The jar is not full yet: {n}/{m} days. Read 15 minutes a day.', quiz_t: 'Control question', quiz_ok: 'Correct! The book is added to your read list 🎉', quiz_bad: '', bk_q: 'Control question (optional)', bk_o0: 'Correct answer', bk_o1: 'Other spelling of the correct answer 1 (optional)', bk_o2: 'Other spelling of the correct answer 2 (optional)', quiz_ans: 'Your answer', quiz_hint: 'Write a short answer. Even if it is wrong, the book still counts.', quiz_do: 'Answer', quiz_bad2: 'Correct answer: {a}. The book is added to your read list.', e_bkq: 'For a question, give the correct answer.', rate_t: 'Club ranking', rate_sub: 'Points = meetings × 10 + books × 5 (this month)', rate_open: 'Details', sessm: 'Meetings', booksm: 'Books', pts: 'pts', rate_all: 'Total', rate_none: 'No activity this month yet.', ig: 'Zerde club · Instagram', more_all: 'Show all', more_less: 'Hide', memberl: 'Members', kick: 'Remove', timel: 'Time', rp_cm: 'Reported', quad: 'Priority', ch_prev: 'Past challenges', google_btn: 'Sign in with Google', google_or: 'or sign up with email:', e_google_off: 'Google sign-in is not enabled yet. The leader must enable it in Firebase.', photo_pub: 'Post a photo', photo_pick: 'Pick from gallery or files', photo_cap: 'Caption', photo_do: 'Post', photo_ok: 'Photo posted', photo_wait: 'Photo sent to a moderator. It will appear once approved.', followers: 'Followers', sortl: 'Order', genrel: 'Type', e_perm: 'Access denied. Check that the Firebase Rules are updated and your email is confirmed.', dm: 'Messages', plan: 'Plan',
       libgate: 'Sign in to see the library.', addbook: 'Add a book', bk_title: 'Title', bk_author: 'Author', bk_lang: 'Language', bk_grades: 'Grades (for example: 5-8)', bk_desc: 'Short description',
       bk_file: 'PDF file name (for example: k7x2m9q4.pdf)', bk_hint: 'Upload the PDF to the books folder of the GitHub repository and type the file name here.', e_file: 'Invalid file name: Latin letters and digits only, ending in .pdf.', e_bk: 'Enter a title and an author.',
       readb: 'Read', share: 'Share', linkcopied: 'Link copied', openpdf: 'Open the PDF in a new tab', pdfhint: 'If the book does not show on your phone, press “Open the PDF in a new tab”.', bkdel: 'Delete book', sampleb: 'No books added yet.',
@@ -567,7 +604,7 @@ img.ava { object-fit: cover; }
   var ME = { ready: false, uid: null, verified: false, admin: false, blocked: false, profile: null, registering: false };
   var D = null, subs = [], MORE = {};
   function resetD() {
-    D = { feed: [], feedReady: false, feedErr: false, my: [], review: [], queue: [], us: { q: '', list: null }, comments: {}, csub: {}, pubu: {}, pubp: {}, badges: {}, blocked: {}, reports: [], books: [], chArch: [], rdg: null, follows: [], plan: null, dms: [], challenge: null, stats: null };
+    D = { feed: [], feedReady: false, feedErr: false, my: [], review: [], queue: [], us: { q: '', list: null }, comments: {}, csub: {}, pubu: {}, pubp: {}, badges: {}, blocked: {}, reports: [], books: [], chArch: [], rdg: null, stkMe: undefined, stk: {}, dailyq: [], follows: [], plan: null, dms: [], challenge: null, stats: null };
   }
   resetD();
   function sub(fn) { subs.push(fn); return fn; }
@@ -674,6 +711,9 @@ img.ava { object-fit: cover; }
     sub(F.onSnapshot(F.doc(fs, 'follows', uid), function (s) { D.follows = s.exists() ? (s.data().list || []) : []; softRender(); }, onErr));
     sub(F.onSnapshot(F.doc(fs, 'plans', uid), function (s) { D.plan = s.exists() ? s.data() : null; softRender(); }, onErr));
     sub(F.onSnapshot(F.query(F.collection(fs, 'dms'), F.where('users', 'array-contains', uid)), function (s) { D.dms = dd(s); softRender(); }, onErr));
+    sub(F.onSnapshot(F.doc(fs, 'streaks', uid), function (s) { D.stkMe = s.exists() ? s.data() : null; stkCheck(); softRender(); }, onErr));
+    sub(F.onSnapshot(F.query(F.collection(fs, 'streaks'), F.where('last', '>=', ymdAgo(2))), function (s) { D.stk = {}; s.docs.forEach(function (d) { D.stk[d.id] = d.data(); }); softRender(); }, onErr));
+    sub(F.onSnapshot(F.collection(fs, 'dailyq'), function (s) { D.dailyq = dd(s); softRender(); }, onErr));
     sub(F.onSnapshot(F.query(F.collection(fs, 'challenges'), F.orderBy('at', 'desc'), F.limit(20)), function (s) { D.chArch = dd(s); softRender(); }, onErr));
     sub(F.onSnapshot(F.doc(fs, 'config', 'challenge'), function (s) { D.challenge = s.exists() ? s.data() : null; softRender(); }, onErr));
     sub(F.onSnapshot(F.collection(fs, 'badges'), function (s) { D.badges = {}; s.docs.forEach(function (d) { D.badges[d.id] = d.data(); }); softRender(); }, onErr));
@@ -767,7 +807,7 @@ img.ava { object-fit: cover; }
   }
   function postCard(p) {
     var likes = Array.isArray(p.likes) ? p.likes : [], liked = !!ME.uid && has(likes, ME.uid), saved = has(mySaved(), p.id), cs = D.comments[p.id], open = ui.openC[p.id];
-    var h = '<article class="post"><div class="who">' + avaHtml(p.author, p.ava) + '<div>' + authorLink(p) + '<small>' + plabel(p) + '</small></div>' +
+    var h = '<article class="post"><div class="who">' + avaHtml(p.author, p.ava) + '<div>' + authorLink(p) + (p.uid ? strkChip(p.uid) : '') + '<small>' + plabel(p) + '</small></div>' +
       '<span class="tag">' + t(p.genre) + '</span>' + (p.sample ? '<span class="tag sm">' + t('sample') + '</span>' : '') + '</div>' +
       '<h3>' + esc(p.title) + '</h3><p class="body">' + esc(p.text) + '</p>' + (imgOk(p.img) ? '<img class="pimg" alt="" src="' + p.img + '">' : '');
     if (p.sample) return h + '</article>';
@@ -795,7 +835,7 @@ img.ava { object-fit: cover; }
     var useSample = !D.feed.length;
     var list = (useSample ? SEED : D.feed).filter(function (p) { return (ui.filter === 'all' || p.genre === ui.filter) && match(p.title + ' ' + p.text + ' ' + p.author); });
     if (!useSample) list = list.slice().sort(function (a, b) { return hot(b) - hot(a); });
-    return head + chBanner() + '<div class="fbar">' +
+    return head + dailyCard() + chBanner() + '<div class="fbar">' +
       '<label class="sel"><span>' + t('genrel') + '</span><select id="fgenre">' +
       g.map(function (k) { return '<option value="' + k + '"' + (ui.filter === k ? ' selected' : '') + '>' + t(k) + '</option>'; }).join('') + '</select></label></div>' +
       (useSample ? '<p class="meta" style="margin-bottom:14px">' + t('sample2') + '</p>' : '') +
@@ -820,7 +860,7 @@ img.ava { object-fit: cover; }
     if (ui.last) res = '<p class="res ' + (ui.last.st === 'published' ? 'b-ok' : ui.last.st === 'review' ? 'b-warn' : 'b-bad') + '"><b>' + t('bot') + ':</b> ' + t(ui.last.r) + '</p>';
     var h = '<div class="head"><h2>' + t('me') + '</h2><span class="brow"><button class="icon-btn" type="button" data-act="editp">' + t('editp') + '</button><button class="icon-btn" type="button" data-act="logout">' + t('logout') + '</button></span></div>' +
       '<section class="prof"><div class="top2">' + avaHtml(u.name, u.ava) + '<div><h3>' + esc(u.name) + (badgeOf(ME.uid).teacher ? ' <span class="vt" title="' + esc(t('vteacher')) + '">✓</span>' : '') + '</h3><p class="meta">' + plabel(u) + ' · ' + n + ' ' + t('readn') + (ME.admin ? ' · ' + t('adminl') : '') + (badgeOf(ME.uid).trusted ? ' · ' + t('trustedl') : '') + '</p></div></div>' +
-      (u.bio ? '<p>' + esc(u.bio) + '</p>' : '') + folBox(ME.uid) + levelBox(n) + '<div class="brow sub"><button class="btn" type="button" data-act="photonew">＋ ' + t('photo_pub') + '</button></div>' + photoGrid(D.my) + (ui.engNote ? '<p class="res b-ok">' + t('newact') + ': ' + ui.engNote + '</p>' : '') +
+      (u.bio ? '<p>' + esc(u.bio) + '</p>' : '') + folBox(ME.uid) + levelBox(n) + fireBox(ME.uid) + '<div class="brow sub"><button class="btn" type="button" data-act="photonew">＋ ' + t('photo_pub') + '</button></div>' + photoGrid(D.my) + (ui.engNote ? '<p class="res b-ok">' + t('newact') + ': ' + ui.engNote + '</p>' : '') +
       (myBadges().length ? '<div class="chips" style="margin:12px 0 0"><b class="meta">' + t('bd_t') + ':</b> ' + myBadges().map(function (k) { return '<span class="badge b-ok">' + t(k) + '</span>'; }).join('') + '</div>' : '') + '<p class="meta">' + t('sharedpc') + '</p></section>';
     if (ME.admin) {
       var chv = D.challenge || {};
@@ -828,9 +868,10 @@ img.ava { object-fit: cover; }
         '<label for="ch-d">' + t('ch_desc') + '<input type="text" id="ch-d" maxlength="200" value="' + esc(chv.desc || '') + '"></label><div class="brow"><button class="btn alt" type="button" data-act="chset">' + t('save') + '</button><button class="lnk" type="button" data-act="chclear">' + t('ch_clear') + '</button></div></section>';
       h += '<section class="form"><h3>' + t('stats') + '</h3>' + (D.stats ? '<p>' + ['users', 'posts', 'clubs', 'members', 'books'].map(function (k) { return t('st_' + k) + ': <b>' + D.stats[k] + '</b>'; }).join(' · ') + '</p>' : '') + '<div><button class="btn alt" type="button" data-act="statsrun">' + t('st_count') + '</button></div></section>';
       h += '<section class="form"><h3>' + t('backup') + '</h3><p class="meta">' + t('backupnote') + '</p><div><button class="btn alt" type="button" data-act="backup">' + t('backup') + '</button></div></section>';
+      h += dqAdmin();
       var repL = D.reports.filter(function (x) { return x.kind !== 'comment'; });
       if (repL.length) h += '<div class="head"><h3>' + t('reports') + ' · ' + repL.length + '</h3></div>' + repL.map(function (x) {
-        return '<article class="post"><div class="who"><span class="tag">' + t('rp_' + x.kind) + '</span><small>' + esc(x.byName || '') + '</small></div><p class="body">' + esc(x.excerpt || '') + '</p>' +
+        return '<article class="post"><div class="who"><span class="tag">' + t('rp_' + x.kind) + '</span><small>' + t('rp_by') + ': ' + esc(x.byName || '') + (x.kind === 'post' ? ' · ' + (findPost(x.pid) ? t('rp_author') + ': ' + esc(findPost(x.pid).author || '') : t('rp_gone')) : '') + '</small></div><p class="body">' + esc(x.excerpt || '') + '</p>' +
           '<div class="brow sub"><button class="btn" type="button" data-act="repdel" data-id="' + esc(x.id) + '">' + t('rp_del') + '</button><button class="btn alt" type="button" data-act="repok" data-id="' + esc(x.id) + '">' + t('rp_dismiss') + '</button>' +
           (x.target ? '<button class="lnk" type="button" data-act="openp" data-id="' + esc(x.target) + '">' + t('sp') + '</button>' : '') + '</div></article>';
       }).join('');
@@ -924,6 +965,8 @@ img.ava { object-fit: cover; }
     if (m.t === 'work') return workModal();
     if (m.t === 'quiz') return quizModal();
     if (m.t === 'rating') return ratingModal();
+    if (m.t === 'fire') return rankModal();
+    if (m.t === 'help') return helpModal();
     var b = allBooks().filter(function (x) { return x.id === m.id; })[0];
     if (!b) return '';
     return wrap('<h3 id="mt">' + esc(b.t) + '</h3><p class="meta">' + esc(b.a) + '</p><p>' + esc(b.d) + '</p>' +
@@ -959,7 +1002,7 @@ img.ava { object-fit: cover; }
     var ws = D.pubp[ui.pv] || [], n = (u.read || []).length;
     return '<div class="head"><button class="icon-btn" type="button" data-act="back">← ' + t('back') + '</button></div>' +
       '<section class="prof"><div class="top2">' + avaHtml(u.name, u.ava) + '<div><h3>' + esc(u.name) + (badgeOf(ui.pv).teacher ? ' <span class="vt" title="' + esc(t('vteacher')) + '">✓</span>' : '') + '</h3><p class="meta">' + plabel(u) + ' · ' + n + ' ' + t('readn') + (D.blocked[ui.pv] ? ' · ' + t('isblocked') : '') + '</p></div></div>' +
-      (u.bio ? '<p>' + esc(u.bio) + '</p>' : '') + folBox(ui.pv) + levelBox(n) + photoGrid(ws) +
+      (u.bio ? '<p>' + esc(u.bio) + '</p>' : '') + folBox(ui.pv) + levelBox(n) + fireBox(ui.pv) + photoGrid(ws) +
       (ME.uid && ui.pv !== ME.uid ? '<div class="brow sub"><button class="btn' + (has(D.follows, ui.pv) ? ' alt' : '') + '" type="button" data-act="follow" data-id="' + esc(ui.pv) + '">' + t(has(D.follows, ui.pv) ? 'unfollow' : 'follow') + '</button>' +
         ((roleOf(u) === 'student' && roleOf(ME.profile) !== 'student' && !ME.admin) ? '' : '<button class="btn alt" type="button" data-act="dmnew" data-id="' + esc(ui.pv) + '">' + t('dm_write') + '</button>') + '</div>' : '') +
       (ME.admin ? '<div class="brow sub"><button class="btn alt" type="button" data-act="setteach" data-id="' + esc(ui.pv) + '">' + t(badgeOf(ui.pv).teacher ? 'unteach' : 'setteach') + '</button>' +
@@ -1036,6 +1079,7 @@ img.ava { object-fit: cover; }
       var jobs = [];
       D.my.forEach(function (p) { jobs.push(F.deleteDoc(F.doc(fs, 'posts', p.id))); });
       D.review.forEach(function (p) { jobs.push(F.deleteDoc(F.doc(fs, 'reviewQueue', p.id))); });
+      jobs.push(F.deleteDoc(F.doc(fs, 'streaks', uid)).catch(function () {}));
       DBX.members.filter(function (m) { return m.uid === uid; }).forEach(function (m) { jobs.push(F.deleteDoc(F.doc(fs, 'members', m.clubId + '__' + uid))); });
       return Promise.all(jobs);
     }).then(function () { return F.deleteDoc(F.doc(fs, 'users', uid)); })
@@ -1051,6 +1095,7 @@ img.ava { object-fit: cover; }
     if (a.indexOf('c_') === 0 || MORE[a]) return;
     if (a === 'nav') { ui.club = null; ui.cform = false; ui.notice = null; ui.pv = null; ui.q = ''; $('#q').value = ''; if (location.hash === '#' + id) render(); else location.hash = '#' + id; return; }
     if (a === 'openp') {
+      ui.modal = null;
       if (id === ME.uid) { ui.pv = null; ui.q = ''; $('#q').value = ''; if (location.hash === '#profile') render(); else location.hash = '#profile'; return; }
       ui.pv = id; ui.q = ''; $('#q').value = ''; loadPub(id); window.scrollTo(0, 0);
     }
@@ -1131,7 +1176,10 @@ img.ava { object-fit: cover; }
       else if (k === 'chat') { var rm = DBX.chat.filter(function (c) { return c.id === id; })[0]; if (rm) rec = { kind: 'chat', pid: '', cid: id, club: el.dataset.club || '', target: rm.uid || '', excerpt: rm.text }; }
       if (!rec) return;
       rec.excerpt = String(rec.excerpt).slice(0, 140); rec.by = ME.uid; rec.byName = S.user.name; rec.at = Date.now();
-      F.addDoc(F.collection(fs, 'reports'), rec).then(function () { toast(t('reported')); }).catch(fail);
+      var rk = ME.uid + '__' + (id || '') + (el.dataset.cid ? '_' + el.dataset.cid : ''), seen = [];
+      try { seen = JSON.parse(localStorage.getItem('zr-rep') || '[]'); } catch (_) {}
+      if (seen.indexOf(rk) >= 0) { toast(t('reported')); return; }
+      F.setDoc(F.doc(fs, 'reports', rk), rec).then(function () { toast(t('reported')); try { seen.push(rk); localStorage.setItem('zr-rep', JSON.stringify(seen.slice(-200))); } catch (_) {} }).catch(fail);
       return;
     }
     else if (a === 'repok') { if (ME.admin) F.deleteDoc(F.doc(fs, 'reports', id)).catch(fail); return; }
@@ -1299,7 +1347,7 @@ img.ava { object-fit: cover; }
 
   /* ----- books ----- */
   function allBooks() {
-    return D.books.length ? D.books.map(function (b) { return { id: b.id, t: b.title, a: b.author, l: b.lang || 'kk', g: b.grades || '', d: b.desc || '', o: 1, file: b.file, real: 1, q: b.q || '', o: b.o || null }; }) : [];
+    return D.books.length ? D.books.map(function (b) { return { id: b.id, t: b.title, a: b.author, l: b.lang || 'kk', g: b.grades || '', d: b.desc || '', o: 1, file: b.file, real: 1, q: b.q || '', o: b.o || null, cv: imgOk(b.cover) ? b.cover : '' }; }) : [];
   }
   function folLoad(uid) {
     ui.fc = ui.fc || {};
@@ -1325,6 +1373,7 @@ img.ava { object-fit: cover; }
         '<div class="f2"><label for="bk-t">' + t('bk_title') + '<input type="text" id="bk-t" maxlength="100"></label><label for="bk-a">' + t('bk_author') + '<input type="text" id="bk-a" maxlength="80"></label></div>' +
         '<div class="f2"><label for="bk-l">' + t('bk_lang') + '<select id="bk-l"><option value="kk">Қазақша</option><option value="ru">Русский</option><option value="en">English</option></select></label><label for="bk-g">' + t('bk_grades') + '<input type="text" id="bk-g" maxlength="12"></label></div>' +
         '<label for="bk-q">' + t('bk_q') + '<input type="text" id="bk-q" maxlength="200"></label><div class="f2"><label for="bk-o0">' + t('bk_o0') + '<input type="text" id="bk-o0" maxlength="100"></label><label for="bk-o1">' + t('bk_o1') + '<input type="text" id="bk-o1" maxlength="100"></label></div><label for="bk-o2">' + t('bk_o2') + '<input type="text" id="bk-o2" maxlength="100"></label>' +
+        '<label for="bk-cv">' + t('bk_cv') + '<input type="file" id="bk-cv" accept="image/*"></label>' + (imgOk(ui.bkcv) ? '<div class="brow"><img class="cover cimg" style="width:90px;min-height:0" alt="" src="' + ui.bkcv + '"><button class="lnk" type="button" data-act="rmbkcv">' + t('del') + '</button></div>' : '') +
         '<label for="bk-d">' + t('bk_desc') + '<input type="text" id="bk-d" maxlength="300"></label><label for="bk-f">' + t('bk_file') + '<input type="text" id="bk-f" maxlength="80" autocomplete="off"></label>' +
         (ui.bkerr ? '<p class="res b-bad">' + t(ui.bkerr) + '</p>' : '') + '<div><button class="btn" type="button" data-act="addbook">' + t('add') + '</button></div></section>';
     }
@@ -1332,13 +1381,13 @@ img.ava { object-fit: cover; }
     if (!real) h += '<p class="meta" style="margin-bottom:14px">' + t('sampleb') + '</p>';
     h += list.length ? '<div class="grid">' + list.map(function (b) {
       var done = has(rd, b.id);
-      return '<div class="book"><div class="cover c' + hue(b.id + b.t) + '">' + esc(b.t) + '</div><div><b>' + esc(b.a) + '</b><br><span class="pill-lang">' + nm[b.l] + (b.g ? ' · ' + esc(b.g) + ' ' + t('gr') : '') + '</span></div>' +
+      return '<div class="book">' + (b.cv ? '<div class="cover cimg" role="img" aria-label="' + esc(b.t) + '"><img alt="" src="' + b.cv + '"></div>' : '<div class="cover c' + hue(b.id + b.t) + '">' + esc(b.t) + '</div>') + '<div><b>' + esc(b.a) + '</b><br><span class="pill-lang">' + nm[b.l] + (b.g ? ' · ' + esc(b.g) + ' ' + t('gr') : '') + '</span></div>' +
         '<p class="d">' + esc(b.d) + '</p>' + (b.real && D.rdg && rdDays(b.id) + rdToday(b.id) > 0 && !done ? '<p class="meta">🫙 ' + rdDays(b.id) + '/' + RD_DAYS + ' ' + t('jar_d') + '</p>' : '') + (b.real ? '' : '<div><span class="badge ' + (b.o ? 'b-ok' : 'b-warn') + '">' + (b.o ? t('open') : t('cardonly')) + '</span></div>') +
         '<div class="brow">' + (b.real ? '<button class="btn" type="button" data-act="bookopen" data-id="' + esc(b.id) + '">' + t('readb') + '</button><button class="btn alt" type="button" data-act="bookshare" data-id="' + esc(b.id) + '">' + t('share') + '</button>'
           : '<button class="btn alt" type="button" data-act="book" data-id="' + b.id + '">' + (b.o ? t('rd') : t('info')) + '</button>') +
         (b.real ? '' : '<button class="btn ' + (done ? 'gold' : 'alt') + '" type="button" data-act="mark" data-id="' + b.id + '" aria-pressed="' + done + '">' + (done ? t('unmark') : t('mark')) + '</button>') + '</div>' +
         (b.real ? '<div class="brow"><button class="btn ' + (done ? 'gold' : 'alt') + '" type="button" data-act="mark" data-id="' + esc(b.id) + '" aria-pressed="' + done + '">' + (done ? t('unmark') : t('mark')) + '</button>' +
-          (ME.admin ? '<button class="lnk" type="button" data-act="delbook" data-id="' + esc(b.id) + '">' + t('bkdel') + '</button>' : '') + '</div>' : '') + '</div>';
+          (ME.admin ? '<label class="lnk" for="bkc-' + esc(b.id) + '" style="cursor:pointer">🖼 ' + t('bk_cv') + '</label><input type="file" id="bkc-' + esc(b.id) + '" accept="image/*" hidden><button class="lnk" type="button" data-act="delbook" data-id="' + esc(b.id) + '">' + t('bkdel') + '</button>' : '') + '</div>' : '') + '</div>';
     }).join('') + '</div>' : '<p class="empty">' + t('nof') + '</p>';
     return h;
   }
@@ -1346,7 +1395,7 @@ img.ava { object-fit: cover; }
     var b = allBooks().filter(function (x) { return x.id === id && x.real; })[0];
     if (!b) return '';
     var src = 'books/' + encodeURIComponent(b.file);
-    return '<div class="back"><div class="card wide" role="dialog" aria-modal="true" aria-labelledby="mt"><h3 id="mt">' + esc(b.t) + '</h3><p class="meta">' + esc(b.a) + '</p>' +
+    return '<div class="back"><div class="card wide" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="rhead">' + (b.cv ? '<img class="cover cimg" style="width:64px;min-height:0;flex:none" alt="" src="' + b.cv + '">' : '') + '<div style="min-width:0"><h3 id="mt">' + esc(b.t) + '</h3><p class="meta">' + esc(b.a) + '</p></div></div>' +
       jarBox(b.id) + '<iframe class="pdf" title="' + esc(b.t) + '" src="' + src + '"></iframe><p class="meta">' + t('pdfhint') + '</p>' +
       '<div class="brow"><a class="btn alt" href="' + src + '" target="_blank" rel="noopener">' + t('openpdf') + '</a><button class="btn alt" type="button" data-act="bookshare" data-id="' + esc(b.id) + '">' + t('share') + '</button>' +
       '<button class="btn ' + (has(myRead(), b.id) ? 'gold' : 'alt') + '" type="button" data-act="mark" data-id="' + esc(b.id) + '">' + (has(myRead(), b.id) ? t('unmark') : t('mark')) + '</button><button class="btn" type="button" data-act="bookclose">' + t('close') + '</button></div></div></div>';
@@ -1525,6 +1574,7 @@ img.ava { object-fit: cover; }
         if (l) Object.keys(x.days || {}).forEach(function (k) { l.days[k] = Math.max(l.days[k] || 0, x.days[k]); }); else m[x.bookId] = x;
       });
       D.rdg = m; rdBusy = false;
+      stkCheck();
       if (ui.modal && ui.modal.t === 'reader') rdPaint(ui.modal.id); else softRender();
     }).catch(function () { D.rdg = D.rdg || {}; rdBusy = false; });
   }
@@ -1575,12 +1625,13 @@ img.ava { object-fit: cover; }
     var m = ui.modal, reading = m && m.t === 'reader' && ME.uid && ME.verified && D && D.rdg && document.visibilityState === 'visible';
     if (reading) {
       var bid = m.id, d = D.rdg[bid] || (D.rdg[bid] = { uid: ME.uid, bookId: bid, days: {} }), k = today();
-      d.days[k] = Math.min(3600, (d.days[k] || 0) + 10); rdDirty[bid] = 1; rdPaint(bid); rdTicks++;
+      d.days[k] = Math.min(3600, (d.days[k] || 0) + 10); rdDirty[bid] = 1; rdPaint(bid); rdTicks++; stkCheck();
       if (rdTicks % 6 === 0) rdFlush();
     } else if (Object.keys(rdDirty).length) rdFlush();
   }, 10000);
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') rdFlush(); });
   function moreAfter() {
+    helpSync();
     rdLoad();
     if (ui.modal && ui.modal.t === 'reader') rdPaint(ui.modal.id);
     var c = ui.dmOpen && D.dms.filter(function (x) { return x.id === ui.dmOpen; })[0];
@@ -1603,7 +1654,7 @@ img.ava { object-fit: cover; }
   }
 
   /* ----- actions ----- */
-  ['bookopen', 'photoopen', 'photonew', 'photopub', 'mclose', 'planemo', 'charch', 'chwork', 'google', 'bookclose', 'bookshare', 'addbook', 'delbook', 'goalset', 'goalclear', 'planadd', 'plantoggle', 'plandel', 'follow', 'dmnew', 'dmopen', 'dmback', 'dmsendreq', 'dmacc', 'dmdec', 'dmsend', 'chset', 'chclear', 'chjoin', 'statsrun', 'rmava', 'rmwimg', 'quizans'].forEach(function (k) { MORE[k] = 1; });
+  ['bookopen', 'photoopen', 'photonew', 'photopub', 'mclose', 'planemo', 'charch', 'chwork', 'google', 'bookclose', 'bookshare', 'addbook', 'delbook', 'goalset', 'goalclear', 'planadd', 'plantoggle', 'plandel', 'follow', 'dmnew', 'dmopen', 'dmback', 'dmsendreq', 'dmacc', 'dmdec', 'dmsend', 'chset', 'chclear', 'chjoin', 'statsrun', 'rmava', 'rmwimg', 'quizans', 'rmbkcv'].forEach(function (k) { MORE[k] = 1; });
   document.addEventListener('click', function (e) {
     var el = e.target.closest('[data-act]');
     if (!el || !MORE[el.dataset.act]) return;
@@ -1658,6 +1709,8 @@ img.ava { object-fit: cover; }
       ui.bkerr = null;
       var bdoc = { title: bt.slice(0, 100), author: ba.slice(0, 80), lang: val('bk-l'), grades: val('bk-g').trim().slice(0, 12), desc: val('bk-d').trim().slice(0, 300), file: bf, at: Date.now() };
       if (bq) { bdoc.q = bq.slice(0, 200); bdoc.o = [bo0].concat(bwr); }
+      if (imgOk(ui.bkcv)) bdoc.cover = ui.bkcv;
+      ui.bkcv = null;
       F.addDoc(F.collection(fs, 'books'), bdoc).then(function () { toast(t('savedok')); }).catch(fail);
       ['bk-t', 'bk-a', 'bk-g', 'bk-d', 'bk-f', 'bk-q', 'bk-o0', 'bk-o1', 'bk-o2'].forEach(function (k) { var x = document.getElementById(k); if (x) x.value = ''; });
       return render(true);
@@ -1734,6 +1787,7 @@ img.ava { object-fit: cover; }
     }
     else if (a === 'rmava') { if (ui.edit) ui.edit.ava = ''; return render(true); }
     else if (a === 'rmwimg') { ui.wimg = null; return render(true); }
+    else if (a === 'rmbkcv') { ui.bkcv = null; return render(true); }
     render(true);
   });
   function sendDm(id, img) {
@@ -1765,16 +1819,262 @@ img.ava { object-fit: cover; }
     if (id === 'avf') readImage(f, 96, 0.82, 12000, true).then(function (d) { if (ui.edit) ui.edit.ava = d; render(true); }).catch(bad);
     else if (id === 'pimg') readImage(f, 640, 0.72, 110000, false).then(function (d) { ui.pimg = d; ui.perr = null; render(true); }).catch(bad);
     else if (id === 'wimg') readImage(f, 640, 0.72, 110000, false).then(function (d) { ui.wimg = d; render(true); }).catch(bad);
+    else if (id === 'bk-cv') readImage(f, 360, 0.75, 60000, false).then(function (d) { ui.bkcv = d; render(true); }).catch(bad);
+    else if (id.indexOf('bkc-') === 0) readImage(f, 360, 0.75, 60000, false).then(function (d) { F.updateDoc(F.doc(fs, 'books', id.slice(4)), { cover: d }).then(function () { toast(t('savedok')); }).catch(fail); }).catch(bad);
     else if (id === 'cimg') readImage(f, 480, 0.65, 80000, false).then(function (d) { sendChatImg(ui.club, d); }).catch(bad);
     else if (id === 'dmimg') readImage(f, 480, 0.65, 80000, false).then(function (d) { sendDm(ui.dmOpen, d); }).catch(bad);
     try { el.value = ''; } catch (_) {}
   });
 
+
+  /* ---------- reading fire (streak) + daily question ---------- */
+  function dDiff(a, b) {
+    var x = String(a).split('-'), y = String(b).split('-');
+    return Math.round((Date.UTC(+y[0], y[1] - 1, +y[2]) - Date.UTC(+x[0], x[1] - 1, +x[2])) / 864e5);
+  }
+  function ymdAgo(n) { var d = new Date(); d.setDate(d.getDate() - n); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  function stkInfo(d) {
+    if (!d || !d.last || !d.len) return { st: 'dead', len: 0 };
+    var g = Math.max(0, dDiff(d.last, today()));
+    if (g === 0) return { st: 'lit', len: d.len };
+    if (g === 1) return { st: 'wait', len: d.len };
+    if (g === 2) return { st: 'ice', len: d.len };
+    return { st: 'dead', len: 0 };
+  }
+  function stkOf(uid) { return uid === ME.uid ? D.stkMe : (D.stk && D.stk[uid]); }
+  function flameHtml(i, big) {
+    var cls = i.st === 'ice' ? 'ice' : (i.len >= 3 ? 'big' : 'sm');
+    return '<span class="flame ' + cls + (i.st === 'wait' ? ' pend' : '') + (big ? ' xl' : '') + '" aria-hidden="true">' + (i.st === 'ice' ? '❄️' : '🔥') + '</span>';
+  }
+  function strkChip(uid) {
+    var i = stkInfo(stkOf(uid));
+    if (i.st === 'dead') return '';
+    return ' <span class="fl ' + (i.st === 'ice' ? 'ice' : (i.len >= 3 ? 'big' : 'sm')) + (i.st === 'wait' ? ' pend' : '') + (i.len >= 50 ? ' mile' : '') + '" title="' + esc(t('fire_t')) + '">' + (i.st === 'ice' ? '❄️' : '🔥') + '<b>' + i.len + '</b></span>';
+  }
+  function fireBox(uid) {
+    var i = stkInfo(stkOf(uid)), me = uid === ME.uid;
+    if (i.st === 'dead' && !me) return '';
+    var ms = Math.floor(i.len / 50) * 50;
+    return '<div class="firebox ' + i.st + '">' + flameHtml(i, true) + '<div style="min-width:0"><div class="fnum"><b>' + i.len + '</b> ' + t('fire_days') + '</div>' +
+      (ms >= 50 ? '<span class="badge mile">🏅 ' + ms + '+ ' + t('fire_mile') + '</span>' : '') +
+      (me ? '<p class="meta">' + t('fire_' + i.st) + '</p>' : '') + '</div></div>';
+  }
+  function readTodaySec() {
+    var t0 = today(), s = 0;
+    Object.keys(D.rdg || {}).forEach(function (b) { s += ((D.rdg[b].days || {})[t0]) || 0; });
+    return s;
+  }
+  function stkTick(qd) {
+    if (!ME.uid || !ME.verified || D.stkMe === undefined) return;
+    var d = D.stkMe, td = today(), nm = String((S.user && S.user.name) || (ME.profile && ME.profile.name) || '?').slice(0, 60), doc;
+    if (d && d.last === td) {
+      if (!qd || d.qd === td) return;
+      doc = Object.assign({}, d, { qd: td, name: nm, at: Date.now() });
+    } else {
+      var g = d && d.last ? dDiff(d.last, td) : 99, nl = (d && d.len && g >= 1 && g <= 2) ? d.len + 1 : 1;
+      doc = { uid: ME.uid, name: nm, last: td, len: nl, best: Math.max((d && d.best) || 0, nl), qd: qd ? td : ((d && d.qd) || ''), at: Date.now() };
+    }
+    D.stkMe = doc;
+    F.setDoc(F.doc(fs, 'streaks', ME.uid), doc).catch(fail);
+    toast(t('fire_on').replace('{n}', doc.len));
+    softRender();
+  }
+  function stkCheck() { if (readTodaySec() >= RD_SEC) stkTick(); }
+
+  /* daily question: admins write a pool, the site rotates it by date */
+  function dqList() { return (D.dailyq || []).slice().sort(function (a, b) { return (a.at || 0) - (b.at || 0) || (a.id < b.id ? -1 : 1); }); }
+  function dqToday() { var l = dqList(); return l.length ? l[Math.max(0, dDiff('1970-01-01', today())) % l.length] : null; }
+  function dailyCard() {
+    if (!ME.uid) return '';
+    var i = stkInfo(D.stkMe), q = dqToday(), td = today(), done = D.stkMe && D.stkMe.qd === td, r = ui.dqres && ui.dqres.day === td ? ui.dqres : null;
+    var top = '<div class="dqh">' + flameHtml(i, false) + '<div style="min-width:0"><b>' + i.len + ' ' + t('fire_days') + '</b><p class="meta">' + t('fire_' + i.st) + '</p></div>' +
+      '<button class="lnk" type="button" data-act="stkrank">🏆 ' + t('fire_rank') + ' ›</button></div>';
+    var body = '';
+    if (q) {
+      body = '<div class="dqq"><b>💡 ' + t('dq_t') + '</b><p>' + esc(q.q) + '</p>' + (done
+        ? '<p class="res b-ok">' + (r ? (r.ok ? t('dq_ok') : t('dq_bad').replace('{a}', esc(r.a))) : t('dq_done')) + '</p>'
+        : '<div class="brow"><input type="text" id="dq-a" maxlength="150" autocomplete="off" placeholder="' + esc(t('dq_ph')) + '" aria-label="' + esc(t('dq_ph')) + '"><button class="btn" type="button" data-act="dqans">' + t('dq_do') + '</button></div><p class="meta">' + t('dq_hint') + '</p>') + '</div>';
+    }
+    return '<section class="dq">' + top + body + '</section>';
+  }
+  function rankModal() {
+    var map = Object.assign({}, D.stk || {}); if (D.stkMe) map[ME.uid] = D.stkMe;
+    var rows = Object.keys(map).map(function (u) { return { u: u, d: map[u], i: stkInfo(map[u]) }; }).filter(function (x) { return x.i.st !== 'dead'; })
+      .sort(function (a, b) { return b.i.len - a.i.len || String(b.d.last).localeCompare(String(a.d.last)); }).slice(0, 30);
+    return '<div class="back"><div class="card wide" role="dialog" aria-modal="true" aria-labelledby="mt"><h3 id="mt">🏆 ' + t('fire_rank') + '</h3>' +
+      (rows.length ? rows.map(function (x, k) {
+        return '<div class="rrow' + (x.u === ME.uid ? ' me' : '') + '"><div class="rtop"><span class="rm">' + (k < 3 ? MEDAL[k] : (k + 1)) + '</span><button class="lnk rn" type="button" data-act="openp" data-id="' + esc(x.u) + '">' + esc(x.d.name || '?') + (x.u === ME.uid ? ' (' + t('you') + ')' : '') + '</button>' + strkChip(x.u) + '</div></div>';
+      }).join('') : '<p class="meta">' + t('fire_rank_none') + '</p>') +
+      '<div class="brow"><button class="btn" type="button" data-act="mclose">' + t('close') + '</button></div></div></div>';
+  }
+  function dqAdmin() {
+    var l = dqList(), q = dqToday();
+    return '<section class="form"><h3>💡 ' + t('dq_adm') + ' · ' + l.length + '</h3>' + (q ? '<p class="meta">' + t('dq_today') + ': <b>' + esc(q.q) + '</b></p>' : '') +
+      l.map(function (x) { return '<div class="mem"><span>' + esc(x.q) + ' — <i>' + esc((x.a || [])[0] || '') + '</i></span> <button class="linkbtn" type="button" data-act="dqdel" data-id="' + esc(x.id) + '">' + t('del') + '</button></div>'; }).join('') +
+      '<label for="dq-nq">' + t('dq_q') + '<input type="text" id="dq-nq" maxlength="200"></label>' +
+      '<div class="f2"><label for="dq-n0">' + t('dq_a0') + '<input type="text" id="dq-n0" maxlength="100"></label><label for="dq-n1">' + t('dq_a1') + '<input type="text" id="dq-n1" maxlength="100"></label></div>' +
+      '<label for="dq-n2">' + t('dq_a2') + '<input type="text" id="dq-n2" maxlength="100"></label>' +
+      (ui.dqerr ? '<p class="res b-bad">' + t(ui.dqerr) + '</p>' : '') + '<div><button class="btn alt" type="button" data-act="dqadd">' + t('add') + '</button></div></section>';
+  }
+  ['stkrank', 'dqans', 'dqadd', 'dqdel'].forEach(function (k) { MORE[k] = 1; });
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest('[data-act]');
+    if (!el) return;
+    var a = el.dataset.act, id = el.dataset.id;
+    if (a === 'stkrank') { ui.modal = { t: 'fire' }; render(); }
+    else if (a === 'dqans') {
+      if (!need()) return;
+      var q = dqToday(), ans = val('dq-a').trim();
+      if (!q || !ans) { toast(t('dq_empty')); return; }
+      if (D.stkMe === undefined) return;
+      ui.dqres = { day: today(), ok: quizOk({ o: q.a || [] }, ans), a: (q.a || [])[0] || '' };
+      stkTick(true);
+      render(true);
+    }
+    else if (a === 'dqadd') {
+      if (!ME.admin) return;
+      var nq = val('dq-nq').trim(), na = ['dq-n0', 'dq-n1', 'dq-n2'].map(function (k) { return val(k).trim().slice(0, 100); }), a0 = na[0], oth = na.slice(1).filter(Boolean);
+      if (!nq || !a0) { ui.dqerr = 'dq_e'; return render(true); }
+      ui.dqerr = null;
+      F.addDoc(F.collection(fs, 'dailyq'), { q: nq.slice(0, 200), a: [a0].concat(oth), at: Date.now() }).then(function () { toast(t('savedok')); }).catch(fail);
+      ['dq-nq', 'dq-n0', 'dq-n1', 'dq-n2'].forEach(function (k) { var x = document.getElementById(k); if (x) x.value = ''; });
+    }
+    else if (a === 'dqdel') { if (ME.admin) F.deleteDoc(F.doc(fs, 'dailyq', id)).catch(fail); }
+  });
+
+
+  /* ---------- helper: ready-made answers to common questions (no AI, no cost) ---------- */
+  var HELP = {
+    kk: [
+      ['Қалай тіркелемін?', 'Жоғарыдағы «Кіру» түймесін басып, «Тіркелу» таңдаңыз. Атыңыз бен тегіңізді, сыныбыңызды және электрондық поштаңызды жазыңыз. Поштаға келген хаттағы сілтемені басып, поштаңызды растаңыз. Растамасаңыз, жазуға рұқсат болмайды. Google аккаунтымен де кіруге болады.'],
+      ['Шығармамды қалай жариялаймын?', 'Профиль → «Жаңа шығарма». Атауын және мәтінін (кемінде 20 таңба) жазыңыз, түрін таңдаңыз. Қаласаңыз, сурет қосыңыз. «Жариялау» басыңыз.'],
+      ['Шығармам неге лентада көрінбейді?', 'Жаңа авторлардың жұмыстарын алдымен админ тексереді. Профильдегі «Менің жұмыстарым» бөлімінде «тексеруде» деп тұрады. Админ қабылдағаннан кейін лентаға шығады. Тұрақты жақсы жазатындарға «Сенімді автор» белгісі беріледі, сонда жұмыстары бірден жарияланады.'],
+      ['Фотоны қалай жариялаймын?', 'Профиль бетінде «＋ Фото жариялау» түймесі бар. Галереядан немесе файлдан суретті таңдап, астына сөз жазып, жариялаңыз. Фотолар профильде тор түрінде көрінеді.'],
+      ['Кітапты қалай оқимын?', 'Кітапхана бөлімінде кітапты таңдап «Оқу» басыңыз, кітап сайттың ішінде ашылады. Достарыңызға жіберу үшін «Бөлісу» сілтемесі бар.'],
+      ['Оқу банкасы деген не?', 'Кітапты күніне 15 минут оқысаңыз, банка біртіндеп толады. Бір күн — бір кезең. 5 күн оқысаңыз, банка толады. Содан кейін ғана «Оқыдым» түймесі жұмыс істейді. Бет ашық тұрғанда уақыт санала береді, сондықтан кітаптың бетін жаппай оқыңыз.'],
+      ['«Оқыдым» түймесін басқанда не болады?', 'Банка толса, кітап туралы қысқа сұрақ шығады. Жауабыңызды жазасыз. Дұрыс болмаса да кітап оқылғандарға қосылады, бірақ дұрыс жауапты көресіз. Банка толмаса, нешінші күнде тұрғаныңыз көрсетіледі.'],
+      ['Оқу оты қалай жанады?', 'Күніне 15 минут кітап оқысаңыз немесе «Күн сұрағына» жауап берсеңіз, от жанады. Қатарынан 1–2 күн болса от кішкентай жанады, 3 күннен бастап лаулап күшті жанады. Күн саны отың астында көрінеді. 50, 100, 150 күнге жеткенде профильде арнайы алтын белгі беріледі.'],
+      ['От неге мұз болып қатып қалды?', 'Бір күн оқымай немесе сұраққа жауап бермей қалсаңыз, от қатады (❄️), бірақ сан сақталады. Келесі күні (бүгін) оқысаңыз немесе сұраққа жауап берсеңіз, от қайта жанады да, санау жалғасады. Одан кейін де кірмесеңіз, от сөнеді де, санау 0-ден басталады.'],
+      ['Күн сұрағы деген не?', 'Лентаның үстінде күн сайын бір жаңа сұрақ шығады. Жауап жазсаңыз, кітап оқымаған күні де от жанады. Қате жауап берсеңіз де от жанады, дұрыс жауап көрсетіледі.'],
+      ['От рейтингі қалай жұмыс істейді?', 'Лентадағы «🏆 От рейтингі» бөлімін ашсаңыз, оты бар адамдардың тізімі шығады (оты көп адам жоғарыда). Әр адамның атының жанында оның оты көрінеді, сондықтан бір-бірімен жарыса аласыз.'],
+      ['Клубқа қалай қосыламын?', 'Клубтар бөлімінде клубты ашып, «Қосылу» басыңыз. Клуб жабық болса, «Өтініш жіберу» басыңыз да, жетекші қабылдағанша күтіңіз. Сізді жетекші шақырса, Клубтар бетінде шақыру шығады, «Қосылу» басасыз.'],
+      ['Өз клубымды қалай ашамын?', 'Клубтар → «Клуб құру». Атын, мақсатын, тілін, сыныбын, ашық немесе жабық екенін, ауданын жазып өтінім жіберіңіз. Админ тексеріп, мақұлдағаннан кейін клубыңыз ашылады. Сіз жетекші боласыз.'],
+      ['Клуб жетекшісі не істей алады?', 'Клуб мақсатын өзгертеді, клубты ашық/жабық етеді, ауданды таңдайды, адамдарды шақырады, мүшелерді шығарады, өтінімдерді қабылдайды. Сонымен қатар келесі жиынды, үй тапсырмасын, оқыған кітаптарды, өткен сабақтарды және жаңалықты жазады. «Айдың кітабына» дауыс беруді ашады.'],
+      ['Аудан бойынша клубтарды қалай табамын?', 'Клубтар бетінің үстінде аудандардың аттары тұрады. Біреуін басыңыз, сол ауданның оқушылары ашқан клубтар ғана көрінеді. «Барлық аудандар» басып, бәрін қайта көруге болады.'],
+      ['Клубта «келемін / келмеймін» не үшін?', 'Келесі жиынның жанында осы түймелер бар. Мүше келетінін белгілейді, жетекші кімнің келетінін көреді. Жиынның күні өзгерсе, белгілер жаңадан басталады.'],
+      ['Айдың кітабы дегенді қалай қолданамын?', 'Жетекші бірнеше кітап атауын ұсынады, клуб мүшелері біреуіне дауыс береді. Көп дауыс жинаған кітапта 🏆 белгісі шығады.'],
+      ['Клубтың айлық рейтингі қалай есептеледі?', 'Клубтар бетіндегі 🏆 картаны басыңыз. Ұпай = сол айдағы жиын саны × 10 + қосылған кітап саны × 5. Алдыңғы айларды көру үшін ‹ › түймелерін басыңыз.'],
+      ['Біреуге хат қалай жазамын?', 'Адамның профилін ашып, «Жазу» басыңыз. Алдымен өтініш жіберіледі, адам қабылдағаннан кейін жазыса аласыз. Ұнамайтын хабарлама болса, жанындағы шағым түймесін басыңыз.'],
+      ['Жоспар бөлімі не үшін?', 'Онда «Мақсат қою» арқылы мақсатыңызды жазып, прогресін көресіз. Тапсырмаларды Эйзенхауэр матрицасымен төрт топқа бөлесіз: маңызды-шұғыл, маңызды, шұғыл, маңызсыз. Орындалғанын белгілеп отырыңыз.'],
+      ['Профилімді қалай өзгертемін?', 'Профиль → «Өзгерту». Атыңызды, сыныбыңызды, өзіңіз туралы мәтінді және аватарды ауыстыра аласыз.'],
+      ['Жазушыларға қалай жазыламын?', 'Автордың профилін ашып, «Жазылу» басыңыз. Лентаның сүзгісінде «Жазылғандар» бойынша көруге болады. Профильде жазылушылар саны көрінеді.'],
+      ['Сайтты телефонға қалай қосамын?', 'Телефонда сайтты браузерде (Chrome немесе Safari) ашыңыз. Chrome-да мәзір ⋮ → «Басты экранға қосу». Safari-де бөлісу түймесі → «Басты экранға». Компьютерде Edge/Chrome мекенжай жолындағы «Орнату» белгісін басыңыз. Сайт қосымша сияқты ашылады.'],
+      ['Шағымды қалай жіберемін?', 'Біреудің жұмысының, пікірінің немесе хабарының жанындағы «⚑ Шағым» түймесін басыңыз. Админ қарайды. Өз жұмысыңызға шағым түймесі шықпайды.'],
+      ['Тілді немесе қараңғы режимді қалай ауыстырамын?', 'Беттің жоғарғы жағында тіл таңдайтын тізім (Қазақша / Русский / English) және ай белгісі бар. Ай белгісі қараңғы және жарық режимін ауыстырады.'],
+      ['Аккаунтымды қалай жоямын?', 'Профиль → «Өзгерту» бөлімінің төменгі жағында аккаунтты жою түймесі бар. Жойған соң жұмыстарыңыз бен профильіңіз өшеді. Құпия сөзді қайта жазуды сұрайды.'],
+      ['Мен тапқан қатені кімге айтамын?', 'Сайттың ең астындағы «Zerde club · Instagram» сілтемесі арқылы клубқа жазыңыз немесе админге хабарлаңыз. Қателіктің суретін қоса жіберсеңіз, тез түзетеміз.']
+    ],
+    ru: [
+      ['Как зарегистрироваться?', 'Нажмите «Войти» вверху и выберите «Регистрация». Укажите имя, фамилию, класс и почту. Перейдите по ссылке из письма, чтобы подтвердить почту. Без подтверждения писать нельзя. Можно войти и через аккаунт Google.'],
+      ['Как опубликовать своё произведение?', 'Профиль → «Новое произведение». Напишите название и текст (не меньше 20 символов), выберите вид, при желании добавьте фото и нажмите «Опубликовать».'],
+      ['Почему моё произведение не видно в ленте?', 'Работы новых авторов сначала проверяет админ. В «Моих работах» в профиле будет статус «на проверке». После одобрения работа появится в ленте. Постоянным авторам даётся значок «Доверенный автор», и их работы публикуются сразу.'],
+      ['Как опубликовать фото?', 'В профиле есть кнопка «＋ Опубликовать фото». Выберите снимок из галереи или файл, добавьте подпись и опубликуйте. Фото показываются в профиле сеткой.'],
+      ['Как читать книгу?', 'В «Библиотеке» выберите книгу и нажмите «Читать» — она откроется на сайте. Есть ссылка «Поделиться» для друзей.'],
+      ['Что такое банка чтения?', 'Если читать книгу по 15 минут в день, банка понемногу наполняется: один день — одно деление. За 5 дней банка полная, и только после этого работает кнопка «Прочитал(а)». Время считается, пока страница открыта.'],
+      ['Что будет, когда нажму «Прочитал(а)»?', 'Если банка полная, появится короткий вопрос по книге. Вы пишете ответ. Даже при неверном ответе книга засчитается, но вы увидите правильный. Если банка ещё не полная, покажем, какой день вы читаете.'],
+      ['Как загорается огонь чтения?', 'Огонь загорается, если за день вы прочитали 15 минут или ответили на «Вопрос дня». 1–2 дня подряд — огонь небольшой, с 3 дней — большой и яркий. Число дней видно под огнём. На 50, 100, 150 днях в профиле появляется особый золотой значок.'],
+      ['Почему огонь замёрз?', 'Если пропустить один день, огонь замерзает (❄️), но число сохраняется. Если вы читаете или отвечаете на вопрос на следующий день, огонь снова загорается и счёт продолжается. Если и после этого не зайти, огонь гаснет и счёт начинается с нуля.'],
+      ['Что такое «Вопрос дня»?', 'Вверху ленты каждый день появляется новый вопрос. Если ответить, огонь загорится, даже если книгу не читали. Даже при неверном ответе огонь загорается, правильный ответ показывают.'],
+      ['Как работает рейтинг огня?', 'Откройте «🏆 Рейтинг огня» в ленте — там список тех, у кого горит огонь (больше всех — выше). У каждого рядом с именем виден его огонь, поэтому можно соревноваться.'],
+      ['Как вступить в клуб?', 'Откройте клуб в разделе «Клубы» и нажмите «Вступить». Если клуб закрытый, отправьте заявку и ждите решения руководителя. Если руководитель пригласил вас, приглашение появится на странице «Клубы» — нажмите «Вступить».'],
+      ['Как открыть свой клуб?', 'Клубы → «Создать клуб». Укажите название, цель, язык, класс, открытый или закрытый, район и отправьте заявку. После проверки админом клуб откроется, вы станете руководителем.'],
+      ['Что может руководитель клуба?', 'Менять цель клуба, делать его открытым или закрытым, выбирать район, приглашать людей, исключать участников, принимать заявки. Также записывать следующую встречу, задание, прочитанные книги, пройденные занятия и новости, запускать голосование за «Книгу месяца».'],
+      ['Как найти клубы своего района?', 'Вверху страницы «Клубы» стоят названия районов. Нажмите на район — останутся только клубы, открытые учениками этого района. «Все районы» вернёт полный список.'],
+      ['Зачем в клубе «приду / не приду»?', 'Эти кнопки стоят рядом со следующей встречей. Участник отмечает, придёт ли он, а руководитель видит список. Если дата встречи изменится, отметки обнуляются.'],
+      ['Как работает «Книга месяца»?', 'Руководитель предлагает несколько книг, участники клуба голосуют за одну. У книги с наибольшим числом голосов появляется значок 🏆.'],
+      ['Как считается месячный рейтинг клубов?', 'Нажмите карточку 🏆 на странице «Клубы». Баллы = число встреч за месяц × 10 + число добавленных книг × 5. Кнопки ‹ › показывают прошлые месяцы.'],
+      ['Как написать человеку?', 'Откройте профиль и нажмите «Написать». Сначала отправляется запрос; когда человек его примет, можно переписываться. Если сообщение неприятное, нажмите «жалоба» рядом с ним.'],
+      ['Для чего раздел «План»?', 'Через «Поставить цель» вы записываете цель и видите прогресс. Задачи раскладываются по матрице Эйзенхауэра в четыре группы: важно-срочно, важно, срочно, неважно. Отмечайте выполненное.'],
+      ['Как изменить профиль?', 'Профиль → «Изменить». Можно поменять имя, класс, описание и аватар.'],
+      ['Как подписаться на авторов?', 'Откройте профиль автора и нажмите «Подписаться». В ленте можно смотреть работы подписок. В профиле виден счётчик подписчиков.'],
+      ['Как добавить сайт на телефон?', 'Откройте сайт в браузере (Chrome или Safari). В Chrome: меню ⋮ → «Добавить на главный экран». В Safari: кнопка «Поделиться» → «На экран Домой». На компьютере в Edge/Chrome нажмите значок «Установить» в адресной строке. Сайт откроется как приложение.'],
+      ['Как отправить жалобу?', 'Нажмите «⚑ Пожаловаться» рядом с чужой работой, комментарием или сообщением. Админ рассмотрит. На свою работу кнопки жалобы нет.'],
+      ['Как сменить язык или тёмный режим?', 'Вверху страницы есть список языков (Қазақша / Русский / English) и значок луны. Луна переключает тёмный и светлый режим.'],
+      ['Как удалить аккаунт?', 'Профиль → «Изменить», внизу есть кнопка удаления аккаунта. После удаления ваши работы и профиль исчезнут. Потребуется ввести пароль.'],
+      ['Кому сообщить об ошибке?', 'Напишите клубу через ссылку «Zerde club · Instagram» внизу сайта или сообщите админу. Если приложите снимок ошибки, исправим быстрее.']
+    ],
+    en: [
+      ['How do I sign up?', 'Press “Log in” at the top and choose “Sign up”. Enter your name, surname, grade and email. Open the link in the email to verify it. You cannot write anything until the email is verified. You can also sign in with a Google account.'],
+      ['How do I publish my work?', 'Profile → “New work”. Write a title and the text (at least 20 characters), pick a type, optionally add a photo and press “Publish”.'],
+      ['Why is my work not in the feed?', 'Works from new authors are checked by an admin first. You will see “under review” in “My works” on your profile. After approval it appears in the feed. Regular good writers get the “Trusted author” mark and their works are published at once.'],
+      ['How do I publish a photo?', 'Your profile has a “＋ Post a photo” button. Pick a picture from the gallery or a file, add a caption and publish. Photos appear as a grid on your profile.'],
+      ['How do I read a book?', 'In the Library pick a book and press “Read” – it opens inside the site. There is a “Share” link for friends.'],
+      ['What is the reading jar?', 'If you read a book for 15 minutes a day, the jar fills a little. One day = one step. After 5 days the jar is full and only then does the “I read it” button work. Time counts while the page is open.'],
+      ['What happens when I press “I read it”?', 'If the jar is full, a short question about the book appears. You type your answer. Even if it is wrong the book is counted, but you see the correct answer. If the jar is not full, we show which day you are on.'],
+      ['How does the reading fire light up?', 'The fire lights when you read for 15 minutes in a day or answer the daily question. 1–2 days in a row: a small fire; from 3 days: a big bright fire. The number of days is shown under the fire. At 50, 100, 150 days a special golden mark appears on your profile.'],
+      ['Why did my fire freeze?', 'If you skip one day, the fire freezes (❄️) but the number is kept. If you read or answer the question the next day, the fire lights again and the count continues. If you miss that day as well, the fire goes out and the count restarts from 0.'],
+      ['What is the daily question?', 'A new question appears at the top of the feed every day. If you answer it, the fire lights even if you did not read. Even a wrong answer lights the fire, and the correct answer is shown.'],
+      ['How does the fire ranking work?', 'Open “🏆 Fire ranking” in the feed to see everyone who has a fire (the longest at the top). Each person’s fire is shown next to their name, so you can compete.'],
+      ['How do I join a club?', 'Open a club in the Clubs section and press “Join”. If the club is closed, send a request and wait for the leader to accept. If a leader invites you, the invitation shows on the Clubs page – press “Join”.'],
+      ['How do I start my own club?', 'Clubs → “Create club”. Give a name, purpose, language, grade, open or closed, district and send the request. After an admin checks it, your club opens and you become its leader.'],
+      ['What can a club leader do?', 'Change the club purpose, make it open or closed, choose the district, invite people, remove members, accept requests. Also post the next meeting, homework, books read, lessons held and news, and start a vote for the “Book of the month”.'],
+      ['How do I find clubs from my district?', 'District names are shown at the top of the Clubs page. Press one to see only clubs opened by students of that district. “All districts” shows everything again.'],
+      ['What are the “I will come / I cannot come” buttons?', 'They are next to the next meeting. A member marks whether they will come and the leader sees the list. If the meeting date changes, the marks start over.'],
+      ['How does “Book of the month” work?', 'The leader suggests several books and club members vote for one. The book with the most votes gets a 🏆.'],
+      ['How is the monthly club ranking counted?', 'Press the 🏆 card on the Clubs page. Points = meetings in the month × 10 + books added × 5. Use ‹ › to look at earlier months.'],
+      ['How do I message someone?', 'Open their profile and press “Message”. A request is sent first; once they accept you can chat. If a message is unpleasant, press the report button next to it.'],
+      ['What is the Plan section for?', 'With “Set a goal” you write a goal and see progress. Tasks are sorted in the Eisenhower matrix into four groups: important-urgent, important, urgent, not important. Tick off what you finish.'],
+      ['How do I change my profile?', 'Profile → “Edit”. You can change your name, grade, bio and avatar.'],
+      ['How do I follow authors?', 'Open the author’s profile and press “Follow”. In the feed you can view works of the people you follow. The profile shows the follower count.'],
+      ['How do I add the site to my phone?', 'Open the site in your browser (Chrome or Safari). In Chrome: menu ⋮ → “Add to Home screen”. In Safari: Share button → “Add to Home Screen”. On a computer in Edge/Chrome press the “Install” icon in the address bar. The site opens like an app.'],
+      ['How do I report something?', 'Press “⚑ Report” next to someone else’s work, comment or message. An admin will look at it. There is no report button on your own work.'],
+      ['How do I change the language or dark mode?', 'At the top of the page there is a language list (Қазақша / Русский / English) and a moon icon. The moon switches dark and light mode.'],
+      ['How do I delete my account?', 'Profile → “Edit”; at the bottom there is a delete-account button. After deleting, your works and profile disappear. You will be asked for your password.'],
+      ['Who should I tell about a bug?', 'Write to the club via the “Zerde club · Instagram” link at the bottom of the site or tell an admin. A screenshot of the error helps us fix it quickly.']
+    ]
+  };
+  function helpModal() {
+    var l = HELP[S.lang] || HELP.kk;
+    return '<div class="back"><div class="card wide" role="dialog" aria-modal="true" aria-labelledby="mt"><h3 id="mt">💬 ' + t('help_t') + '</h3>' +
+      '<input type="search" id="help-q" autocomplete="off" placeholder="' + esc(t('help_ph')) + '" aria-label="' + esc(t('help_ph')) + '">' +
+      '<div class="helpl">' + l.map(function (x, i) {
+        var op = !!(ui.hopen && ui.hopen[i]);
+        return '<div class="hitem' + (op ? ' open' : '') + '" data-s="' + esc((x[0] + ' ' + x[1]).toLowerCase()) + '"><button class="hq" type="button" data-act="helpq" data-i="' + i + '" aria-expanded="' + op + '"><span>' + esc(x[0]) + '</span><i aria-hidden="true">▾</i></button><div class="ha"' + (op ? '' : ' hidden') + '>' + esc(x[1]) + '</div></div>';
+      }).join('') + '<p class="meta" id="help-none" hidden>' + t('help_none') + '</p></div>' +
+      '<p class="meta">' + t('help_more') + ' <a href="https://www.instagram.com/zerde_club_/" target="_blank" rel="noopener">Instagram</a></p>' +
+      '<div class="brow"><button class="btn" type="button" data-act="mclose">' + t('close') + '</button></div></div></div>';
+  }
+  function helpSync() {
+    var f = document.getElementById('helpfab');
+    if (!f) {
+      f = document.createElement('button'); f.id = 'helpfab'; f.type = 'button'; f.textContent = '?'; f.setAttribute('data-act', 'helpopen');
+      document.body.appendChild(f);
+    }
+    f.setAttribute('aria-label', t('help_t')); f.title = t('help_t');
+    helpApply();
+  }
+  function helpApply() {
+    var inp = document.getElementById('help-q');
+    if (!inp) return;
+    var q = inp.value.trim().toLowerCase(), n = 0;
+    document.querySelectorAll('.hitem').forEach(function (x) { var ok = !q || x.dataset.s.indexOf(q) >= 0; x.hidden = !ok; if (ok) n++; });
+    var no = document.getElementById('help-none'); if (no) no.hidden = n > 0;
+  }
+  ['helpopen', 'helpq'].forEach(function (k) { MORE[k] = 1; });
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest('[data-act]');
+    if (!el) return;
+    if (el.dataset.act === 'helpopen') { ui.modal = { t: 'help' }; render(); }
+    else if (el.dataset.act === 'helpq') { ui.hopen = ui.hopen || {}; ui.hopen[el.dataset.i] = !ui.hopen[el.dataset.i]; render(true); }
+  });
+  document.addEventListener('input', function (e) { if (e.target && e.target.id === 'help-q') helpApply(); });
+  helpSync();
+
   try { if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(function () {}); } catch (_) {}
 
     /* ---------- Clubs: shared store (db capability) ---------- */
   var dirty = false;
-  var DBX = { ready: false, err: false, db: null, uid: null, owner: false, clubs: {}, dec: {}, members: [], cdata: {}, polls: {}, pollsReady: false, myReq: [], reqs: [], jr: [], chat: [], chatId: null, unsub: null };
+  var DBX = { ready: false, err: false, db: null, uid: null, owner: false, clubs: {}, dec: {}, members: [], cdata: {}, polls: {}, pollsReady: false, dist: [], invIn: [], invOut: [], myReq: [], reqs: [], jr: [], chat: [], chatId: null, unsub: null };
   var LNAMES = { kk: 'Қазақша', ru: 'Русский', en: 'English' };
   var STYPES = ['quiz', 'debate', 'disc', 'other'];
   var ens = {};
@@ -1838,6 +2138,9 @@ img.ava { object-fit: cover; }
     sub((DBX.owner ? db.collection('decisions') : db.collection('decisions').where('uid', '==', uid)).onSnapshot(function (s) { DBX.dec = smap(s); softRender(); }, onErr));
     sub(db.collection('members').onSnapshot(function (s) { DBX.members = s.docs.map(function (d) { return d.data(); }); ensureLeader(); softRender(); }, onErr));
     sub(db.collection('clubPolls').onSnapshot(function (s) { DBX.polls = smap(s); DBX.pollsReady = true; ensureLeader(); softRender(); }, onErr));
+    sub(F.onSnapshot(F.doc(fs, 'config', 'districts'), function (s) { DBX.dist = s.exists() ? (s.data().list || []) : []; softRender(); }, onErr));
+    sub(db.collection('clubInvites').where('uid', '==', uid).onSnapshot(function (s) { DBX.invIn = s.docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); }); softRender(); }, onErr));
+    sub(db.collection('clubInvites').where('leaderId', '==', uid).onSnapshot(function (s) { DBX.invOut = s.docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); }); softRender(); }, onErr));
     sub(db.collection('clubData').onSnapshot(function (s) { DBX.cdata = smap(s); softRender(); }, onErr));
     sub(db.doc('clubRequests/' + uid).onSnapshot(function (s) { DBX.myReq = s.exists ? (s.data().items || []) : []; softRender(); }, onErr));
     var jmap = {};
@@ -1860,7 +2163,7 @@ img.ava { object-fit: cover; }
   function stopClubs() {
     closeChat();
     DBX.ready = false; DBX.err = false; DBX.db = null; DBX.uid = null; DBX.owner = false;
-    DBX.clubs = {}; DBX.dec = {}; DBX.members = []; DBX.cdata = {}; DBX.polls = {}; DBX.pollsReady = false; DBX.myReq = []; DBX.reqs = []; DBX.jr = []; ens = {};
+    DBX.clubs = {}; DBX.dec = {}; DBX.members = []; DBX.cdata = {}; DBX.polls = {}; DBX.pollsReady = false; DBX.dist = []; DBX.invIn = []; DBX.invOut = []; DBX.myReq = []; DBX.reqs = []; DBX.jr = []; ens = {};
   }
 
   function reqCard(r) {
@@ -1880,7 +2183,7 @@ img.ava { object-fit: cover; }
     var cd = DBX.cdata[c.id] || {}, n = membersOf(c.id).length;
     return '<div class="book ccard"><div class="mrow2">' + cav(c) + '<div style="min-width:0"><b>' + esc(c.name) + '</b><br><span class="pill-lang">' + n + ' ' + t('members') + ' · ' + esc(LNAMES[c.lang] || '') + (c.grades ? ' · ' + esc(c.grades) + ' ' + t('gr') : '') + '</span></div></div>' +
       '<p class="d">' + esc(c.purpose) + '</p><p class="meta">' + t('nextm') + ': ' + esc(fmt(cd.nextAt)) + '</p>' +
-      (isMem(c.id) ? '<div><span class="badge b-ok">' + t('ismem') + '</span></div>' : '') + (c.join === 'request' ? '<div><span class="badge b-warn">' + t('closedc') + '</span></div>' : '') +
+      (isMem(c.id) ? '<div><span class="badge b-ok">' + t('ismem') + '</span></div>' : '') + (c.join === 'request' ? '<div><span class="badge b-warn">' + t('closedc') + '</span></div>' : '') + (c.district ? '<div><span class="badge">📍 ' + esc(c.district) + '</span></div>' : '') +
       '<div class="brow"><button class="btn alt" type="button" data-act="c_open" data-id="' + esc(c.id) + '">' + t('open2') + '</button></div></div>';
   }
 
@@ -1934,8 +2237,8 @@ img.ava { object-fit: cover; }
     if (DBX.owner && pend.length) h += '<div class="head"><h3>' + t('reqs') + ' · ' + pend.length + '</h3></div>' + pend.map(reqCard).join('');
     var mine = DBX.myReq.filter(function (r) { var d = DBX.dec[r.id]; return !d || d.status !== 'approved'; });
     if (mine.length) h += '<div class="head"><h3>' + t('myreq') + '</h3></div>' + mine.map(myReqCard).join('');
-    var list = clubsArr();
-    h += rateCard() + '<div class="head" style="margin-top:12px"></div>';
+    var list = clubsArr().filter(function (c) { return !ui.cdist || c.district === ui.cdist; });
+    h += inviteCards() + distBar() + rateCard() + '<div class="head" style="margin-top:12px"></div>';
     h += list.length ? '<div class="grid">' + list.map(clubCard).join('') + '</div>' : '<p class="empty">' + t('noclubs') + '</p>';
     return h;
   }
@@ -1949,6 +2252,7 @@ img.ava { object-fit: cover; }
       '<label for="cp">' + t('purpose') + '<textarea id="cp" maxlength="800" placeholder="' + esc(t('purposeh')) + '">' + esc(v.cp || '') + '</textarea></label>' +
       '<div class="f2"><label for="cl">' + t('langl') + '<select id="cl">' + opts + '</select></label><label for="cg">' + t('gradesl') + '<input type="text" id="cg" maxlength="12" value="' + esc(v.cg || '') + '"></label></div>' +
       '<label for="cj">' + t('jointype') + '<select id="cj"><option value="open"' + (v.cj !== 'request' ? ' selected' : '') + '>' + t('j_open') + '</option><option value="request"' + (v.cj === 'request' ? ' selected' : '') + '>' + t('j_req') + '</option></select></label>' +
+      (DBX.dist.length ? '<label for="cd">' + t('districtl') + '<select id="cd"><option value="">—</option>' + DBX.dist.map(function (d) { return '<option value="' + esc(d) + '"' + (v.cd === d ? ' selected' : '') + '>' + esc(d) + '</option>'; }).join('') + '</select></label>' : '') +
       '<label for="cs">' + t('sched') + '<input type="text" id="cs" maxlength="100" value="' + esc(v.cs || '') + '"></label>' +
       '<label for="cf">' + t('first') + '<input type="datetime-local" id="cf" value="' + esc(v.cf || '') + '"></label>' +
       '<label for="cav-file">' + t('cavatar') + '<input type="file" id="cav-file" accept="image/*"></label>' +
@@ -2007,6 +2311,44 @@ img.ava { object-fit: cover; }
       }).join('') +
       (mgr ? '<div class="f2"><label for="ed-ot">' + t('opt_ph') + '<input type="text" id="ed-ot" maxlength="100"></label></div><div class="brow"><button class="btn alt" type="button" data-act="c_optadd" data-id="' + esc(id) + '">' + t('add') + '</button>' + (opts.length ? '<button class="lnk" type="button" data-act="c_votereset" data-id="' + esc(id) + '">' + t('votereset') + '</button>' : '') + '</div>' : '') + '</section>';
   }
+
+  /* ---------- districts, invitations, club settings ---------- */
+  function distSave(list) { return F.setDoc(F.doc(fs, 'config', 'districts'), { list: list }); }
+  function distBar() {
+    var ds = DBX.dist || [];
+    var h = '';
+    if (ds.length) {
+      var cnt = function (d) { return clubsArr().filter(function (c) { return c.district === d; }).length; };
+      h += '<div class="chips" role="group" aria-label="' + esc(t('districtl')) + '"><button class="chip" type="button" data-act="c_dist" data-d="" aria-pressed="' + (!ui.cdist) + '">' + t('alld') + ' · ' + clubsArr().length + '</button>' +
+        ds.map(function (d) { return '<button class="chip" type="button" data-act="c_dist" data-d="' + esc(d) + '" aria-pressed="' + (ui.cdist === d) + '">📍 ' + esc(d) + ' · ' + cnt(d) + '</button>'; }).join('') + '</div>';
+    }
+    if (ME.admin) {
+      h += '<div class="distmgr"><button class="lnk" type="button" data-act="c_distsum" aria-expanded="' + !!ui.distOpen + '">⚙ ' + t('distmgr') + ' ' + (ui.distOpen ? '▴' : '▾') + '</button>' + (!ui.distOpen ? '' : ds.map(function (d) { return '<div class="mem"><span>' + esc(d) + '</span> <button class="linkbtn" type="button" data-act="c_distdel" data-d="' + esc(d) + '">' + t('del') + '</button></div>'; }).join('') +
+        '<div class="brow"><input type="text" id="dist-n" maxlength="40" placeholder="' + esc(t('dist_ph')) + '" aria-label="' + esc(t('dist_ph')) + '"><button class="btn alt" type="button" data-act="c_distadd">' + t('add') + '</button></div>') + '</div>';
+    }
+    return h;
+  }
+  function inviteCards() {
+    if (!DBX.invIn.length) return '';
+    return DBX.invIn.map(function (x) {
+      return '<article class="post"><div class="who"><div><b>' + esc(x.clubName || '') + '</b><br><small>' + t('inv_you') + '</small></div></div><div class="brow sub"><button class="btn" type="button" data-act="c_invacc" data-id="' + esc(x.clubId) + '">' + t('inv_acc') + '</button><button class="btn alt" type="button" data-act="c_invdec" data-id="' + esc(x.clubId) + '">' + t('inv_dec') + '</button></div></article>';
+    }).join('');
+  }
+  function settingsSec(id, c) {
+    var e = esc(id), out = DBX.invOut.filter(function (x) { return x.clubId === id; }), res = ui.invRes && ui.invRes.club === id ? ui.invRes.list : null;
+    var h = '<section class="form"><h3>⚙ ' + t('setl') + '</h3>' +
+      '<label for="ed-pu">' + t('purpose') + '<textarea id="ed-pu" maxlength="800" style="min-height:90px">' + esc(c.purpose || '') + '</textarea></label>' +
+      '<div class="f2"><label for="ed-jn">' + t('jointype') + '<select id="ed-jn"><option value="open"' + (c.join !== 'request' ? ' selected' : '') + '>' + t('j_open') + '</option><option value="request"' + (c.join === 'request' ? ' selected' : '') + '>' + t('j_req') + '</option></select></label>' +
+      (DBX.dist.length ? '<label for="ed-ds">' + t('districtl') + '<select id="ed-ds"><option value="">—</option>' + DBX.dist.map(function (d) { return '<option value="' + esc(d) + '"' + (c.district === d ? ' selected' : '') + '>' + esc(d) + '</option>'; }).join('') + '</select></label>' : '') + '</div>' +
+      '<div><button class="btn alt" type="button" data-act="c_saveclub" data-id="' + e + '">' + t('savee') + '</button></div></section>' +
+      '<section class="form"><h3>✉ ' + t('inv_t') + '</h3><div class="brow"><input type="text" id="ed-inv" maxlength="40" placeholder="' + esc(t('inv_ph')) + '" aria-label="' + esc(t('inv_ph')) + '"><button class="btn alt" type="button" data-act="c_invsearch" data-id="' + e + '">' + t('inv_search') + '</button></div>';
+    if (res) h += res.length ? res.map(function (u) {
+      var inn = membersOf(id).some(function (m) { return m.uid === u.uid; }), sent = out.some(function (x) { return x.uid === u.uid; });
+      return '<div class="mem"><b>' + esc(u.name || '?') + '</b>' + (inn ? ' <span class="badge b-ok">' + t('ismem') + '</span>' : sent ? ' <span class="badge b-warn">' + t('inv_sent') + '</span>' : ' <button class="btn alt" type="button" data-act="c_invite" data-id="' + e + '" data-u="' + esc(u.uid) + '" data-n="' + esc(u.name || '') + '">' + t('inv_do') + '</button>') + '</div>';
+    }).join('') : '<p class="meta">' + t('inv_none') + '</p>';
+    if (out.length) h += '<p class="meta">' + t('inv_pending') + ':</p>' + out.map(function (x) { return '<div class="mem"><span>' + esc(x.name || '?') + '</span> <button class="linkbtn" type="button" data-act="c_invdel" data-id="' + esc(x.id) + '">' + t('inv_cancel') + '</button></div>'; }).join('');
+    return h + '</section>';
+  }
   function viewClub(id) {
     var base = DBX.clubs[id];
     if (!base) { ui.club = null; return viewClubs(); }
@@ -2021,7 +2363,7 @@ img.ava { object-fit: cover; }
       return h + '<div id="chatlist" class="chatlist" aria-live="polite"></div>' +
         (im ? '<div class="row sub"><input type="text" id="cmsg" maxlength="500" autocomplete="off" placeholder="' + esc(t('msgph')) + '"><button class="btn" type="button" data-act="c_send" data-id="' + e + '">' + t('send') + '</button></div>' : '<p class="empty">' + t('joinfirst') + '</p>');
     }
-    if (mgr) h += joinReqSection(id) + memberSection(id, c);
+    if (mgr) h += settingsSec(id, c) + joinReqSection(id) + memberSection(id, c);
     var books = cd.books || [], sess = cd.sessions || [], pl = DBX.polls[id];
     if (cd.news || mgr) h += '<section class="form news"><h3>📣 ' + t('newsl') + '</h3>' + (cd.news ? '<p class="body">' + esc(cd.news) + '</p>' : '<p class="meta">' + t('none2') + '</p>') + (mgr ? '<label for="ed-nw">' + t('newsl') + '<textarea id="ed-nw" maxlength="500" style="min-height:70px">' + esc(cd.news || '') + '</textarea></label><div><button class="btn alt" type="button" data-act="c_savenews" data-id="' + e + '">' + t('savee') + '</button></div>' : '') + '</section>';
     h += '<section class="form"><h3>' + t('nextm') + '</h3><p><b>' + esc(fmt(cd.nextAt)) + '</b>' + (cd.nextPlace ? ' · ' + esc(cd.nextPlace) : '') + '</p>' + rsvpSec(id, cd, pl, mgr, im) +
@@ -2083,13 +2425,13 @@ img.ava { object-fit: cover; }
   function submitReq() {
     if (!need()) return;
     if (!DBX.ready || !DBX.uid) return;
-    ui.cvals = { cn: val('cn'), cp: val('cp'), cl: val('cl'), cg: val('cg'), cs: val('cs'), cf: val('cf'), cj: val('cj') };
+    ui.cvals = { cn: val('cn'), cp: val('cp'), cl: val('cl'), cg: val('cg'), cs: val('cs'), cf: val('cf'), cj: val('cj'), cd: val('cd') };
     var name = ui.cvals.cn.trim(), purpose = ui.cvals.cp.trim();
     if (name.length < 3) { ui.cerr = 'e_name'; return render(); }
     if (purpose.length < 40) { ui.cerr = 'e_purpose'; return render(); }
     if (moderate(name + ' ' + purpose).st === 'rejected') { ui.cerr = 'r_bad'; return render(); }
     if (DBX.myReq.filter(function (r) { return !DBX.dec[r.id]; }).length >= 3) { ui.cerr = 'e_many'; return render(); }
-    var it = { id: rid(), name: name.slice(0, 60), purpose: purpose.slice(0, 800), lang: ui.cvals.cl, grades: ui.cvals.cg.trim().slice(0, 12), sched: ui.cvals.cs.trim().slice(0, 100), firstAt: ui.cvals.cf, avatar: ui.cavatar || '', leaderName: S.user.name, join: ui.cvals.cj === 'request' ? 'request' : 'open', at: Date.now() };
+    var it = { id: rid(), name: name.slice(0, 60), purpose: purpose.slice(0, 800), lang: ui.cvals.cl, grades: ui.cvals.cg.trim().slice(0, 12), sched: ui.cvals.cs.trim().slice(0, 100), firstAt: ui.cvals.cf, avatar: ui.cavatar || '', leaderName: S.user.name, join: ui.cvals.cj === 'request' ? 'request' : 'open', district: String(ui.cvals.cd || '').slice(0, 60), at: Date.now() };
     var items = DBX.myReq.slice(); items.push(it);
     DBX.db.doc('clubRequests/' + DBX.uid).set({ items: items }).then(function () {
       ui.cform = false; ui.cvals = null; ui.cavatar = ''; ui.cerr = null; ui.notice = 'reqsent'; render();
@@ -2100,7 +2442,7 @@ img.ava { object-fit: cover; }
     if (!it || !DBX.owner) return;
     var note = val('dn-' + reqId).trim().slice(0, 200);
     var dec = { status: ok ? 'approved' : 'rejected', note: note, uid: uid, at: Date.now() };
-    var p = ok ? DBX.db.doc('clubs/' + reqId).set({ name: it.name, purpose: it.purpose, lang: it.lang, grades: it.grades || '', sched: it.sched || '', leaderId: uid, leaderName: it.leaderName || '', avatar: it.avatar || '', join: it.join === 'request' ? 'request' : 'open', at: Date.now() })
+    var p = ok ? DBX.db.doc('clubs/' + reqId).set({ name: it.name, purpose: it.purpose, lang: it.lang, grades: it.grades || '', sched: it.sched || '', leaderId: uid, leaderName: it.leaderName || '', avatar: it.avatar || '', join: it.join === 'request' ? 'request' : 'open', district: it.district || '', at: Date.now() })
       .then(function () { return DBX.db.doc('clubData/' + reqId).set({ nextAt: it.firstAt || '', nextPlace: '', homework: '', books: [], sessions: [] }); }) : Promise.resolve();
     p.then(function () { return DBX.db.doc('decisions/' + reqId).set(dec); }).catch(fail);
   }
@@ -2161,6 +2503,40 @@ img.ava { object-fit: cover; }
     }
     else if (a === 'c_votereset') { if (!live) return; DBX.db.doc('clubPolls/' + id).update({ options: [], votes: {} }).catch(fail); return; }
     else if (a === 'c_savenews') { if (!live) return; upd(id, { news: val('ed-nw').trim().slice(0, 500) }).then(function () { toast(t('savedok')); }).catch(fail); return; }
+    else if (a === 'c_distsum') { ui.distOpen = !ui.distOpen; }
+    else if (a === 'c_dist') { ui.cdist = el.dataset.d || ''; }
+    else if (a === 'c_distadd') {
+      var dn = val('dist-n').trim().slice(0, 40);
+      if (!ME.admin || !dn || (DBX.dist || []).indexOf(dn) >= 0 || (DBX.dist || []).length >= 40) return;
+      distSave((DBX.dist || []).concat([dn])).catch(fail);
+      var dne = document.getElementById('dist-n'); if (dne) dne.value = ''; return;
+    }
+    else if (a === 'c_distdel') { if (!ME.admin) return; distSave((DBX.dist || []).filter(function (x) { return x !== el.dataset.d; })).catch(fail); if (ui.cdist === el.dataset.d) ui.cdist = ''; return; }
+    else if (a === 'c_saveclub') {
+      if (!live || !DBX.clubs[id]) return;
+      var pu = val('ed-pu').trim().slice(0, 800);
+      if (!pu) return;
+      var upd2 = { purpose: pu, join: val('ed-jn') === 'request' ? 'request' : 'open' };
+      var dse = document.getElementById('ed-ds'); if (dse) upd2.district = dse.value;
+      DBX.db.doc('clubs/' + id).update(upd2).then(function () { toast(t('savedok')); }).catch(fail); return;
+    }
+    else if (a === 'c_invsearch') {
+      var iq = val('ed-inv').trim().toLowerCase();
+      if (iq.length < 2) return;
+      F.getDocs(F.query(F.collection(fs, 'users'), F.where('nameLower', '>=', iq), F.where('nameLower', '<=', iq + '\uf8ff'), F.limit(8))).then(function (s) {
+        ui.invRes = { club: id, list: s.docs.map(function (d) { return { uid: d.id, name: d.data().name }; }) }; render(true);
+      }).catch(fail); return;
+    }
+    else if (a === 'c_invite') {
+      if (!live || !DBX.clubs[id]) return;
+      DBX.db.doc('clubInvites/' + id + '__' + el.dataset.u).set({ clubId: id, clubName: String(DBX.clubs[id].name || '').slice(0, 60), uid: el.dataset.u, name: String(el.dataset.n || '').slice(0, 60), leaderId: DBX.clubs[id].leaderId, at: Date.now() }).then(function () { toast(t('inv_sent')); }).catch(fail); return;
+    }
+    else if (a === 'c_invdel') { if (live) DBX.db.doc('clubInvites/' + id).delete().catch(fail); return; }
+    else if (a === 'c_invacc') {
+      if (!need() || !live) return;
+      joinClub(id).then(function () { return DBX.db.doc('clubInvites/' + id + '__' + DBX.uid).delete(); }).catch(fail); return;
+    }
+    else if (a === 'c_invdec') { if (live) DBX.db.doc('clubInvites/' + id + '__' + DBX.uid).delete().catch(fail); return; }
     else if (a === 'c_rate') { ui.modal = { t: 'rating' }; ui.rmon = 0; }
     else if (a === 'c_rmon') { ui.rmon = Math.max(-12, Math.min(0, (ui.rmon || 0) + parseInt(el.dataset.d, 10))); }
     else if (a === 'c_tab') { ui.ctab = id; }
