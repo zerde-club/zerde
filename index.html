@@ -607,7 +607,7 @@ img.ava { object-fit: cover; }
   var ME = { ready: false, uid: null, verified: false, admin: false, blocked: false, profile: null, registering: false };
   var D = null, subs = [], MORE = {};
   function resetD() {
-    D = { feed: [], feedReady: false, feedErr: false, my: [], review: [], queue: [], us: { q: '', list: null }, comments: {}, csub: {}, pubu: {}, pubp: {}, badges: {}, blocked: {}, reports: [], books: [], chArch: [], rdg: null, stkMe: undefined, stk: {}, dailyq: [], follows: [], plan: null, dms: [], challenge: null, stats: null };
+    D = { feed: [], feedReady: false, feedErr: false, my: [], review: [], queue: [], us: { q: '', list: null }, comments: {}, csub: {}, pubu: {}, pubp: {}, badges: {}, blocked: {}, reports: [], books: [], chArch: [], rdg: null, covers: {}, stkMe: undefined, stk: {}, dailyq: [], follows: [], plan: null, dms: [], challenge: null, stats: null };
   }
   resetD();
   function sub(fn) { subs.push(fn); return fn; }
@@ -710,6 +710,7 @@ img.ava { object-fit: cover; }
     }, function (e) { onErr(e); D.feedErr = true; softRender(); }));
     sub(F.onSnapshot(F.query(F.collection(fs, 'posts'), F.where('uid', '==', uid)), function (s) { D.my = dd(s); softRender(); }, onErr));
     sub(F.onSnapshot(F.query(F.collection(fs, 'reviewQueue'), F.where('uid', '==', uid)), function (s) { D.review = dd(s); softRender(); }, onErr));
+    sub(F.onSnapshot(F.collection(fs, 'bookCovers'), function (s) { D.covers = {}; s.docs.forEach(function (d) { D.covers[d.id] = (d.data() || {}).img; }); softRender(); }, onErr));
     sub(F.onSnapshot(F.collection(fs, 'books'), function (s) { D.books = dd(s).sort(function (a, b) { return (b.at || 0) - (a.at || 0); }); softRender(); }, onErr));
     sub(F.onSnapshot(F.doc(fs, 'follows', uid), function (s) { D.follows = s.exists() ? (s.data().list || []) : []; softRender(); }, onErr));
     sub(F.onSnapshot(F.doc(fs, 'plans', uid), function (s) { D.plan = s.exists() ? s.data() : null; softRender(); }, onErr));
@@ -1350,7 +1351,7 @@ img.ava { object-fit: cover; }
 
   /* ----- books ----- */
   function allBooks() {
-    return D.books.length ? D.books.map(function (b) { return { id: b.id, t: b.title, a: b.author, l: b.lang || 'kk', g: b.grades || '', d: b.desc || '', o: 1, file: b.file, real: 1, q: b.q || '', o: b.o || null, cv: imgOk(b.cover) ? b.cover : '' }; }) : [];
+    return D.books.length ? D.books.map(function (b) { return { id: b.id, t: b.title, a: b.author, l: b.lang || 'kk', g: b.grades || '', d: b.desc || '', o: 1, file: b.file, real: 1, q: b.q || '', o: b.o || null, cv: imgOk(D.covers[b.id]) ? D.covers[b.id] : (imgOk(b.cover) ? b.cover : '') }; }) : [];
   }
   function folLoad(uid) {
     ui.fc = ui.fc || {};
@@ -1712,13 +1713,13 @@ img.ava { object-fit: cover; }
       ui.bkerr = null;
       var bdoc = { title: bt.slice(0, 100), author: ba.slice(0, 80), lang: val('bk-l'), grades: val('bk-g').trim().slice(0, 12), desc: val('bk-d').trim().slice(0, 300), file: bf, at: Date.now() };
       if (bq) { bdoc.q = bq.slice(0, 200); bdoc.o = [bo0].concat(bwr); }
-      if (imgOk(ui.bkcv)) bdoc.cover = ui.bkcv;
+      var bcv = imgOk(ui.bkcv) ? ui.bkcv : null;
       ui.bkcv = null;
-      F.addDoc(F.collection(fs, 'books'), bdoc).then(function () { toast(t('savedok')); }).catch(fail);
+      F.addDoc(F.collection(fs, 'books'), bdoc).then(function (ref) { if (bcv && ref && ref.id) return F.setDoc(F.doc(fs, 'bookCovers', ref.id), { img: bcv }); }).then(function () { toast(t('savedok')); }).catch(fail);
       ['bk-t', 'bk-a', 'bk-g', 'bk-d', 'bk-f', 'bk-q', 'bk-o0', 'bk-o1', 'bk-o2'].forEach(function (k) { var x = document.getElementById(k); if (x) x.value = ''; });
       return render(true);
     }
-    else if (a === 'delbook') { if (ME.admin) F.deleteDoc(F.doc(fs, 'books', id)).catch(fail); return; }
+    else if (a === 'delbook') { if (ME.admin) F.deleteDoc(F.doc(fs, 'books', id)).then(function () { return F.deleteDoc(F.doc(fs, 'bookCovers', id)).catch(function () {}); }).catch(fail); return; }
     else if (a === 'goalset') {
       if (!need()) return;
       var n = parseInt(val('pg-n'), 10), by = val('pg-by');
@@ -1823,7 +1824,7 @@ img.ava { object-fit: cover; }
     else if (id === 'pimg') readImage(f, 640, 0.72, 110000, false).then(function (d) { ui.pimg = d; ui.perr = null; render(true); }).catch(bad);
     else if (id === 'wimg') readImage(f, 640, 0.72, 110000, false).then(function (d) { ui.wimg = d; render(true); }).catch(bad);
     else if (id === 'bk-cv') readImage(f, 360, 0.75, 60000, false).then(function (d) { ui.bkcv = d; render(true); }).catch(bad);
-    else if (id.indexOf('bkc-') === 0) readImage(f, 360, 0.75, 60000, false).then(function (d) { F.updateDoc(F.doc(fs, 'books', id.slice(4)), { cover: d }).then(function () { toast(t('savedok')); }).catch(fail); }).catch(bad);
+    else if (id.indexOf('bkc-') === 0) readImage(f, 360, 0.75, 60000, false).then(function (d) { F.setDoc(F.doc(fs, 'bookCovers', id.slice(4)), { img: d }).then(function () { toast(t('savedok')); }).catch(fail); }).catch(bad);
     else if (id === 'cimg') readImage(f, 480, 0.65, 80000, false).then(function (d) { sendChatImg(ui.club, d); }).catch(bad);
     else if (id === 'dmimg') readImage(f, 480, 0.65, 80000, false).then(function (d) { sendDm(ui.dmOpen, d); }).catch(bad);
     try { el.value = ''; } catch (_) {}
