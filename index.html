@@ -1824,7 +1824,7 @@ img.ava { object-fit: cover; }
     else if (id === 'pimg') readImage(f, 640, 0.72, 110000, false).then(function (d) { ui.pimg = d; ui.perr = null; render(true); }).catch(bad);
     else if (id === 'wimg') readImage(f, 640, 0.72, 110000, false).then(function (d) { ui.wimg = d; render(true); }).catch(bad);
     else if (id === 'bk-cv') readImage(f, 360, 0.75, 60000, false).then(function (d) { ui.bkcv = d; render(true); }).catch(bad);
-    else if (id.indexOf('bkc-') === 0) readImage(f, 360, 0.75, 60000, false).then(function (d) { F.setDoc(F.doc(fs, 'bookCovers', id.slice(4)), { img: d }).then(function () { toast(t('savedok')); }).catch(fail); }).catch(bad);
+    else if (id.indexOf('bkc-') === 0) readImage(f, 360, 0.75, 60000, false).then(function (d) { F.setDoc(F.doc(fs, 'bookCovers', id.slice(4)), { img: d }).then(function () { toast(t('savedok')); }).catch(function (e) { toast('bookCovers v2: ' + ((e && e.code) || e) + ' · ' + d.length); }); }).catch(bad);
     else if (id === 'cimg') readImage(f, 480, 0.65, 80000, false).then(function (d) { sendChatImg(ui.club, d); }).catch(bad);
     else if (id === 'dmimg') readImage(f, 480, 0.65, 80000, false).then(function (d) { sendDm(ui.dmOpen, d); }).catch(bad);
     try { el.value = ''; } catch (_) {}
