@@ -281,7 +281,28 @@ img.ava { object-fit: cover; }
 .dqq { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
 .dqq input[type=text] { flex: 1; min-width: 0; }
 .rrow.me { background: var(--accent-soft, #fff1e0); border-radius: 10px; padding-left: 8px; }
-@media (prefers-reduced-motion: reduce) { .flame { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .flame { animation: none !important; } #holfx { display: none; } }
+#holbar { display: flex; align-items: center; gap: 12px; padding: 10px max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px)); color: #fff; }
+#holbar .hole { font-size: 28px; line-height: 1; flex: none; }
+#holbar .holt { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+#holbar .holt b { font-size: 15px; } #holbar .holt span { font-size: 13px; opacity: .92; }
+#holbar .holx { background: rgba(255,255,255,.22); color: #fff; border: 0; border-radius: 50%; width: 32px; height: 32px; cursor: pointer; flex: none; font-size: 14px; }
+.wk { border: 2px solid #e3a21a; border-radius: 18px; padding: 8px; margin: 0 0 16px; background: rgba(227,162,26,.08); }
+.wk .post { margin-bottom: 0; } .wkh { font-weight: 700; padding: 4px 8px 8px; color: #b07a00; }
+.awl { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 8px; }
+.aw { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 6px 12px; font: inherit; cursor: pointer; color: var(--text); }
+.aw span { font-size: 22px; } .aw small { font-size: 12px; }
+.blk { font-size: 12px; margin-left: 6px; }
+.pjs { margin: 0 0 18px; } .pjs .head { margin-bottom: 8px; }
+.pjrow { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; -webkit-overflow-scrolling: touch; }
+.pjc { flex: 0 0 120px; display: flex; flex-direction: column; gap: 6px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); padding: 6px; cursor: pointer; font: inherit; color: var(--text); text-align: left; }
+.pjc img, .pjc .pjph { width: 100%; height: 80px; object-fit: cover; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 32px; background: var(--line); }
+.pjc b { font-size: 13px; line-height: 1.25; overflow-wrap: anywhere; }
+.pjbig, .pjprev { max-width: 100%; border-radius: 12px; margin: 6px 0 10px; display: block; }
+.bkbox { margin: 18px 0 8px; text-align: center; } .lnk.tiny { font-size: 11px; opacity: .55; }
+#holfx { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 30; }
+#holfx i { position: absolute; top: -40px; font-style: normal; opacity: .8; animation: holfall linear infinite; }
+@keyframes holfall { to { transform: translateY(110vh) rotate(260deg); } }
 .distmgr { margin: 8px 0 14px; } .distmgr summary { cursor: pointer; color: var(--mute); font-size: 13px; }
 #helpfab { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(84px + env(safe-area-inset-bottom, 0px)); z-index: 40; width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--accent); color: #fff; font-size: 22px; font-weight: 700; box-shadow: 0 4px 14px rgba(0,0,0,.25); cursor: pointer; }
 @media (min-width: 900px) { #helpfab { bottom: 24px; } }
@@ -607,7 +628,7 @@ img.ava { object-fit: cover; }
   var ME = { ready: false, uid: null, verified: false, admin: false, blocked: false, profile: null, registering: false };
   var D = null, subs = [], MORE = {};
   function resetD() {
-    D = { feed: [], feedReady: false, feedErr: false, my: [], review: [], queue: [], us: { q: '', list: null }, comments: {}, csub: {}, pubu: {}, pubp: {}, badges: {}, blocked: {}, reports: [], books: [], chArch: [], rdg: null, covers: {}, stkMe: undefined, stk: {}, dailyq: [], follows: [], plan: null, dms: [], challenge: null, stats: null };
+    D = { feed: [], feedReady: false, feedErr: false, my: [], review: [], queue: [], us: { q: '', list: null }, comments: {}, csub: {}, pubu: {}, pubp: {}, badges: {}, blocked: {}, reports: [], books: [], chArch: [], rdg: null, covers: {}, featured: null, projects: [], stkMe: undefined, stk: {}, dailyq: [], follows: [], plan: null, dms: [], challenge: null, stats: null };
   }
   resetD();
   function sub(fn) { subs.push(fn); return fn; }
@@ -710,6 +731,8 @@ img.ava { object-fit: cover; }
     }, function (e) { onErr(e); D.feedErr = true; softRender(); }));
     sub(F.onSnapshot(F.query(F.collection(fs, 'posts'), F.where('uid', '==', uid)), function (s) { D.my = dd(s); softRender(); }, onErr));
     sub(F.onSnapshot(F.query(F.collection(fs, 'reviewQueue'), F.where('uid', '==', uid)), function (s) { D.review = dd(s); softRender(); }, onErr));
+    sub(F.onSnapshot(F.doc(fs, 'config', 'featured'), function (s) { D.featured = s.exists() ? s.data() : null; softRender(); }, onErr));
+    sub(F.onSnapshot(F.collection(fs, 'projects'), function (s) { D.projects = dd(s); softRender(); }, onErr));
     sub(F.onSnapshot(F.collection(fs, 'bookCovers'), function (s) { D.covers = {}; s.docs.forEach(function (d) { D.covers[d.id] = (d.data() || {}).img; }); softRender(); }, onErr));
     sub(F.onSnapshot(F.collection(fs, 'books'), function (s) { D.books = dd(s).sort(function (a, b) { return (b.at || 0) - (a.at || 0); }); softRender(); }, onErr));
     sub(F.onSnapshot(F.doc(fs, 'follows', uid), function (s) { D.follows = s.exists() ? (s.data().list || []) : []; softRender(); }, onErr));
@@ -820,7 +843,7 @@ img.ava { object-fit: cover; }
       '<button class="act" type="button" data-act="tc" data-id="' + esc(p.id) + '" aria-pressed="' + !!open + '">' + ICON.comment + (cs ? cs.length : (p.cc || '')) + '<span class="sr"> ' + t('comment') + '</span></button>' +
       '<button class="act" type="button" data-act="saveP" data-id="' + esc(p.id) + '" aria-pressed="' + saved + '">' + ICON.save + t('save') + '</button>' +
       (p.uid !== ME.uid ? '<button class="act" type="button" data-act="rep" data-kind="post" data-id="' + esc(p.id) + '">⚑ ' + t('report') + '</button>' : '') +
-      (ME.admin ? '<button class="act" type="button" data-act="adel" data-id="' + esc(p.id) + '">' + t('adel') + '</button>' : '') +
+      (ME.admin ? '<button class="act" type="button" data-act="adel" data-id="' + esc(p.id) + '">' + t('adel') + '</button>' : '') + featBtn(p) +
       (ME.admin && D.reports.some(function (x) { return x.kind === 'comment' && x.pid === p.id; }) ? '<span class="badge b-warn">⚑ ' + t('rp_cm') + '</span>' : '') + '</div>';
     if (open) {
       h += '<div class="cm">' + (cs || []).map(function (c) { return '<p><b>' + esc(c.name) + '</b>' + esc(c.text) + (c.uid !== ME.uid ? ' <button class="lnk" type="button" data-act="rep" data-kind="comment" data-id="' + esc(p.id) + '" data-cid="' + esc(c.id) + '" title="' + esc(t('report')) + '">⚑</button>' : '') + cmRep(p.id, c.id) + '</p>'; }).join('') +
@@ -839,11 +862,13 @@ img.ava { object-fit: cover; }
     var useSample = !D.feed.length;
     var list = (useSample ? SEED : D.feed).filter(function (p) { return (ui.filter === 'all' || p.genre === ui.filter) && match(p.title + ' ' + p.text + ' ' + p.author); });
     if (!useSample) list = list.slice().sort(function (a, b) { return hot(b) - hot(a); });
-    return head + dailyCard() + chBanner() + '<div class="fbar">' +
+    var fp = !useSample ? featPost(D.feed) : null, fcard = '';
+    if (fp) { list = list.filter(function (p) { return p.id !== fp.id; }); if (ui.filter === 'all' || fp.genre === ui.filter) fcard = featCard(fp); }
+    return head + installCard(false) + dailyCard() + chBanner() + '<div class="fbar">' +
       '<label class="sel"><span>' + t('genrel') + '</span><select id="fgenre">' +
       g.map(function (k) { return '<option value="' + k + '"' + (ui.filter === k ? ' selected' : '') + '>' + t(k) + '</option>'; }).join('') + '</select></label></div>' +
       (useSample ? '<p class="meta" style="margin-bottom:14px">' + t('sample2') + '</p>' : '') +
-      (list.length ? list.map(postCard).join('') : '<p class="empty">' + t(ui.sort === 'follow' ? 'nofollow' : 'nof') + '</p>');
+      fcard + (list.length ? list.map(postCard).join('') : '<p class="empty">' + t(ui.sort === 'follow' ? 'nofollow' : 'nof') + '</p>');
   }
 
   function levelBox(n) {
@@ -864,14 +889,13 @@ img.ava { object-fit: cover; }
     if (ui.last) res = '<p class="res ' + (ui.last.st === 'published' ? 'b-ok' : ui.last.st === 'review' ? 'b-warn' : 'b-bad') + '"><b>' + t('bot') + ':</b> ' + t(ui.last.r) + '</p>';
     var h = '<div class="head"><h2>' + t('me') + '</h2><span class="brow"><button class="icon-btn" type="button" data-act="editp">' + t('editp') + '</button><button class="icon-btn" type="button" data-act="logout">' + t('logout') + '</button></span></div>' +
       '<section class="prof"><div class="top2">' + avaHtml(u.name, u.ava) + '<div><h3>' + esc(u.name) + (badgeOf(ME.uid).teacher ? ' <span class="vt" title="' + esc(t('vteacher')) + '">✓</span>' : '') + '</h3><p class="meta">' + plabel(u) + ' · ' + n + ' ' + t('readn') + (ME.admin ? ' · ' + t('adminl') : '') + (badgeOf(ME.uid).trusted ? ' · ' + t('trustedl') : '') + '</p></div></div>' +
-      (u.bio ? '<p>' + esc(u.bio) + '</p>' : '') + folBox(ME.uid) + levelBox(n) + fireBox(ME.uid) + '<div class="brow sub"><button class="btn" type="button" data-act="photonew">＋ ' + t('photo_pub') + '</button></div>' + photoGrid(D.my) + (ui.engNote ? '<p class="res b-ok">' + t('newact') + ': ' + ui.engNote + '</p>' : '') +
+      (u.bio ? '<p>' + esc(u.bio) + '</p>' : '') + folBox(ME.uid) + levelBox(n) + fireBox(ME.uid) + installCard(true) + '<div class="brow sub"><button class="btn" type="button" data-act="photonew">＋ ' + t('photo_pub') + '</button></div>' + photoGrid(D.my) + (ui.engNote ? '<p class="res b-ok">' + t('newact') + ': ' + ui.engNote + '</p>' : '') +
       (myBadges().length ? '<div class="chips" style="margin:12px 0 0"><b class="meta">' + t('bd_t') + ':</b> ' + myBadges().map(function (k) { return '<span class="badge b-ok">' + t(k) + '</span>'; }).join('') + '</div>' : '') + '<p class="meta">' + t('sharedpc') + '</p></section>';
     if (ME.admin) {
       var chv = D.challenge || {};
       h += '<section class="form"><h3>' + t('ch_set') + '</h3><div class="f2"><label for="ch-t">' + t('ch_title') + '<input type="text" id="ch-t" maxlength="80" value="' + esc(chv.title || '') + '"></label><label for="ch-u">' + t('ch_until') + '<input type="date" id="ch-u" value="' + esc(chv.until || '') + '"></label></div>' +
         '<label for="ch-d">' + t('ch_desc') + '<input type="text" id="ch-d" maxlength="200" value="' + esc(chv.desc || '') + '"></label><div class="brow"><button class="btn alt" type="button" data-act="chset">' + t('save') + '</button><button class="lnk" type="button" data-act="chclear">' + t('ch_clear') + '</button></div></section>';
       h += '<section class="form"><h3>' + t('stats') + '</h3>' + (D.stats ? '<p>' + ['users', 'posts', 'clubs', 'members', 'books'].map(function (k) { return t('st_' + k) + ': <b>' + D.stats[k] + '</b>'; }).join(' · ') + '</p>' : '') + '<div><button class="btn alt" type="button" data-act="statsrun">' + t('st_count') + '</button></div></section>';
-      h += '<section class="form"><h3>' + t('backup') + '</h3><p class="meta">' + t('backupnote') + '</p><div><button class="btn alt" type="button" data-act="backup">' + t('backup') + '</button></div></section>';
       h += dqAdmin();
       var repL = D.reports.filter(function (x) { return x.kind !== 'comment'; });
       if (repL.length) h += '<div class="head"><h3>' + t('reports') + ' · ' + repL.length + '</h3></div>' + repL.map(function (x) {
@@ -892,7 +916,7 @@ img.ava { object-fit: cover; }
         return '<article class="post"><div class="who"><b>' + esc(p.title) + '</b><span class="tag">' + t(p.genre) + '</span><span class="badge ' + (p.col === 'posts' ? 'b-ok' : 'b-warn') + '">' + t(p.col === 'posts' ? 'st_published' : 'st_review') + '</span></div><p class="body">' + esc(p.text) + '</p>' + (imgOk(p.img) ? '<img class="pimg" alt="" src="' + p.img + '">' : '') +
           '<div class="acts"><button class="act" type="button" data-act="del" data-id="' + esc(p.id) + '" data-col="' + p.col + '">' + t('del') + '</button></div></article>';
       }).join('') : '<p class="empty">' + t('none') + '</p>') +
-      '<div class="head" style="margin-top:28px"><button class="lnk" type="button" data-act="delacct">' + t('delacct') + '</button></div>';
+      '<div class="head" style="margin-top:28px"><button class="lnk" type="button" data-act="delacct">' + t('delacct') + '</button></div>' + backupBox();
     return h;
   }
 
@@ -971,6 +995,8 @@ img.ava { object-fit: cover; }
     if (m.t === 'rating') return ratingModal();
     if (m.t === 'fire') return rankModal();
     if (m.t === 'help') return helpModal();
+    if (m.t === 'pj' || m.t === 'pjform') return pjModal();
+    if (m.t === 'install') return installModal();
     var b = allBooks().filter(function (x) { return x.id === m.id; })[0];
     if (!b) return '';
     return wrap('<h3 id="mt">' + esc(b.t) + '</h3><p class="meta">' + esc(b.a) + '</p><p>' + esc(b.d) + '</p>' +
@@ -2074,6 +2100,248 @@ img.ava { object-fit: cover; }
   document.addEventListener('input', function (e) { if (e.target && e.target.id === 'help-q') helpApply(); });
   helpSync();
 
+
+  /* ---------- "install as an app" card (PWA: no store, no cost) ---------- */
+  var IN = {
+    kk: { t: 'ZERDE-ні қосымша ретінде орнату', d: 'Телефонның басты экранына қойсаңыз, қосымша сияқты бір басып ашасыз.', b: '📲 Орнату', ios: 'iPhone / iPad (Safari браузері):', ios1: 'Төмендегі «Бөлісу» түймесін (шаршы мен жебе) басыңыз.', ios2: 'Тізімнен «Басты экранға қосу» (Add to Home Screen) таңдаңыз.', ios3: '«Қосу» басыңыз. Белгіше экранда пайда болады.', iosn: 'Маңызды: бұл тек Safari арқылы жұмыс істейді, Chrome арқылы емес.', an: 'Android (Chrome браузері):', an1: 'Оң жақ жоғарыдағы үш нүкте ⋮ мәзірін ашыңыз.', an2: '«Қосымшаны орнату» (Install app) немесе «Басты экранға қосу» таңдаңыз.', an3: '«Орнату» басыңыз.', pc: 'Компьютерде: адрес жолағының оң жағындағы орнату белгішесін басыңыз.', x: 'Жабу', later: 'Кейін', done: 'Қосымша орнатылды ✓' },
+    ru: { t: 'Установить ZERDE как приложение', d: 'Добавьте сайт на главный экран телефона и открывайте одним касанием, как приложение.', b: '📲 Установить', ios: 'iPhone / iPad (браузер Safari):', ios1: 'Нажмите кнопку «Поделиться» внизу (квадрат со стрелкой).', ios2: 'Выберите «На экран “Домой”» (Add to Home Screen).', ios3: 'Нажмите «Добавить». Значок появится на экране.', iosn: 'Важно: работает только через Safari, не через Chrome.', an: 'Android (браузер Chrome):', an1: 'Откройте меню ⋮ (три точки) справа вверху.', an2: 'Выберите «Установить приложение» или «Добавить на главный экран».', an3: 'Нажмите «Установить».', pc: 'На компьютере: нажмите значок установки в правой части адресной строки.', x: 'Закрыть', later: 'Позже', done: 'Приложение установлено ✓' },
+    en: { t: 'Install ZERDE as an app', d: 'Add the site to your phone’s home screen and open it with one tap, like an app.', b: '📲 Install', ios: 'iPhone / iPad (Safari browser):', ios1: 'Tap the Share button at the bottom (a square with an arrow).', ios2: 'Choose “Add to Home Screen”.', ios3: 'Tap “Add”. The icon appears on your screen.', iosn: 'Important: this works only in Safari, not Chrome.', an: 'Android (Chrome browser):', an1: 'Open the ⋮ (three dots) menu at the top right.', an2: 'Choose “Install app” or “Add to Home screen”.', an3: 'Tap “Install”.', pc: 'On a computer: click the install icon at the right end of the address bar.', x: 'Close', later: 'Later', done: 'App installed ✓' }
+  };
+  function inT(k) { return (IN[S.lang] || IN.kk)[k]; }
+  var instEvt = null;
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); instEvt = e; if (!ui.modal) render(true); });
+  window.addEventListener('appinstalled', function () { instEvt = null; try { localStorage.setItem('zr-inst', 'done'); } catch (x) {} render(true); });
+  function inStandalone() {
+    try { return !!(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true; } catch (x) { return false; }
+  }
+  function inMobile() { return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); }
+  function inDismissed() { try { var v = localStorage.getItem('zr-inst'); return v === 'done' || (v && Date.now() - Number(v) < 14 * 86400000); } catch (x) { return false; } }
+  /* feed: small dismissible card on phones; profile: always (when not installed) */
+  function installCard(always) {
+    if (inStandalone()) return '';
+    if (!always && (!inMobile() || inDismissed())) return '';
+    return '<div class="dq inst"><b>📲 ' + esc(inT('t')) + '</b><p class="meta">' + esc(inT('d')) + '</p><div class="brow"><button class="btn" type="button" data-act="instopen">' + inT('b') + '</button>' +
+      (always ? '' : '<button class="lnk" type="button" data-act="instlater">' + inT('later') + '</button>') + '</div></div>';
+  }
+  function installModal() {
+    return '<div class="back"><div class="card wide" role="dialog" aria-modal="true" aria-labelledby="mt"><h3 id="mt">📲 ' + esc(inT('t')) + '</h3>' +
+      '<p><b>' + inT('ios') + '</b></p><ol><li>' + inT('ios1') + '</li><li>' + inT('ios2') + '</li><li>' + inT('ios3') + '</li></ol><p class="meta">' + inT('iosn') + '</p>' +
+      '<p><b>' + inT('an') + '</b></p><ol><li>' + inT('an1') + '</li><li>' + inT('an2') + '</li><li>' + inT('an3') + '</li></ol>' +
+      '<p class="meta">' + inT('pc') + '</p><div class="brow"><button class="btn" type="button" data-act="mclose">' + inT('x') + '</button></div></div></div>';
+  }
+  ['instopen', 'instlater'].forEach(function (k) { MORE[k] = 1; });
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest('[data-act]');
+    if (!el) return;
+    var a = el.dataset.act;
+    if (a === 'instopen') {
+      if (instEvt) {
+        var ev = instEvt; instEvt = null;
+        try { ev.prompt(); if (ev.userChoice) ev.userChoice.then(function (r) { if (r && r.outcome === 'accepted') { try { localStorage.setItem('zr-inst', 'done'); } catch (x) {} } render(true); }); } catch (x) { ui.modal = { t: 'install' }; render(); }
+      } else { ui.modal = { t: 'install' }; render(); }
+    } else if (a === 'instlater') {
+      try { localStorage.setItem('zr-inst', String(Date.now())); } catch (x) {}
+      render(true);
+    }
+  });
+
+
+  /* ---------- holiday themes: a festive strip that switches on and off by itself ---------- */
+  /* r: fixed range [m1,d1,m2,d2] (month 1-12); sun: [month, n-th Sunday] one day. Earlier items win if dates overlap. */
+  var HOL = [
+    { id: 'ind', r: [12, 13, 12, 16], e: '🇰🇿', c: ['#00AFCA', '#1f6f8b'], p: '☀', k: ['Тәуелсіздік күні құтты болсын!', 'Тәуелсіздік күні – 16 желтоқсан. Еліміз аман, жұртымыз тыныш болсын!'], ru: ['С Днём Независимости!', 'День Независимости Казахстана – 16 декабря.'], en: ['Happy Independence Day!', 'Independence Day of Kazakhstan is on 16 December.'] },
+    { id: 'ny', r: [12, 25, 1, 5], e: '🎄', c: ['#0b6b4f', '#b3262d'], p: '❄', k: ['Жаңа жылыңыз құтты болсын!', 'Оқыған кітаптарыңыз көп, армандарыңыз орындалсын!'], ru: ['С Новым годом!', 'Пусть будет много прочитанных книг и сбудутся мечты!'], en: ['Happy New Year!', 'May you read many books and may your dreams come true!'] },
+    { id: 'thx', r: [3, 1, 3, 1], e: '🤝', c: ['#7a5c00', '#c28a00'], k: ['Алғыс айту күні', '1 наурыз – бір-біріне «рахмет» айтатын күн.'], ru: ['День благодарности', '1 марта – день, когда говорят друг другу «спасибо».'], en: ['Thanksgiving Day', '1 March is the day to say “thank you”.'] },
+    { id: 'w8', r: [3, 8, 3, 8], e: '🌷', c: ['#c2185b', '#e57aa7'], k: ['8 наурыз – халықаралық әйелдер күні!', 'Аналарымыз, әпкелеріміз, апаларымыз – құттықтаймыз!'], ru: ['С 8 Марта!', 'Поздравляем мам, сестёр и бабушек!'], en: ['Happy Women’s Day!', 'Congratulations to our mothers, sisters and grandmothers!'] },
+    { id: 'bd', r: [3, 16, 3, 16], e: '🎂', c: ['#6a3fb5', '#d9609a'], k: ['🎂 Сайт авторының туған күні!', 'ZERDE-ні жасаған жетекшінің туған күні. Құттықтап қоюға болады 🎉'], ru: ['🎂 День рождения автора сайта!', 'Сегодня день рождения создателя ZERDE 🎉'], en: ['🎂 The site author’s birthday!', 'It is the birthday of ZERDE’s creator today 🎉'] },
+    { id: 'nau', r: [3, 21, 3, 23], e: '🌞', c: ['#1b7a43', '#d4a017'], p: '🌷', k: ['Наурыз мерекесі құтты болсын!', 'Ұлыстың ұлы күні, ақ мол болсын! Шапан киіп, тақия кию – дәстүрдің көркі.'], ru: ['С праздником Наурыз!', 'Пусть год будет щедрым и добрым!'], en: ['Happy Nauryz!', 'May the new year be generous and kind!'] },
+    { id: 'kb', r: [4, 15, 4, 15], e: '💞', c: ['#a1264f', '#d46a8a'], k: ['Қозы Көрпеш – Баян сұлу күні', 'Қазақтың ең әйгілі махаббат жыры туралы кітаптарды оқып көріңіз.'], ru: ['День Козы Корпеша и Баян-Сулу', 'Прочитайте о самой известной казахской поэме о любви.'], en: ['Kozy Korpesh – Bayan Sulu Day', 'Read about the most famous Kazakh poem of love.'] },
+    { id: 'book', r: [4, 23, 4, 23], e: '📚', c: ['#8a3b1f', '#c2672e'], k: ['Дүниежүзілік кітап күні!', 'Бүгін кітап оқып, бір дос ұсыныңыз.'], ru: ['Всемирный день книги!', 'Почитайте сегодня и посоветуйте книгу другу.'], en: ['World Book Day!', 'Read today and recommend a book to a friend.'] },
+    { id: 'may7', r: [5, 7, 5, 7], e: '🎖️', c: ['#1f4e79', '#4f7ca6'], k: ['Отан қорғаушылар күні', 'Еліміздің бейбіт аспаны үшін алғыс!'], ru: ['День защитника Отечества', 'Благодарим тех, кто охраняет мир в нашей стране!'], en: ['Defender of the Fatherland Day', 'Thank you to those who protect our peaceful sky!'] },
+    { id: 'may9', r: [5, 9, 5, 9], e: '🕊️', c: ['#7a1f2b', '#a33b4a'], k: ['Жеңіс күні', 'Ардагерлерге тағзым. Бейбітшілік мәңгі болсын!'], ru: ['День Победы', 'Низкий поклон ветеранам. Пусть всегда будет мир!'], en: ['Victory Day', 'Respect to the veterans. May peace last forever!'] },
+    { id: 'mom', sun: [5, 2], e: '💐', c: ['#c2185b', '#f08fb0'], k: ['Аналар күні құтты болсын!', 'Анаға айтар алғыс – шексіз. Бүгін ана жылы сөз айтыңыз.'], ru: ['С Днём матери!', 'Скажите сегодня маме тёплые слова.'], en: ['Happy Mother’s Day!', 'Say something warm to your mother today.'] },
+    { id: 'bell', r: [5, 25, 5, 25], e: '🔔', c: ['#245c9a', '#e3a21a'], k: ['Соңғы қоңырау!', 'Бітіруші түлектерге сәттілік тілейміз!'], ru: ['Последний звонок!', 'Желаем удачи выпускникам!'], en: ['Last Bell!', 'Good luck to our graduates!'] },
+    { id: 'dad', sun: [6, 3], e: '👨‍👧', c: ['#1f4e79', '#3f8fb5'], k: ['Әкелер күні құтты болсын!', 'Әке – біздің тірегіміз. Бүгін оған алғыс айтыңыз.'], ru: ['С Днём отца!', 'Папа – наша опора. Скажите ему спасибо.'], en: ['Happy Father’s Day!', 'Dad is our support. Thank him today.'] },
+    { id: 'con', r: [8, 30, 8, 30], e: '📜', c: ['#00AFCA', '#2a5b8c'], k: ['Конституция күні құтты болсын!', '30 тамыз – Қазақстан Республикасының Конституция күні.'], ru: ['С Днём Конституции!', '30 августа – День Конституции Республики Казахстан.'], en: ['Constitution Day!', '30 August is Constitution Day of Kazakhstan.'] },
+    { id: 'edu', r: [9, 1, 9, 1], e: '🎒', c: ['#b4531f', '#e0952b'], k: ['Білім күні құтты болсын!', 'Жаңа оқу жылында көп кітап оқып, көп білім алыңыз!'], ru: ['С Днём знаний!', 'Пусть в новом учебном году будет много книг и знаний!'], en: ['Knowledge Day!', 'Read many books and learn a lot this school year!'] }
+  ];
+  function holNth(y, m, n) { var d = new Date(y, m - 1, 1), off = (7 - d.getDay()) % 7; return new Date(y, m - 1, 1 + off + (n - 1) * 7); }
+  function holActive(now) {
+    var q = ''; try { q = new URLSearchParams(location.search).get('hol') || ''; } catch (x) {}
+    if (q) { for (var j = 0; j < HOL.length; j++) if (HOL[j].id === q) return HOL[j]; }
+    var day = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+    for (var i = 0; i < HOL.length; i++) {
+      var h = HOL[i], y = now.getFullYear();
+      if (h.sun) { var s = holNth(y, h.sun[0], h.sun[1]).getTime(); if (day === s) return h; continue; }
+      var r = h.r, wrap = r[0] > r[2];
+      var a = new Date(wrap ? y - 1 : y, r[0] - 1, r[1]).getTime(), b = new Date(y, r[2] - 1, r[3]).getTime();
+      if (day >= a && day <= b) return h;
+      if (wrap) { a = new Date(y, r[0] - 1, r[1]).getTime(); b = new Date(y + 1, r[2] - 1, r[3]).getTime(); if (day >= a && day <= b) return h; }
+    }
+    return null;
+  }
+  function holSync() {
+    var h = holActive(new Date()), bar = document.getElementById('holbar'), fx = document.getElementById('holfx');
+    var key = h ? h.id + '-' + new Date().getFullYear() : '', hid = false;
+    try { hid = !!h && localStorage.getItem('zr-hol') === key && !/[?&]hol=/.test(location.search); } catch (x) {}
+    if (!h || hid) { if (bar) bar.remove(); if (fx) fx.remove(); return; }
+    var L = h[S.lang] || h.k;
+    if (!bar) {
+      bar = document.createElement('div'); bar.id = 'holbar'; bar.setAttribute('role', 'status');
+      document.body.insertBefore(bar, document.body.firstChild);
+      bar.addEventListener('click', function (e) {
+        if (e.target.closest('.holx')) { try { localStorage.setItem('zr-hol', bar.getAttribute('data-k')); } catch (x) {} holSync(); }
+      });
+    }
+    var sig = key + S.lang;
+    if (bar.getAttribute('data-sig') !== sig) {
+      bar.setAttribute('data-sig', sig); bar.setAttribute('data-k', key);
+      bar.style.background = 'linear-gradient(90deg,' + h.c[0] + ',' + h.c[1] + ')';
+      bar.innerHTML = '<span class="hole" aria-hidden="true">' + h.e + '</span><span class="holt"><b>' + esc(L[0]) + '</b><span>' + esc(L[1]) + '</span></span><button class="holx" type="button" aria-label="' + esc(inT('x')) + '">✕</button>';
+    }
+    if (h.p && !fx && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      fx = document.createElement('div'); fx.id = 'holfx'; fx.setAttribute('aria-hidden', 'true');
+      var parts = '';
+      for (var n = 0; n < 14; n++) parts += '<i style="left:' + Math.round(n * 7.3 + 2) % 100 + '%;animation-delay:' + (n * 0.9 % 8).toFixed(1) + 's;animation-duration:' + (9 + n % 5 * 2) + 's;font-size:' + (14 + n % 4 * 5) + 'px">' + h.p + '</i>';
+      fx.innerHTML = parts; document.body.appendChild(fx);
+    }
+  }
+  holSync();
+  setInterval(holSync, 3600000);
+
+
+  /* ---------- extras: featured work, club awards, projects, backup ---------- */
+  var XT = {
+    kk: { fw: 'Апта шығармасы', fwset: '⭐ Апта шығармасы ету', fwoff: '⭐ Белгіні алу', fwok: 'Апта шығармасы болып белгіленді (4 күн лента басында тұрады)', fwno: 'Белгі алынды',
+      aw: 'Жетістіктер', aw1: 'Чемпион', aw2: 'Күміс медаль', aw3: 'Қола медаль', awnone: 'Әзірге жүлде жоқ. Жүлдені алдыңғы айдың рейтингі бойынша ай сайын 1-інде береді.', awhint: 'Медальды басыңыз, айы көрінеді.',
+      bl: 'Видео сілтемесі (Instagram, TikTok, YouTube, міндетті емес)', bllnk: 'сілтеме', blbad: 'Сілтеме https:// деп басталуы керек.', blwarn: 'Сайттан тыс бетке өтесіз. Таныс емес сілтемелерге абай болыңыз.',
+      pj: 'Жобалар', pjadd: '＋ Жоба қосу', pjt: 'Жобаның атауы', pjd: 'Мәліметі (қысқаша)', pjw: 'Жеңімпаз (оқушы немесе клуб аты, міндетті емес)', pjph: 'Фото (міндетті емес)', pjsave: 'Сақтау', pjdel: 'Жобаны өшіру', pjnone: 'Әзірге жоба жоқ.', pjwin: 'Жеңімпаз', pjwait: 'Жеңімпаз әзірге анықталған жоқ', pjerr: 'Атауын жазыңыз.', pjedit: 'Өзгерту', saved: 'Сақталды',
+      bk: '⬇ Резерв көшірме', bkq: 'Деректердің көшірмесін файлға жүктейміз бе?', bkyes: 'Иә, жүктеу', bkno: 'Жоқ', bkdone: 'Көшірме жүктелді', bkfail: 'Көшірме жасалмады' },
+    ru: { fw: 'Работа недели', fwset: '⭐ Сделать работой недели', fwoff: '⭐ Снять отметку', fwok: 'Отмечено как работа недели (4 дня вверху ленты)', fwno: 'Отметка снята',
+      aw: 'Достижения', aw1: 'Чемпион', aw2: 'Серебряная медаль', aw3: 'Бронзовая медаль', awnone: 'Наград пока нет. Награды выдаются 1-го числа по рейтингу прошлого месяца.', awhint: 'Нажмите на медаль, чтобы увидеть месяц.',
+      bl: 'Ссылка на видео (Instagram, TikTok, YouTube, необязательно)', bllnk: 'ссылка', blbad: 'Ссылка должна начинаться с https://.', blwarn: 'Вы перейдёте на другой сайт. Будьте осторожны с незнакомыми ссылками.',
+      pj: 'Проекты', pjadd: '＋ Добавить проект', pjt: 'Название проекта', pjd: 'Описание (коротко)', pjw: 'Победитель (ученик или клуб, необязательно)', pjph: 'Фото (необязательно)', pjsave: 'Сохранить', pjdel: 'Удалить проект', pjnone: 'Проектов пока нет.', pjwin: 'Победитель', pjwait: 'Победитель ещё не определён', pjerr: 'Укажите название.', pjedit: 'Изменить', saved: 'Сохранено',
+      bk: '⬇ Резервная копия', bkq: 'Скачать копию данных в файл?', bkyes: 'Да, скачать', bkno: 'Нет', bkdone: 'Копия скачана', bkfail: 'Не удалось сделать копию' },
+    en: { fw: 'Work of the week', fwset: '⭐ Make work of the week', fwoff: '⭐ Remove the mark', fwok: 'Marked as work of the week (4 days at the top of the feed)', fwno: 'Mark removed',
+      aw: 'Achievements', aw1: 'Champion', aw2: 'Silver medal', aw3: 'Bronze medal', awnone: 'No awards yet. Awards are given on the 1st, from last month’s ranking.', awhint: 'Tap a medal to see the month.',
+      bl: 'Video link (Instagram, TikTok, YouTube, optional)', bllnk: 'link', blbad: 'The link must start with https://.', blwarn: 'You will leave this site. Be careful with unfamiliar links.',
+      pj: 'Projects', pjadd: '＋ Add a project', pjt: 'Project title', pjd: 'Details (short)', pjw: 'Winner (student or club, optional)', pjph: 'Photo (optional)', pjsave: 'Save', pjdel: 'Delete project', pjnone: 'No projects yet.', pjwin: 'Winner', pjwait: 'Winner not decided yet', pjerr: 'Enter a title.', pjedit: 'Edit', saved: 'Saved',
+      bk: '⬇ Backup', bkq: 'Download a copy of the data as a file?', bkyes: 'Yes, download', bkno: 'No', bkdone: 'Backup downloaded', bkfail: 'Backup failed' }
+  };
+  function xt(k) { return (XT[S.lang] || XT.kk)[k]; }
+  var XMN = { kk: ['Қаңтар', 'Ақпан', 'Наурыз', 'Сәуір', 'Мамыр', 'Маусым', 'Шілде', 'Тамыз', 'Қыркүйек', 'Қазан', 'Қараша', 'Желтоқсан'], ru: ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'], en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'] };
+
+  /* ----- featured work: pinned for 4 days ----- */
+  var FEAT_MS = 4 * 86400000;
+  function featActive() { var f = D.featured; return f && f.pid && f.at && Date.now() - f.at < FEAT_MS ? f : null; }
+  function featPost(list) { var f = featActive(); if (!f) return null; for (var i = 0; i < list.length; i++) if (list[i].id === f.pid) return list[i]; return null; }
+  function featCard(p) { return '<div class="wk"><div class="wkh">⭐ ' + esc(xt('fw')) + '</div>' + postCard(p) + '</div>'; }
+  function featBtn(p) {
+    if (!ME.admin || p.sample) return '';
+    var on = featActive() && D.featured.pid === p.id;
+    return '<button class="act" type="button" data-act="' + (on ? 'featoff' : 'featset') + '" data-id="' + esc(p.id) + '">' + esc(xt(on ? 'fwoff' : 'fwset')) + '</button>';
+  }
+
+  /* ----- club awards: computed from the monthly ranking (first award month: January 2027) ----- */
+  var AW_START = 2027 * 12;
+  function awardsOf(cid) {
+    var out = [], now = new Date();
+    for (var off = -1; off > -48; off--) {
+      var d = new Date(now.getFullYear(), now.getMonth() + off, 1), idx = d.getFullYear() * 12 + d.getMonth();
+      if (idx < AW_START) break;
+      var rows = rateData(off).rows;
+      for (var i = 0; i < 3 && i < rows.length; i++) if (rows[i].pts > 0 && rows[i].c.id === cid) out.push({ rank: i + 1, y: d.getFullYear(), m: d.getMonth() });
+    }
+    return out;
+  }
+  function awardsSec(cid) {
+    var a = awardsOf(cid);
+    return '<section class="form"><h3>🏅 ' + esc(xt('aw')) + '</h3>' + (a.length ? '<div class="awl">' + a.map(function (x) {
+      var k = cid + ':' + x.y + '-' + x.m, op = !!(ui.awx && ui.awx[k]);
+      return '<button class="aw' + (op ? ' open' : '') + '" type="button" data-act="awtog" data-k="' + esc(k) + '" aria-pressed="' + op + '"><span>' + MEDAL[x.rank - 1] + '</span>' + (op ? '<small>' + esc((XMN[S.lang] || XMN.kk)[x.m] + ' ' + x.y + ' · ' + xt('aw' + x.rank)) + '</small>' : '') + '</button>';
+    }).join('') + '</div><p class="meta">' + esc(xt('awhint')) + '</p>' : '<p class="meta">' + esc(xt('awnone')) + '</p>') + '</section>';
+  }
+
+  /* ----- club read-books: video link ----- */
+  function linkOk(u) { try { var x = new URL(u); return x.protocol === 'https:' && u.length <= 300; } catch (e) { return false; } }
+  function bookLink(b) { return b && b.l && linkOk(b.l) ? ' <a class="blk" href="' + esc(b.l) + '" target="_blank" rel="noopener noreferrer nofollow" title="' + esc(xt('blwarn')) + '">🔗 ' + esc(xt('bllnk')) + '</a>' : ''; }
+
+  /* ----- projects ----- */
+  function pjList() { return (D.projects || []).slice().sort(function (a, b) { return (b.at || 0) - (a.at || 0); }); }
+  function projectsSec() {
+    var ps = pjList();
+    if (!ps.length && !ME.admin) return '';
+    return '<section class="pjs"><div class="head"><h3>🎯 ' + esc(xt('pj')) + '</h3>' + (ME.admin ? '<button class="btn alt" type="button" data-act="pjnew">' + esc(xt('pjadd')) + '</button>' : '') + '</div>' +
+      (ps.length ? '<div class="pjrow">' + ps.map(function (p) {
+        return '<button class="pjc" type="button" data-act="pjopen" data-id="' + esc(p.id) + '">' + (imgOk(p.img) ? '<img alt="" src="' + p.img + '">' : '<span class="pjph" aria-hidden="true">🎯</span>') + '<b>' + esc(p.title) + '</b></button>';
+      }).join('') + '</div>' : '<p class="meta">' + esc(xt('pjnone')) + '</p>') + '</section>';
+  }
+  function pjModal() {
+    var m = ui.modal, p = m.id ? (D.projects || []).filter(function (x) { return x.id === m.id; })[0] : null;
+    if (m.t === 'pjform') {
+      var v = ui.pf || {};
+      return '<div class="back"><div class="card wide" role="dialog" aria-modal="true" aria-labelledby="mt"><h3 id="mt">🎯 ' + esc(xt('pj')) + '</h3>' +
+        '<label for="pj-t">' + esc(xt('pjt')) + '<input type="text" id="pj-t" maxlength="80" value="' + esc(v.title || '') + '"></label>' +
+        '<label for="pj-d">' + esc(xt('pjd')) + '<textarea id="pj-d" maxlength="1500" style="min-height:90px">' + esc(v.details || '') + '</textarea></label>' +
+        '<label for="pj-w">' + esc(xt('pjw')) + '<input type="text" id="pj-w" maxlength="80" value="' + esc(v.winner || '') + '"></label>' +
+        '<label for="pj-f">' + esc(xt('pjph')) + '<input type="file" id="pj-f" accept="image/*"></label>' + (imgOk(v.img) ? '<img class="pjprev" alt="" src="' + v.img + '">' : '') +
+        '<div class="brow"><button class="btn" type="button" data-act="pjsave">' + esc(xt('pjsave')) + '</button><button class="btn alt" type="button" data-act="mclose">' + t('close') + '</button></div></div></div>';
+    }
+    if (!p) return '<div class="back"><div class="card"><div class="brow"><button class="btn" type="button" data-act="mclose">' + t('close') + '</button></div></div></div>';
+    return '<div class="back"><div class="card wide" role="dialog" aria-modal="true" aria-labelledby="mt"><h3 id="mt">🎯 ' + esc(p.title) + '</h3>' + (imgOk(p.img) ? '<img class="pjbig" alt="" src="' + p.img + '">' : '') +
+      (p.details ? '<p class="body">' + esc(p.details) + '</p>' : '') + '<p><b>🏆 ' + esc(xt('pjwin')) + ':</b> ' + (p.winner ? esc(p.winner) : '<span class="meta">' + esc(xt('pjwait')) + '</span>') + '</p>' +
+      '<div class="brow">' + (ME.admin ? '<button class="btn alt" type="button" data-act="pjedit" data-id="' + esc(p.id) + '">' + esc(xt('pjedit')) + '</button><button class="lnk" type="button" data-act="pjdel" data-id="' + esc(p.id) + '">' + esc(xt('pjdel')) + '</button>' : '') + '<button class="btn" type="button" data-act="mclose">' + t('close') + '</button></div></div></div>';
+  }
+
+  /* ----- backup (admin only, two-step) ----- */
+  var BK_COLS = ['users', 'posts', 'reviewQueue', 'clubs', 'clubData', 'members', 'badges', 'blocked', 'reports', 'books', 'bookCovers', 'challenges', 'config', 'dailyq', 'projects', 'streaks'];
+  function backupBox() {
+    if (!ME.admin) return '';
+    return '<div class="bkbox">' + (ui.bkAsk ? '<span class="meta">' + esc(xt('bkq')) + '</span> <button class="lnk" type="button" data-act="bkgo">' + esc(xt('bkyes')) + '</button> <button class="lnk" type="button" data-act="bkcancel">' + esc(xt('bkno')) + '</button>' :
+      '<button class="lnk tiny" type="button" data-act="bkask">' + esc(xt('bk')) + '</button>') + '</div>';
+  }
+  function runBackup() {
+    var out = { app: 'zerde', at: new Date().toISOString(), collections: {} };
+    return Promise.all(BK_COLS.map(function (c) {
+      return F.getDocs(F.collection(fs, c)).then(function (s) { out.collections[c] = s.docs.map(function (d) { return { id: d.id, data: d.data() }; }); }).catch(function () { out.collections[c] = 'no access'; });
+    })).then(function () {
+      var blob = new Blob([JSON.stringify(out)], { type: 'application/json' }), a = document.createElement('a'), d = new Date();
+      a.href = URL.createObjectURL(blob); a.download = 'zerde-backup-' + d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2) + '.json';
+      document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    });
+  }
+
+  ['featset', 'featoff', 'awtog', 'pjnew', 'pjopen', 'pjedit', 'pjsave', 'pjdel', 'bkask', 'bkcancel', 'bkgo'].forEach(function (k) { MORE[k] = 1; });
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest('[data-act]');
+    if (!el) return;
+    var a = el.dataset.act, id = el.dataset.id;
+    if (a === 'featset' && ME.admin) F.setDoc(F.doc(fs, 'config', 'featured'), { pid: id, at: Date.now() }).then(function () { toast(xt('fwok')); }).catch(fail);
+    else if (a === 'featoff' && ME.admin) F.setDoc(F.doc(fs, 'config', 'featured'), { pid: '', at: 0 }).then(function () { toast(xt('fwno')); }).catch(fail);
+    else if (a === 'awtog') { ui.awx = ui.awx || {}; ui.awx[el.dataset.k] = !ui.awx[el.dataset.k]; render(true); }
+    else if (a === 'pjnew' && ME.admin) { ui.pf = {}; ui.modal = { t: 'pjform' }; render(); }
+    else if (a === 'pjopen') { ui.modal = { t: 'pj', id: id }; render(); }
+    else if (a === 'pjedit' && ME.admin) { var p = (D.projects || []).filter(function (x) { return x.id === id; })[0]; if (p) { ui.pf = { id: id, title: p.title, details: p.details, winner: p.winner, img: p.img }; ui.modal = { t: 'pjform', id: id }; render(); } }
+    else if (a === 'pjsave' && ME.admin) {
+      var ti = (document.getElementById('pj-t').value || '').trim().slice(0, 80);
+      if (!ti) return toast(xt('pjerr'));
+      var doc = { title: ti, details: (document.getElementById('pj-d').value || '').trim().slice(0, 1500), winner: (document.getElementById('pj-w').value || '').trim().slice(0, 80), at: Date.now() };
+      if (ui.pf && imgOk(ui.pf.img)) doc.img = ui.pf.img;
+      var pr = ui.pf && ui.pf.id ? F.setDoc(F.doc(fs, 'projects', ui.pf.id), doc) : F.addDoc(F.collection(fs, 'projects'), doc);
+      pr.then(function () { ui.modal = null; ui.pf = null; toast(xt('saved')); render(); }).catch(fail);
+    }
+    else if (a === 'pjdel' && ME.admin) F.deleteDoc(F.doc(fs, 'projects', id)).then(function () { ui.modal = null; render(); }).catch(fail);
+    else if (a === 'bkask' && ME.admin) { ui.bkAsk = true; render(true); }
+    else if (a === 'bkcancel') { ui.bkAsk = false; render(true); }
+    else if (a === 'bkgo' && ME.admin) { ui.bkAsk = false; render(true); runBackup().then(function () { toast(xt('bkdone')); }).catch(function () { toast(xt('bkfail')); }); }
+  });
+  document.addEventListener('change', function (e) {
+    var el = e.target;
+    if (el && el.id === 'pj-f' && el.files && el.files[0]) {
+      readImage(el.files[0], 360, 0.75, 60000, false).then(function (d) { ui.pf = ui.pf || {}; ui.pf.img = d; render(true); }).catch(function () { toast(t('e_img') || 'Error'); });
+    }
+  });
+
   try { if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(function () {}); } catch (_) {}
 
     /* ---------- Clubs: shared store (db capability) ---------- */
@@ -2242,7 +2510,7 @@ img.ava { object-fit: cover; }
     var mine = DBX.myReq.filter(function (r) { var d = DBX.dec[r.id]; return !d || d.status !== 'approved'; });
     if (mine.length) h += '<div class="head"><h3>' + t('myreq') + '</h3></div>' + mine.map(myReqCard).join('');
     var list = clubsArr().filter(function (c) { return !ui.cdist || c.district === ui.cdist; });
-    h += inviteCards() + distBar() + rateCard() + '<div class="head" style="margin-top:12px"></div>';
+    h += inviteCards() + distBar() + rateCard() + projectsSec() + '<div class="head" style="margin-top:12px"></div>';
     h += list.length ? '<div class="grid">' + list.map(clubCard).join('') + '</div>' : '<p class="empty">' + t('noclubs') + '</p>';
     return h;
   }
@@ -2373,11 +2641,12 @@ img.ava { object-fit: cover; }
     h += '<section class="form"><h3>' + t('nextm') + '</h3><p><b>' + esc(fmt(cd.nextAt)) + '</b>' + (cd.nextPlace ? ' · ' + esc(cd.nextPlace) : '') + '</p>' + rsvpSec(id, cd, pl, mgr, im) +
       (mgr ? '<div class="f2"><label for="ed-ad">' + t('datel') + '<input type="date" id="ed-ad" value="' + esc((cd.nextAt || '').slice(0, 10)) + '"></label><label for="ed-at">' + t('timel') + '<input type="time" id="ed-at" value="' + esc((cd.nextAt || '').slice(11, 16)) + '"></label></div><div class="f2"><label for="ed-pl">' + t('place') + '<input type="text" id="ed-pl" maxlength="80" value="' + esc(cd.nextPlace || '') + '"></label></div><div><button class="btn alt" type="button" data-act="c_savenext" data-id="' + e + '">' + t('savee') + '</button></div>' : '') + '</section>';
     h += bookVoteSec(id, pl, mgr, im);
+    h += awardsSec(id);
     h += '<section class="form"><h3>' + t('hw') + '</h3>' + (cd.homework ? '<p class="body">' + esc(cd.homework) + '</p>' : '<p class="meta">' + t('none2') + '</p>') +
       (mgr ? '<label for="ed-hw">' + t('hw') + '<textarea id="ed-hw" maxlength="1500" style="min-height:90px">' + esc(cd.homework || '') + '</textarea></label><div><button class="btn alt" type="button" data-act="c_savehw" data-id="' + e + '">' + t('savee') + '</button></div>' : '') + '</section>';
     h += '<section class="form"><h3>' + t('booksr') + ' · ' + books.length + '</h3>' +
-      (books.length ? '<ul class="list2">' + books.map(function (b, i) { return [b, i]; }).filter(function (z, k) { return moreOn(id, 'b') || k < 4; }).map(function (z) { var b = z[0], i = z[1]; return '<li><b>' + esc(b.t) + '</b>' + (b.a ? ' — ' + esc(b.a) : '') + (mgr ? ' <button class="linkbtn" type="button" data-act="c_delbook" data-id="' + e + '" data-i="' + i + '">' + t('del') + '</button>' : '') + '</li>'; }).join('') + '</ul>' + moreBtn(id, 'b', books.length) : '<p class="meta">' + t('none2') + '</p>') +
-      (mgr ? '<div class="f2"><label for="ed-bt">' + t('btitle') + '<input type="text" id="ed-bt" maxlength="100"></label><label for="ed-ba">' + t('bauthor') + '<input type="text" id="ed-ba" maxlength="80"></label></div><div><button class="btn alt" type="button" data-act="c_addbook" data-id="' + e + '">' + t('add') + '</button></div>' : '') + '</section>';
+      (books.length ? '<ul class="list2">' + books.map(function (b, i) { return [b, i]; }).filter(function (z, k) { return moreOn(id, 'b') || k < 4; }).map(function (z) { var b = z[0], i = z[1]; return '<li><b>' + esc(b.t) + '</b>' + (b.a ? ' — ' + esc(b.a) : '') + bookLink(b) + (mgr ? ' <button class="linkbtn" type="button" data-act="c_delbook" data-id="' + e + '" data-i="' + i + '">' + t('del') + '</button>' : '') + '</li>'; }).join('') + '</ul>' + moreBtn(id, 'b', books.length) : '<p class="meta">' + t('none2') + '</p>') +
+      (mgr ? '<div class="f2"><label for="ed-bt">' + t('btitle') + '<input type="text" id="ed-bt" maxlength="100"></label><label for="ed-ba">' + t('bauthor') + '<input type="text" id="ed-ba" maxlength="80"></label></div><label for="ed-bl">' + esc(xt('bl')) + '<input type="url" id="ed-bl" maxlength="300" placeholder="https://"></label><div><button class="btn alt" type="button" data-act="c_addbook" data-id="' + e + '">' + t('add') + '</button></div>' : '') + '</section>';
     h += '<section class="form"><h3>' + t('lessons') + ' · ' + sess.length + '</h3>' +
       (sess.length ? sess.slice().reverse().filter(function (z, k) { return moreOn(id, 's') || k < 4; }).map(function (x) { return '<div class="sess"><div><span class="badge b-ok">' + t(x.type) + '</span> <b>' + esc(x.title) + '</b>' + (x.date ? ' <span class="meta">· ' + esc(fmtD(x.date)) + '</span>' : '') + '</div>' + (x.note ? '<p class="body">' + esc(x.note) + '</p>' : '') + (mgr ? '<div><button class="linkbtn" type="button" data-act="c_delsess" data-id="' + e + '" data-sid="' + esc(x.id) + '">' + t('del') + '</button></div>' : '') + '</div>'; }).join('') + moreBtn(id, 's', sess.length) : '<p class="meta">' + t('none2') + '</p>') +
       (mgr ? '<div class="f2"><label for="ed-sn">' + t('stitle') + '<input type="text" id="ed-sn" maxlength="100"></label><label for="ed-st">' + t('stype') + '<select id="ed-st">' + STYPES.map(function (k) { return '<option value="' + k + '">' + t(k) + '</option>'; }).join('') + '</select></label></div>' +
@@ -2565,8 +2834,9 @@ img.ava { object-fit: cover; }
     else if (a === 'c_kick') { if (live && el.dataset.u) DBX.db.doc('members/' + id + '__' + el.dataset.u).delete().catch(fail); return; }
     else if (a === 'c_addbook') {
       var bt = val('ed-bt').trim(); if (!bt || !live) return;
-      var bl = ((DBX.cdata[id] || {}).books || []).slice(0, 99); bl.push({ t: bt.slice(0, 100), a: val('ed-ba').trim().slice(0, 80), at: Date.now() });
-      ['ed-bt', 'ed-ba'].forEach(function (k) { var x = document.getElementById(k); if (x) x.value = ''; });
+      var lk = val('ed-bl').trim(); if (lk && !linkOk(lk)) { toast(xt('blbad')); return; }
+      var bl = ((DBX.cdata[id] || {}).books || []).slice(0, 99), nb = { t: bt.slice(0, 100), a: val('ed-ba').trim().slice(0, 80), at: Date.now() }; if (lk) nb.l = lk; bl.push(nb);
+      ['ed-bt', 'ed-ba', 'ed-bl'].forEach(function (k) { var x = document.getElementById(k); if (x) x.value = ''; });
       upd(id, { books: bl }).catch(fail); return;
     }
     else if (a === 'c_delbook') { if (!live) return; var bl2 = ((DBX.cdata[id] || {}).books || []).filter(function (b, i) { return String(i) !== el.dataset.i; }); upd(id, { books: bl2 }).catch(fail); return; }
