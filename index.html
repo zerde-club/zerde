@@ -738,6 +738,8 @@ img.ava { object-fit: cover; }
     sub(F.onSnapshot(F.doc(fs, 'follows', uid), function (s) { D.follows = s.exists() ? (s.data().list || []) : []; softRender(); }, onErr));
     sub(F.onSnapshot(F.doc(fs, 'plans', uid), function (s) { D.plan = s.exists() ? s.data() : null; softRender(); }, onErr));
     sub(F.onSnapshot(F.query(F.collection(fs, 'dms'), F.where('users', 'array-contains', uid)), function (s) { D.dms = dd(s); softRender(); }, onErr));
+    tsSubs(uid);
+    ceSubs();
     sub(F.onSnapshot(F.doc(fs, 'streaks', uid), function (s) { D.stkMe = s.exists() ? s.data() : null; stkCheck(); softRender(); }, onErr));
     sub(F.onSnapshot(F.query(F.collection(fs, 'streaks'), F.where('last', '>=', ymdAgo(2))), function (s) { D.stk = {}; s.docs.forEach(function (d) { D.stk[d.id] = d.data(); }); softRender(); }, onErr));
     sub(F.onSnapshot(F.collection(fs, 'dailyq'), function (s) { D.dailyq = dd(s); softRender(); }, onErr));
@@ -889,12 +891,13 @@ img.ava { object-fit: cover; }
     if (ui.last) res = '<p class="res ' + (ui.last.st === 'published' ? 'b-ok' : ui.last.st === 'review' ? 'b-warn' : 'b-bad') + '"><b>' + t('bot') + ':</b> ' + t(ui.last.r) + '</p>';
     var h = '<div class="head"><h2>' + t('me') + '</h2><span class="brow"><button class="icon-btn" type="button" data-act="editp">' + t('editp') + '</button><button class="icon-btn" type="button" data-act="logout">' + t('logout') + '</button></span></div>' +
       '<section class="prof"><div class="top2">' + avaHtml(u.name, u.ava) + '<div><h3>' + esc(u.name) + (badgeOf(ME.uid).teacher ? ' <span class="vt" title="' + esc(t('vteacher')) + '">✓</span>' : '') + '</h3><p class="meta">' + plabel(u) + ' · ' + n + ' ' + t('readn') + (ME.admin ? ' · ' + t('adminl') : '') + (badgeOf(ME.uid).trusted ? ' · ' + t('trustedl') : '') + '</p></div></div>' +
-      (u.bio ? '<p>' + esc(u.bio) + '</p>' : '') + folBox(ME.uid) + levelBox(n) + fireBox(ME.uid) + installCard(true) + '<div class="brow sub"><button class="btn" type="button" data-act="photonew">＋ ' + t('photo_pub') + '</button></div>' + photoGrid(D.my) + (ui.engNote ? '<p class="res b-ok">' + t('newact') + ': ' + ui.engNote + '</p>' : '') +
+      (u.bio ? '<p>' + esc(u.bio) + '</p>' : '') + folBox(ME.uid) + levelBox(n) + fireBox(ME.uid) + installCard(true) + classBox() + '<div class="brow sub"><button class="btn" type="button" data-act="photonew">＋ ' + t('photo_pub') + '</button></div>' + photoGrid(D.my) + (ui.engNote ? '<p class="res b-ok">' + t('newact') + ': ' + ui.engNote + '</p>' : '') +
       (myBadges().length ? '<div class="chips" style="margin:12px 0 0"><b class="meta">' + t('bd_t') + ':</b> ' + myBadges().map(function (k) { return '<span class="badge b-ok">' + t(k) + '</span>'; }).join('') + '</div>' : '') + '<p class="meta">' + t('sharedpc') + '</p></section>';
     if (ME.admin) {
       var chv = D.challenge || {};
       h += '<section class="form"><h3>' + t('ch_set') + '</h3><div class="f2"><label for="ch-t">' + t('ch_title') + '<input type="text" id="ch-t" maxlength="80" value="' + esc(chv.title || '') + '"></label><label for="ch-u">' + t('ch_until') + '<input type="date" id="ch-u" value="' + esc(chv.until || '') + '"></label></div>' +
         '<label for="ch-d">' + t('ch_desc') + '<input type="text" id="ch-d" maxlength="200" value="' + esc(chv.desc || '') + '"></label><div class="brow"><button class="btn alt" type="button" data-act="chset">' + t('save') + '</button><button class="lnk" type="button" data-act="chclear">' + t('ch_clear') + '</button></div></section>';
+      h += ceAdmin();
       h += '<section class="form"><h3>' + t('stats') + '</h3>' + (D.stats ? '<p>' + ['users', 'posts', 'clubs', 'members', 'books'].map(function (k) { return t('st_' + k) + ': <b>' + D.stats[k] + '</b>'; }).join(' · ') + '</p>' : '') + '<div><button class="btn alt" type="button" data-act="statsrun">' + t('st_count') + '</button></div></section>';
       h += dqAdmin();
       var repL = D.reports.filter(function (x) { return x.kind !== 'comment'; });
@@ -991,6 +994,7 @@ img.ava { object-fit: cover; }
     if (m.t === 'photo') return photoModal(m.id);
     if (m.t === 'photonew') return photoNewModal();
     if (m.t === 'work') return workModal();
+    if (m.t === 'chentry') return ceModal();
     if (m.t === 'quiz') return quizModal();
     if (m.t === 'rating') return ratingModal();
     if (m.t === 'fire') return rankModal();
@@ -1807,7 +1811,7 @@ img.ava { object-fit: cover; }
       pr.then(function () { return F.deleteDoc(F.doc(fs, 'config', 'challenge')); }).then(function () { toast(t('savedok')); }).catch(fail); return;
     }
     else if (a === 'charch') { ui.charch = !ui.charch; return render(true); }
-    else if (a === 'chjoin') { if (!need()) return; ui.prefill = D.challenge ? D.challenge.title : ''; ui.wimg = null; ui.last = null; ui.modal = { t: 'work' }; }
+    else if (a === 'chjoin') { if (!need()) return; ui.cef = { img: null }; ui.modal = { t: 'chentry' }; }
     else if (a === 'statsrun') {
       if (!ME.admin) return;
       var cols = ['users', 'posts', 'clubs', 'members', 'books'];
@@ -1913,10 +1917,13 @@ img.ava { object-fit: cover; }
 
   /* daily question: admins write a pool, the site rotates it by date */
   function dqList() { return (D.dailyq || []).slice().sort(function (a, b) { return (a.at || 0) - (b.at || 0) || (a.id < b.id ? -1 : 1); }); }
-  function dqToday() { var l = dqList(); return l.length ? l[Math.max(0, dDiff('1970-01-01', today())) % l.length] : null; }
+  var DQ_MS = 24 * 3600000;
+  function ymdOf(ms) { var d = new Date(ms); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  /* a question lives for 24 hours after the admin posts it, then it disappears until the next one is written */
+  function dqToday() { var l = dqList(), now = Date.now(); for (var i = l.length - 1; i >= 0; i--) if (l[i].at && now - l[i].at >= 0 && now - l[i].at < DQ_MS) return l[i]; return null; }
   function dailyCard() {
     if (!ME.uid) return '';
-    var i = stkInfo(D.stkMe), q = dqToday(), td = today(), done = D.stkMe && D.stkMe.qd === td, r = ui.dqres && ui.dqres.day === td ? ui.dqres : null;
+    var i = stkInfo(D.stkMe), q = dqToday(), td = today(), done = !!(q && D.stkMe && D.stkMe.qd && D.stkMe.qd >= ymdOf(q.at)), r = ui.dqres && q && ui.dqres.qid === q.id ? ui.dqres : null;
     var top = '<div class="dqh">' + flameHtml(i, false) + '<div style="min-width:0"><b>' + i.len + ' ' + t('fire_days') + '</b><p class="meta">' + t('fire_' + i.st) + '</p></div>' +
       '<button class="lnk" type="button" data-act="stkrank">🏆 ' + t('fire_rank') + ' ›</button></div>';
     var body = '';
@@ -1940,7 +1947,7 @@ img.ava { object-fit: cover; }
   function dqAdmin() {
     var l = dqList(), q = dqToday();
     return '<section class="form"><h3>💡 ' + t('dq_adm') + ' · ' + l.length + '</h3>' + (q ? '<p class="meta">' + t('dq_today') + ': <b>' + esc(q.q) + '</b></p>' : '') +
-      l.map(function (x) { return '<div class="mem"><span>' + esc(x.q) + ' — <i>' + esc((x.a || [])[0] || '') + '</i></span> <button class="linkbtn" type="button" data-act="dqdel" data-id="' + esc(x.id) + '">' + t('del') + '</button></div>'; }).join('') +
+      l.slice().reverse().map(function (x) { var left = (x.at || 0) + DQ_MS - Date.now(); return '<div class="mem"><span>' + (left > 0 ? '⏳ ' + Math.ceil(left / 3600000) + 'h · ' : '') + esc(x.q) + ' — <i>' + esc((x.a || [])[0] || '') + '</i></span> <button class="linkbtn" type="button" data-act="dqdel" data-id="' + esc(x.id) + '">' + t('del') + '</button></div>'; }).join('') +
       '<label for="dq-nq">' + t('dq_q') + '<input type="text" id="dq-nq" maxlength="200"></label>' +
       '<div class="f2"><label for="dq-n0">' + t('dq_a0') + '<input type="text" id="dq-n0" maxlength="100"></label><label for="dq-n1">' + t('dq_a1') + '<input type="text" id="dq-n1" maxlength="100"></label></div>' +
       '<label for="dq-n2">' + t('dq_a2') + '<input type="text" id="dq-n2" maxlength="100"></label>' +
@@ -1957,7 +1964,7 @@ img.ava { object-fit: cover; }
       var q = dqToday(), ans = val('dq-a').trim();
       if (!q || !ans) { toast(t('dq_empty')); return; }
       if (D.stkMe === undefined) return;
-      ui.dqres = { day: today(), ok: quizOk({ o: q.a || [] }, ans), a: (q.a || [])[0] || '' };
+      ui.dqres = { day: today(), qid: q.id, ok: quizOk({ o: q.a || [] }, ans), a: (q.a || [])[0] || '' };
       stkTick(true);
       render(true);
     }
@@ -2214,17 +2221,17 @@ img.ava { object-fit: cover; }
   var XT = {
     kk: { fw: 'Апта шығармасы', fwset: '⭐ Апта шығармасы ету', fwoff: '⭐ Белгіні алу', fwok: 'Апта шығармасы болып белгіленді (4 күн лента басында тұрады)', fwno: 'Белгі алынды',
       aw: 'Жетістіктер', aw1: 'Чемпион', aw2: 'Күміс медаль', aw3: 'Қола медаль', awnone: 'Әзірге жүлде жоқ. Жүлдені алдыңғы айдың рейтингі бойынша ай сайын 1-інде береді.', awhint: 'Медальды басыңыз, айы көрінеді.',
-      bl: 'Видео сілтемесі (Instagram, TikTok, YouTube, міндетті емес)', bllnk: 'сілтеме', blbad: 'Сілтеме https:// деп басталуы керек.', blwarn: 'Сайттан тыс бетке өтесіз. Таныс емес сілтемелерге абай болыңыз.',
+      bl: 'Видео сілтемесі (Instagram, TikTok, YouTube)', bllnk: 'сілтеме', blbad: 'Видео сілтемесін қойыңыз (https:// деп басталуы керек).', blwarn: 'Сайттан тыс бетке өтесіз. Таныс емес сілтемелерге абай болыңыз.',
       pj: 'Жобалар', pjadd: '＋ Жоба қосу', pjt: 'Жобаның атауы', pjd: 'Мәліметі (қысқаша)', pjw: 'Жеңімпаз (оқушы немесе клуб аты, міндетті емес)', pjph: 'Фото (міндетті емес)', pjsave: 'Сақтау', pjdel: 'Жобаны өшіру', pjnone: 'Әзірге жоба жоқ.', pjwin: 'Жеңімпаз', pjwait: 'Жеңімпаз әзірге анықталған жоқ', pjerr: 'Атауын жазыңыз.', pjedit: 'Өзгерту', saved: 'Сақталды',
       bk: '⬇ Резерв көшірме', bkq: 'Деректердің көшірмесін файлға жүктейміз бе?', bkyes: 'Иә, жүктеу', bkno: 'Жоқ', bkdone: 'Көшірме жүктелді', bkfail: 'Көшірме жасалмады' },
     ru: { fw: 'Работа недели', fwset: '⭐ Сделать работой недели', fwoff: '⭐ Снять отметку', fwok: 'Отмечено как работа недели (4 дня вверху ленты)', fwno: 'Отметка снята',
       aw: 'Достижения', aw1: 'Чемпион', aw2: 'Серебряная медаль', aw3: 'Бронзовая медаль', awnone: 'Наград пока нет. Награды выдаются 1-го числа по рейтингу прошлого месяца.', awhint: 'Нажмите на медаль, чтобы увидеть месяц.',
-      bl: 'Ссылка на видео (Instagram, TikTok, YouTube, необязательно)', bllnk: 'ссылка', blbad: 'Ссылка должна начинаться с https://.', blwarn: 'Вы перейдёте на другой сайт. Будьте осторожны с незнакомыми ссылками.',
+      bl: 'Ссылка на видео (Instagram, TikTok, YouTube)', bllnk: 'ссылка', blbad: 'Добавьте ссылку на видео (начинается с https://).', blwarn: 'Вы перейдёте на другой сайт. Будьте осторожны с незнакомыми ссылками.',
       pj: 'Проекты', pjadd: '＋ Добавить проект', pjt: 'Название проекта', pjd: 'Описание (коротко)', pjw: 'Победитель (ученик или клуб, необязательно)', pjph: 'Фото (необязательно)', pjsave: 'Сохранить', pjdel: 'Удалить проект', pjnone: 'Проектов пока нет.', pjwin: 'Победитель', pjwait: 'Победитель ещё не определён', pjerr: 'Укажите название.', pjedit: 'Изменить', saved: 'Сохранено',
       bk: '⬇ Резервная копия', bkq: 'Скачать копию данных в файл?', bkyes: 'Да, скачать', bkno: 'Нет', bkdone: 'Копия скачана', bkfail: 'Не удалось сделать копию' },
     en: { fw: 'Work of the week', fwset: '⭐ Make work of the week', fwoff: '⭐ Remove the mark', fwok: 'Marked as work of the week (4 days at the top of the feed)', fwno: 'Mark removed',
       aw: 'Achievements', aw1: 'Champion', aw2: 'Silver medal', aw3: 'Bronze medal', awnone: 'No awards yet. Awards are given on the 1st, from last month’s ranking.', awhint: 'Tap a medal to see the month.',
-      bl: 'Video link (Instagram, TikTok, YouTube, optional)', bllnk: 'link', blbad: 'The link must start with https://.', blwarn: 'You will leave this site. Be careful with unfamiliar links.',
+      bl: 'Video link (Instagram, TikTok, YouTube)', bllnk: 'link', blbad: 'Add a video link (it must start with https://).', blwarn: 'You will leave this site. Be careful with unfamiliar links.',
       pj: 'Projects', pjadd: '＋ Add a project', pjt: 'Project title', pjd: 'Details (short)', pjw: 'Winner (student or club, optional)', pjph: 'Photo (optional)', pjsave: 'Save', pjdel: 'Delete project', pjnone: 'No projects yet.', pjwin: 'Winner', pjwait: 'Winner not decided yet', pjerr: 'Enter a title.', pjedit: 'Edit', saved: 'Saved',
       bk: '⬇ Backup', bkq: 'Download a copy of the data as a file?', bkyes: 'Yes, download', bkno: 'No', bkdone: 'Backup downloaded', bkfail: 'Backup failed' }
   };
@@ -2339,6 +2346,158 @@ img.ava { object-fit: cover; }
     var el = e.target;
     if (el && el.id === 'pj-f' && el.files && el.files[0]) {
       readImage(el.files[0], 360, 0.75, 60000, false).then(function (d) { ui.pf = ui.pf || {}; ui.pf.img = d; render(true); }).catch(function () { toast(t('e_img') || 'Error'); });
+    }
+  });
+
+
+  /* ---------- teacher view: classes joined with a code ---------- */
+  var TT = {
+    kk: { h: 'Менің сыныптарым', note: 'Сынып жасап, кодын оқушыларға беріңіз. Оқушы кодты енгізгенде ғана оның оқу көрсеткіштерін (оқыған кітап саны, оқу оты) көресіз.', name: 'Сынып аты (мысалы, 7А)', mk: 'Сынып жасау', code: 'Коды', stu: 'оқушы', none: 'Әзірге оқушы қосылған жоқ.', b: 'кітап', f: 'күн от', last: 'соңғы оқу', rm: 'Шығару', del: 'Сыныпты өшіру', sure: 'Сыныпты өшіреміз бе?', refresh: 'Жаңарту', tot: 'барлығы оқыған кітап', err: 'Сынып атын жазыңыз.', mkok: 'Сынып жасалды. Кодты оқушыларға беріңіз.',
+      jh: 'Сынып коды', jn: 'Мұғалім берген кодты енгізсеңіз, мұғалім сіздің оқу көрсеткіштеріңізді (оқыған кітап саны, оқу оты) көреді. Хаттарыңыз бен поштаңыз көрінбейді. Кез келген уақытта шыға аласыз.', jph: 'Код', jgo: 'Қосылу', jbad: 'Мұндай код жоқ.', jok: 'Сыныпқа қосылдыңыз', jin: 'Сыныбыңыз', teach: 'мұғалім', leave: 'Шығу', done: 'Дайын', bad: 'Код қате немесе қосыла алмады.' },
+    ru: { h: 'Мои классы', note: 'Создайте класс и дайте код ученикам. Вы увидите показатели чтения (число прочитанных книг, серию) только тех, кто сам ввёл код.', name: 'Название класса (например, 7А)', mk: 'Создать класс', code: 'Код', stu: 'уч.', none: 'Пока никто не присоединился.', b: 'книг', f: 'дн. серия', last: 'последнее чтение', rm: 'Убрать', del: 'Удалить класс', sure: 'Удалить класс?', refresh: 'Обновить', tot: 'всего прочитано книг', err: 'Введите название класса.', mkok: 'Класс создан. Передайте код ученикам.',
+      jh: 'Код класса', jn: 'Если вы введёте код от учителя, учитель увидит ваши показатели чтения (число книг, серию). Ваши сообщения и почта не видны. Выйти можно в любой момент.', jph: 'Код', jgo: 'Присоединиться', jbad: 'Такого кода нет.', jok: 'Вы в классе', jin: 'Ваш класс', teach: 'учитель', leave: 'Выйти', done: 'Готово', bad: 'Неверный код или не удалось присоединиться.' },
+    en: { h: 'My classes', note: 'Create a class and give the code to students. You see reading stats (books read, streak) only for students who enter the code themselves.', name: 'Class name (e.g. 7A)', mk: 'Create class', code: 'Code', stu: 'students', none: 'Nobody has joined yet.', b: 'books', f: 'day streak', last: 'last read', rm: 'Remove', del: 'Delete class', sure: 'Delete this class?', refresh: 'Refresh', tot: 'books read in total', err: 'Enter a class name.', mkok: 'Class created. Give the code to your students.',
+      jh: 'Class code', jn: 'If you enter your teacher’s code, the teacher will see your reading stats (books read, streak). Your messages and email stay private. You can leave at any time.', jph: 'Code', jgo: 'Join', jbad: 'No such code.', jok: 'You joined the class', jin: 'Your class', teach: 'teacher', leave: 'Leave', done: 'Done', bad: 'Wrong code or could not join.' }
+  };
+  function tt(k) { return (TT[S.lang] || TT.kk)[k]; }
+  var TS = { classes: [], mem: [], my: [], stat: {}, sig: '', busy: false, ask: null };
+  function tsSubs(uid) {
+    sub(F.onSnapshot(F.query(F.collection(fs, 'classes'), F.where('teacherId', '==', uid)), function (s) { TS.classes = dd(s); softRender(); }, function () {}));
+    sub(F.onSnapshot(F.query(F.collection(fs, 'classMembers'), F.where('teacherId', '==', uid)), function (s) { TS.mem = dd(s); softRender(); }, function () {}));
+    sub(F.onSnapshot(F.query(F.collection(fs, 'classMembers'), F.where('uid', '==', uid)), function (s) { TS.my = dd(s); softRender(); }, function () {}));
+  }
+  function tsLoad(force) {
+    var ids = TS.mem.map(function (m) { return m.uid; }).sort(), sig = ids.join(',');
+    if (!ids.length || TS.busy || (!force && sig === TS.sig)) return;
+    TS.busy = true; TS.sig = sig;
+    Promise.all(ids.map(function (u) {
+      return Promise.all([F.getDoc(F.doc(fs, 'users', u)).catch(function () { return null; }), F.getDoc(F.doc(fs, 'streaks', u)).catch(function () { return null; })]).then(function (r) {
+        var ud = r[0] && r[0].exists() ? r[0].data() : {}, sd = r[1] && r[1].exists() ? r[1].data() : null, i = stkInfo(sd);
+        TS.stat[u] = { books: (ud.read || []).length, len: i.st === 'dead' ? 0 : i.len, last: sd && sd.last || '' };
+      });
+    })).then(function () { TS.busy = false; render(true); }).catch(function () { TS.busy = false; });
+  }
+  function tsCode() { var c = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', o = '', a = new Uint8Array(6); (window.crypto || {}).getRandomValues ? crypto.getRandomValues(a) : a.forEach(function (_, i) { a[i] = Math.random() * 256; }); for (var i = 0; i < 6; i++) o += c[a[i] % c.length]; return o; }
+  function teacherBox() {
+    var cl = TS.classes.slice().sort(function (a, b) { return (a.at || 0) - (b.at || 0); });
+    setTimeout(tsLoad, 0);
+    return '<section class="form"><h3>🏫 ' + esc(tt('h')) + '</h3><p class="meta">' + esc(tt('note')) + '</p>' +
+      '<div class="brow"><input type="text" id="cl-n" maxlength="30" placeholder="' + esc(tt('name')) + '" aria-label="' + esc(tt('name')) + '"><button class="btn" type="button" data-act="clmk">' + esc(tt('mk')) + '</button></div>' +
+      cl.map(function (c) {
+        var ms = TS.mem.filter(function (m) { return m.code === c.id; }).sort(function (a, b) { return String(a.name).localeCompare(String(b.name)); });
+        var tot = ms.reduce(function (n, m) { return n + ((TS.stat[m.uid] || {}).books || 0); }, 0);
+        return '<div class="clc"><div class="head"><h3>' + esc(c.name) + ' · ' + ms.length + ' ' + esc(tt('stu')) + '</h3><span class="tag">' + esc(tt('code')) + ': <b>' + esc(c.id) + '</b></span></div>' +
+          (ms.length ? '<p class="meta">' + tot + ' ' + esc(tt('tot')) + '</p><div class="tbl">' + ms.map(function (m) {
+            var s = TS.stat[m.uid];
+            return '<div class="mem"><button class="lnk" type="button" data-act="openp" data-id="' + esc(m.uid) + '">' + esc(m.name) + '</button><span>' + (s ? '📚 ' + s.books + ' ' + esc(tt('b')) + ' · 🔥 ' + s.len + (s.last ? ' · ' + esc(tt('last')) + ': ' + esc(s.last) : '') : '…') + '</span> <button class="linkbtn" type="button" data-act="clrm" data-id="' + esc(m.id) + '">' + esc(tt('rm')) + '</button></div>';
+          }).join('') + '</div>' : '<p class="meta">' + esc(tt('none')) + '</p>') +
+          '<div class="brow">' + (TS.ask === c.id ? '<span class="meta">' + esc(tt('sure')) + '</span> <button class="lnk" type="button" data-act="cldelgo" data-id="' + esc(c.id) + '">OK</button> <button class="lnk" type="button" data-act="cldelno">✕</button>' : '<button class="lnk" type="button" data-act="cldel" data-id="' + esc(c.id) + '">' + esc(tt('del')) + '</button>') + '</div></div>';
+      }).join('') + (cl.length ? '<div class="brow"><button class="btn alt" type="button" data-act="clref">' + esc(tt('refresh')) + '</button></div>' : '') + '</section>';
+  }
+  function studentBox() {
+    return '<section class="form"><h3>🔑 ' + esc(tt('jh')) + '</h3>' +
+      TS.my.map(function (m) { return '<div class="mem"><span>' + esc(tt('jin')) + ': <b>' + esc(m.className || m.code) + '</b></span> <button class="linkbtn" type="button" data-act="cljoinout" data-id="' + esc(m.id) + '">' + esc(tt('leave')) + '</button></div>'; }).join('') +
+      '<p class="meta">' + esc(tt('jn')) + '</p><div class="brow"><input type="text" id="cl-j" maxlength="8" autocomplete="off" placeholder="' + esc(tt('jph')) + '" aria-label="' + esc(tt('jph')) + '"><button class="btn" type="button" data-act="cljoin">' + esc(tt('jgo')) + '</button></div></section>';
+  }
+  function classBox() { return ME.uid ? (badgeOf(ME.uid).teacher ? teacherBox() : studentBox()) : ''; }
+
+  ['clmk', 'cldel', 'cldelgo', 'cldelno', 'clrm', 'clref', 'cljoin', 'cljoinout'].forEach(function (k) { MORE[k] = 1; });
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest('[data-act]');
+    if (!el) return;
+    var a = el.dataset.act, id = el.dataset.id;
+    if (a === 'clmk') {
+      if (!need()) return;
+      var nm = val('cl-n').trim().slice(0, 30);
+      if (!nm) return toast(tt('err'));
+      var code = tsCode();
+      F.setDoc(F.doc(fs, 'classes', code), { teacherId: ME.uid, teacherName: (ME.profile && ME.profile.name || '').slice(0, 60) || 'Teacher', name: nm, at: Date.now() }).then(function () { var x = document.getElementById('cl-n'); if (x) x.value = ''; toast(tt('mkok')); }).catch(fail);
+    }
+    else if (a === 'cldel') { TS.ask = id; render(true); }
+    else if (a === 'cldelno') { TS.ask = null; render(true); }
+    else if (a === 'cldelgo') {
+      TS.ask = null;
+      Promise.all(TS.mem.filter(function (m) { return m.code === id; }).map(function (m) { return F.deleteDoc(F.doc(fs, 'classMembers', m.id)).catch(function () {}); }))
+        .then(function () { return F.deleteDoc(F.doc(fs, 'classes', id)); }).catch(fail);
+    }
+    else if (a === 'clrm') F.deleteDoc(F.doc(fs, 'classMembers', id)).catch(fail);
+    else if (a === 'clref') tsLoad(true);
+    else if (a === 'cljoinout') F.deleteDoc(F.doc(fs, 'classMembers', id)).catch(fail);
+    else if (a === 'cljoin') {
+      if (!need()) return;
+      var cd = val('cl-j').trim().toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
+      if (cd.length < 4) return toast(tt('jbad'));
+      F.getDoc(F.doc(fs, 'classes', cd)).then(function (s) {
+        if (!s.exists()) { toast(tt('jbad')); return; }
+        var c = s.data();
+        return F.setDoc(F.doc(fs, 'classMembers', cd + '__' + ME.uid), { code: cd, uid: ME.uid, name: (ME.profile && ME.profile.name || '').slice(0, 60) || '—', teacherId: c.teacherId, className: String(c.name || '').slice(0, 30), at: Date.now() })
+          .then(function () { var x = document.getElementById('cl-j'); if (x) x.value = ''; toast(tt('jok')); });
+      }).catch(function () { toast(tt('bad')); });
+    }
+  });
+
+
+  /* ---------- challenge entries: private to the author and the admins, never on the feed ---------- */
+  var CE = {
+    kk: { h: 'Челлендж', x: 'Мәтін (сипаттама)', l: 'Сілтеме (Instagram немесе TikTok)', ph: 'Фото қосу (міндетті емес)', go: 'Жіберу', ok: 'Жіберілді. Рақмет!', need: 'Мәтін жазыңыз немесе сілтеме қойыңыз.', bad: 'Сілтеме https:// деп басталуы керек.', own: 'Бұл жұмыс лентаға шықпайды, оны тек админдер көреді. Қайта жіберсеңіз, ескісі жаңартылады.',
+      sec: 'Челлендж қатысушылары', none: 'Әзірге жұмыс жіберілген жоқ.', del: 'Өшіру', open: 'Жұмысты ашу', link: 'Сілтеме' },
+    ru: { h: 'Челлендж', x: 'Текст (описание)', l: 'Ссылка (Instagram или TikTok)', ph: 'Добавить фото (необязательно)', go: 'Отправить', ok: 'Отправлено. Спасибо!', need: 'Напишите текст или добавьте ссылку.', bad: 'Ссылка должна начинаться с https://.', own: 'Работа не попадёт в ленту, её увидят только админы. Если отправите снова, прежняя обновится.',
+      sec: 'Участники челленджа', none: 'Пока работ нет.', del: 'Удалить', open: 'Открыть работу', link: 'Ссылка' },
+    en: { h: 'Challenge', x: 'Text (description)', l: 'Link (Instagram or TikTok)', ph: 'Add a photo (optional)', go: 'Send', ok: 'Sent. Thank you!', need: 'Write some text or add a link.', bad: 'The link must start with https://.', own: 'This will not appear in the feed; only admins can see it. Sending again updates the previous one.',
+      sec: 'Challenge entries', none: 'No entries yet.', del: 'Delete', open: 'Open entry', link: 'Link' }
+  };
+  function ce(k) { return (CE[S.lang] || CE.kk)[k]; }
+  D.ce = [];
+  function ceSubs() {
+    if (!ME.admin) return;
+    sub(F.onSnapshot(F.query(F.collection(fs, 'chEntries'), F.orderBy('at', 'desc'), F.limit(200)), function (s) { D.ce = dd(s); softRender(); }, function () {}));
+  }
+  function ceModal() {
+    var c = D.challenge || {}, f = ui.cef || {};
+    return '<div class="back"><div class="card" role="dialog" aria-modal="true" aria-labelledby="mt"><h3 id="mt">🏁 ' + esc(c.title || ce('h')) + '</h3>' + (c.desc ? '<p class="meta">' + esc(c.desc) + '</p>' : '') +
+      '<label for="ce-x">' + esc(ce('x')) + '<textarea id="ce-x" maxlength="3000"></textarea></label>' +
+      '<label for="ce-f">' + esc(ce('ph')) + '<input type="file" id="ce-f" accept="image/*"></label>' + (imgOk(f.img) ? '<img class="pjprev" alt="" src="' + f.img + '">' : '') +
+      '<label for="ce-l">' + esc(ce('l')) + '<input type="url" id="ce-l" maxlength="300" placeholder="https://"></label>' +
+      '<p class="meta">' + esc(ce('own')) + '</p>' +
+      '<div class="brow"><button class="btn" type="button" data-act="cesend">' + esc(ce('go')) + '</button><button class="btn alt" type="button" data-act="mclose">' + t('close') + '</button></div></div></div>';
+  }
+  function ceAdmin() {
+    if (!ME.admin) return '';
+    var l = D.ce || [], by = {};
+    l.forEach(function (x) { (by[x.ch] = by[x.ch] || []).push(x); });
+    return '<section class="form"><h3>🏁 ' + esc(ce('sec')) + ' · ' + l.length + '</h3>' + (l.length ? Object.keys(by).map(function (k) {
+      return '<p class="meta"><b>' + esc(k) + '</b></p>' + by[k].map(function (x) {
+        var op = !!(ui.cex && ui.cex[x.id]);
+        return '<div class="cen"><button class="lnk" type="button" data-act="ceopen" data-id="' + esc(x.id) + '" aria-expanded="' + op + '">' + (op ? '▾ ' : '▸ ') + esc(x.name) + '</button>' +
+          (op ? '<div class="ceb">' + (x.text ? '<p class="body">' + esc(x.text) + '</p>' : '') + (imgOk(x.img) ? '<img class="pjbig" alt="" src="' + x.img + '">' : '') +
+            (x.link && linkOk(x.link) ? '<p><a href="' + esc(x.link) + '" target="_blank" rel="noopener noreferrer nofollow">🔗 ' + esc(ce('link')) + '</a></p>' : '') +
+            '<button class="linkbtn" type="button" data-act="cedel" data-id="' + esc(x.id) + '">' + esc(ce('del')) + '</button></div>' : '') + '</div>';
+      }).join('');
+    }).join('') : '<p class="meta">' + esc(ce('none')) + '</p>') + '</section>';
+  }
+  ['cesend', 'ceopen', 'cedel'].forEach(function (k) { MORE[k] = 1; });
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest('[data-act]');
+    if (!el) return;
+    var a = el.dataset.act, id = el.dataset.id;
+    if (a === 'ceopen') { ui.cex = ui.cex || {}; ui.cex[id] = !ui.cex[id]; render(true); }
+    else if (a === 'cedel' && ME.admin) F.deleteDoc(F.doc(fs, 'chEntries', id)).catch(fail);
+    else if (a === 'cesend') {
+      if (!need()) return;
+      var c = D.challenge; if (!c) return;
+      var tx = val('ce-x').trim().slice(0, 3000), lk = val('ce-l').trim();
+      if (lk && !linkOk(lk)) return toast(ce('bad'));
+      if (!tx && !lk) return toast(ce('need'));
+      var cid = String(c.aid || c.at || 'x').slice(0, 40);
+      var doc = { ch: String(c.title || '').slice(0, 80), cid: cid, uid: ME.uid, name: (ME.profile && ME.profile.name || '').slice(0, 60) || '—', text: tx, link: lk, at: Date.now() };
+      if (ui.cef && imgOk(ui.cef.img)) doc.img = ui.cef.img;
+      F.setDoc(F.doc(fs, 'chEntries', ME.uid + '__' + cid), doc).then(function () { ui.modal = null; ui.cef = null; toast(ce('ok')); render(); }).catch(fail);
+    }
+  });
+  document.addEventListener('change', function (e) {
+    var el = e.target;
+    if (el && el.id === 'ce-f' && el.files && el.files[0]) {
+      readImage(el.files[0], 640, 0.7, 68000, false).then(function (d) { ui.cef = ui.cef || {}; ui.cef.img = d; render(true); }).catch(function () { toast(t('e_img') || 'Error'); });
     }
   });
 
@@ -2648,9 +2807,9 @@ img.ava { object-fit: cover; }
       (books.length ? '<ul class="list2">' + books.map(function (b, i) { return [b, i]; }).filter(function (z, k) { return moreOn(id, 'b') || k < 4; }).map(function (z) { var b = z[0], i = z[1]; return '<li><b>' + esc(b.t) + '</b>' + (b.a ? ' — ' + esc(b.a) : '') + bookLink(b) + (mgr ? ' <button class="linkbtn" type="button" data-act="c_delbook" data-id="' + e + '" data-i="' + i + '">' + t('del') + '</button>' : '') + '</li>'; }).join('') + '</ul>' + moreBtn(id, 'b', books.length) : '<p class="meta">' + t('none2') + '</p>') +
       (mgr ? '<div class="f2"><label for="ed-bt">' + t('btitle') + '<input type="text" id="ed-bt" maxlength="100"></label><label for="ed-ba">' + t('bauthor') + '<input type="text" id="ed-ba" maxlength="80"></label></div><label for="ed-bl">' + esc(xt('bl')) + '<input type="url" id="ed-bl" maxlength="300" placeholder="https://"></label><div><button class="btn alt" type="button" data-act="c_addbook" data-id="' + e + '">' + t('add') + '</button></div>' : '') + '</section>';
     h += '<section class="form"><h3>' + t('lessons') + ' · ' + sess.length + '</h3>' +
-      (sess.length ? sess.slice().reverse().filter(function (z, k) { return moreOn(id, 's') || k < 4; }).map(function (x) { return '<div class="sess"><div><span class="badge b-ok">' + t(x.type) + '</span> <b>' + esc(x.title) + '</b>' + (x.date ? ' <span class="meta">· ' + esc(fmtD(x.date)) + '</span>' : '') + '</div>' + (x.note ? '<p class="body">' + esc(x.note) + '</p>' : '') + (mgr ? '<div><button class="linkbtn" type="button" data-act="c_delsess" data-id="' + e + '" data-sid="' + esc(x.id) + '">' + t('del') + '</button></div>' : '') + '</div>'; }).join('') + moreBtn(id, 's', sess.length) : '<p class="meta">' + t('none2') + '</p>') +
+      (sess.length ? sess.slice().reverse().filter(function (z, k) { return moreOn(id, 's') || k < 4; }).map(function (x) { return '<div class="sess"><div><span class="badge b-ok">' + t(x.type) + '</span> <b>' + esc(x.title) + '</b>' + (x.date ? ' <span class="meta">· ' + esc(fmtD(x.date)) + '</span>' : '') + bookLink(x) + '</div>' + (x.note ? '<p class="body">' + esc(x.note) + '</p>' : '') + (mgr ? '<div><button class="linkbtn" type="button" data-act="c_delsess" data-id="' + e + '" data-sid="' + esc(x.id) + '">' + t('del') + '</button></div>' : '') + '</div>'; }).join('') + moreBtn(id, 's', sess.length) : '<p class="meta">' + t('none2') + '</p>') +
       (mgr ? '<div class="f2"><label for="ed-sn">' + t('stitle') + '<input type="text" id="ed-sn" maxlength="100"></label><label for="ed-st">' + t('stype') + '<select id="ed-st">' + STYPES.map(function (k) { return '<option value="' + k + '">' + t(k) + '</option>'; }).join('') + '</select></label></div>' +
-        '<div class="f2"><label for="ed-sm">' + t('snote') + '<input type="text" id="ed-sm" maxlength="300"></label><label for="ed-sd">' + t('datel') + '<input type="date" id="ed-sd"></label></div><div><button class="btn alt" type="button" data-act="c_addsess" data-id="' + e + '">' + t('add') + '</button></div>' : '') + '</section>';
+        '<div class="f2"><label for="ed-sm">' + t('snote') + '<input type="text" id="ed-sm" maxlength="300"></label><label for="ed-sd">' + t('datel') + '<input type="date" id="ed-sd"></label></div><label for="ed-sl">' + esc(xt('bl')) + '<input type="url" id="ed-sl" maxlength="300" placeholder="https://"></label><div><button class="btn alt" type="button" data-act="c_addsess" data-id="' + e + '">' + t('add') + '</button></div>' : '') + '</section>';
     return h;
   }
 
@@ -2834,16 +2993,17 @@ img.ava { object-fit: cover; }
     else if (a === 'c_kick') { if (live && el.dataset.u) DBX.db.doc('members/' + id + '__' + el.dataset.u).delete().catch(fail); return; }
     else if (a === 'c_addbook') {
       var bt = val('ed-bt').trim(); if (!bt || !live) return;
-      var lk = val('ed-bl').trim(); if (lk && !linkOk(lk)) { toast(xt('blbad')); return; }
-      var bl = ((DBX.cdata[id] || {}).books || []).slice(0, 99), nb = { t: bt.slice(0, 100), a: val('ed-ba').trim().slice(0, 80), at: Date.now() }; if (lk) nb.l = lk; bl.push(nb);
+      var lk = val('ed-bl').trim(); if (!linkOk(lk)) { toast(xt('blbad')); return; }
+      var bl = ((DBX.cdata[id] || {}).books || []).slice(0, 99), nb = { t: bt.slice(0, 100), a: val('ed-ba').trim().slice(0, 80), at: Date.now() }; nb.l = lk; bl.push(nb);
       ['ed-bt', 'ed-ba', 'ed-bl'].forEach(function (k) { var x = document.getElementById(k); if (x) x.value = ''; });
       upd(id, { books: bl }).catch(fail); return;
     }
     else if (a === 'c_delbook') { if (!live) return; var bl2 = ((DBX.cdata[id] || {}).books || []).filter(function (b, i) { return String(i) !== el.dataset.i; }); upd(id, { books: bl2 }).catch(fail); return; }
     else if (a === 'c_addsess') {
       var st = val('ed-sn').trim(); if (!st || !live) return;
-      var sl = ((DBX.cdata[id] || {}).sessions || []).slice(-99); sl.push({ id: rid(), type: val('ed-st'), title: st.slice(0, 100), date: val('ed-sd'), note: val('ed-sm').trim().slice(0, 300) });
-      ['ed-sn', 'ed-sm', 'ed-sd'].forEach(function (k) { var x = document.getElementById(k); if (x) x.value = ''; });
+      var slk = val('ed-sl').trim(); if (!linkOk(slk)) { toast(xt('blbad')); return; }
+      var sl = ((DBX.cdata[id] || {}).sessions || []).slice(-99); sl.push({ id: rid(), type: val('ed-st'), title: st.slice(0, 100), date: val('ed-sd'), note: val('ed-sm').trim().slice(0, 300), l: slk });
+      ['ed-sn', 'ed-sm', 'ed-sd', 'ed-sl'].forEach(function (k) { var x = document.getElementById(k); if (x) x.value = ''; });
       upd(id, { sessions: sl }).catch(fail); return;
     }
     else if (a === 'c_delsess') { if (!live) return; var sl2 = ((DBX.cdata[id] || {}).sessions || []).filter(function (x) { return x.id !== el.dataset.sid; }); upd(id, { sessions: sl2 }).catch(fail); return; }
