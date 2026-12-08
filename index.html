@@ -2256,7 +2256,7 @@ img.ava { object-fit: cover; }
     for (var off = -1; off > -48; off--) {
       var d = new Date(now.getFullYear(), now.getMonth() + off, 1), idx = d.getFullYear() * 12 + d.getMonth();
       if (idx < AW_START) break;
-      var rows = rateData(off).rows;
+      var rows = rateData(off, DBX.clubs[cid] && DBX.clubs[cid].kind === 'teacher' ? 'teacher' : 'student').rows;
       for (var i = 0; i < 3 && i < rows.length; i++) if (rows[i].pts > 0 && rows[i].c.id === cid) out.push({ rank: i + 1, y: d.getFullYear(), m: d.getMonth() });
     }
     return out;
@@ -2508,6 +2508,15 @@ img.ava { object-fit: cover; }
   var DBX = { ready: false, err: false, db: null, uid: null, owner: false, clubs: {}, dec: {}, members: [], cdata: {}, polls: {}, pollsReady: false, mReady: false, dist: [], invIn: [], invOut: [], myReq: [], reqs: [], jr: [], chat: [], chatId: null, unsub: null };
   var LNAMES = { kk: 'Қазақша', ru: 'Русский', en: 'English' };
   var STYPES = ['quiz', 'debate', 'disc', 'other'];
+  var KT = {
+    kk: { stu: 'Оқушылар', tea: 'Мұғалімдер', tnew: 'Мұғалімдер клубын ашу', tonly: 'Мұғалімдер клубын тек мұғалім ашады. Админге жазып, «Мұғалім» белгісін алыңыз.', tjoin: 'Бұл мұғалімдерге арналған клуб.', tbadge: '👩‍🏫 Мұғалімдер', tnone: 'Мұғалімдер клубы әлі жоқ.' },
+    ru: { stu: 'Ученики', tea: 'Учителя', tnew: 'Открыть клуб учителей', tonly: 'Клуб учителей открывает только учитель. Напишите админу, чтобы получить отметку «Учитель».', tjoin: 'Это клуб для учителей.', tbadge: '👩‍🏫 Учителя', tnone: 'Клубов учителей пока нет.' },
+    en: { stu: 'Students', tea: 'Teachers', tnew: 'Open a teachers\' club', tonly: 'Only a teacher can open a teachers\' club. Ask the admin for the teacher badge.', tjoin: 'This club is for teachers.', tbadge: '👩‍🏫 Teachers', tnone: 'No teacher clubs yet.' }
+  };
+  function kt(k) { return (KT[S.lang] || KT.kk)[k]; }
+  function kindOf(c) { return c && c.kind === 'teacher' ? 'teacher' : 'student'; }
+  function curKind() { return ui.ckind === 'teacher' ? 'teacher' : 'student'; }
+  function teacherUser() { return !!(DBX.owner || (DBX.uid && badgeOf(DBX.uid).teacher)); }
   var ens = {};
 
   function inView(el) { return !!(el && el.closest && el.closest('#view')); }
@@ -2599,7 +2608,7 @@ img.ava { object-fit: cover; }
 
   function reqCard(r) {
     var i = esc(r.id);
-    return '<article class="post"><div class="who">' + cav(r) + '<div><b>' + esc(r.name) + '</b><small>' + esc(r.leaderName || '') + ' · ' + esc(LNAMES[r.lang] || '') + (r.grades ? ' · ' + esc(r.grades) + ' ' + t('gr') : '') + '</small></div></div>' +
+    return '<article class="post"><div class="who">' + cav(r) + '<div><b>' + esc(r.name) + '</b><small>' + esc(r.leaderName || '') + (r.kind === 'teacher' ? ' · ' + kt('tbadge') : '') + ' · ' + esc(LNAMES[r.lang] || '') + (r.grades ? ' · ' + esc(r.grades) + ' ' + t('gr') : '') + '</small></div></div>' +
       '<p class="body">' + esc(r.purpose) + '</p><p class="meta sub">' + esc(r.sched || '') + (r.firstAt ? ' · ' + esc(fmt(r.firstAt)) : '') + '</p>' +
       '<div class="row sub"><input type="text" id="dn-' + i + '" placeholder="' + esc(t('dnote')) + '" maxlength="200"></div>' +
       '<div class="brow sub"><button class="btn" type="button" data-act="c_approve" data-id="' + i + '" data-uid="' + esc(r.uid) + '">' + t('approve') + '</button>' +
@@ -2614,16 +2623,17 @@ img.ava { object-fit: cover; }
     var cd = DBX.cdata[c.id] || {}, n = membersOf(c.id).length;
     return '<div class="book ccard"><div class="mrow2">' + cav(c) + '<div style="min-width:0"><b>' + esc(c.name) + '</b><br><span class="pill-lang">' + n + ' ' + t('members') + ' · ' + esc(LNAMES[c.lang] || '') + (c.grades ? ' · ' + esc(c.grades) + ' ' + t('gr') : '') + '</span></div></div>' +
       '<p class="d">' + esc(c.purpose) + '</p><p class="meta">' + t('nextm') + ': ' + esc(fmt(cd.nextAt)) + '</p>' +
-      (isMem(c.id) ? '<div><span class="badge b-ok">' + t('ismem') + '</span></div>' : '') + (c.join === 'request' ? '<div><span class="badge b-warn">' + t('closedc') + '</span></div>' : '') + (c.district ? '<div><span class="badge">📍 ' + esc(c.district) + '</span></div>' : '') +
+      (isMem(c.id) ? '<div><span class="badge b-ok">' + t('ismem') + '</span></div>' : '') + (kindOf(c) === 'teacher' ? '<div><span class="badge">' + kt('tbadge') + '</span></div>' : '') + (c.join === 'request' ? '<div><span class="badge b-warn">' + t('closedc') + '</span></div>' : '') + (c.district ? '<div><span class="badge">📍 ' + esc(c.district) + '</span></div>' : '') +
       '<div class="brow"><button class="btn alt" type="button" data-act="c_open" data-id="' + esc(c.id) + '">' + t('open2') + '</button></div></div>';
   }
 
 
   /* ---------- monthly rating of clubs ---------- */
-  function rateData(off) {
+  function rateData(off, kind) {
+    kind = kind || curKind();
     var d = new Date(); d.setDate(1); d.setMonth(d.getMonth() + off);
     var y = d.getFullYear(), mo = d.getMonth(), pre = y + '-' + p2(mo + 1);
-    var rows = clubsArr().map(function (c) {
+    var rows = clubsArr().filter(function (c) { return kindOf(c) === kind; }).map(function (c) {
       var cd = DBX.cdata[c.id] || {}, sl = cd.sessions || [], bl = cd.books || [];
       var ss = sl.filter(function (x) { return String(x.date || '').indexOf(pre) === 0; });
       var bs = bl.filter(function (b) { if (!b.at) return false; var q = new Date(b.at); return q.getFullYear() === y && q.getMonth() === mo; });
@@ -2656,21 +2666,23 @@ img.ava { object-fit: cover; }
       '<div class="brow"><button class="btn" type="button" data-act="mclose">' + t('close') + '</button></div></div></div>';
   }
   function viewClubs() {
-    var head = '<div class="head"><h2>' + t('clubs_t') + '</h2>' + (DBX.ready && DBX.uid && !ui.club && !ui.cform ? '<button class="btn" type="button" data-act="c_new">' + t('newclub') + '</button>' : '') + '</div>';
+    var K = curKind();
+    var head = '<div class="head"><h2>' + t('clubs_t') + '</h2>' + (DBX.ready && DBX.uid && !ui.club && !ui.cform && (K === 'student' || teacherUser()) ? '<button class="btn" type="button" data-act="c_new">' + (K === 'teacher' ? kt('tnew') : t('newclub')) + '</button>' : '') + '</div>';
+    var tabs = '<div class="chips" role="group">' + [['student', kt('stu')], ['teacher', kt('tea')]].map(function (x) { return '<button class="chip" type="button" data-act="c_kind" data-k="' + x[0] + '" aria-pressed="' + (K === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>';
     if (DBX.err) return head + '<p class="empty">' + t('dbfail') + '</p>';
     if (!DBX.ready) return head + '<p class="empty">…</p>';
     if (!DBX.uid) return head + '<p class="empty">' + t('needsignin') + '</p>';
     if (ui.cform) return viewClubForm();
     if (ui.club) return viewClub(ui.club);
-    var h = head;
+    var h = head + tabs;
     if (ui.notice) h += '<p class="res b-ok" style="margin-bottom:16px">' + t(ui.notice) + '</p>';
     var pend = DBX.reqs.filter(function (r) { return !DBX.dec[r.id]; });
     if (DBX.owner && pend.length) h += '<div class="head"><h3>' + t('reqs') + ' · ' + pend.length + '</h3></div>' + pend.map(reqCard).join('');
     var mine = DBX.myReq.filter(function (r) { var d = DBX.dec[r.id]; return !d || d.status !== 'approved'; });
     if (mine.length) h += '<div class="head"><h3>' + t('myreq') + '</h3></div>' + mine.map(myReqCard).join('');
-    var list = clubsArr().filter(function (c) { return !ui.cdist || c.district === ui.cdist; });
+    var list = clubsArr().filter(function (c) { return kindOf(c) === K && (!ui.cdist || c.district === ui.cdist); });
     h += inviteCards() + distBar() + rateCard() + projectsSec() + '<div class="head" style="margin-top:12px"></div>';
-    h += list.length ? '<div class="grid">' + list.map(clubCard).join('') + '</div>' : '<p class="empty">' + t('noclubs') + '</p>';
+    h += list.length ? '<div class="grid">' + list.map(clubCard).join('') + '</div>' : '<p class="empty">' + (K === 'teacher' ? kt('tnone') : t('noclubs')) + '</p>';
     return h;
   }
 
@@ -2678,7 +2690,7 @@ img.ava { object-fit: cover; }
     var v = ui.cvals || {};
     var opts = ['kk', 'ru', 'en'].map(function (k) { return '<option value="' + k + '"' + ((v.cl || S.lang) === k ? ' selected' : '') + '>' + LNAMES[k] + '</option>'; }).join('');
     return '<div class="head"><button class="icon-btn" type="button" data-act="c_cancel">← ' + t('back') + '</button></div>' +
-      '<section class="form"><h3>' + t('newclub') + '</h3>' +
+      '<section class="form"><h3>' + (curKind() === 'teacher' ? kt('tnew') : t('newclub')) + '</h3>' +
       '<label for="cn">' + t('cname') + '<input type="text" id="cn" maxlength="60" value="' + esc(v.cn || '') + '"></label>' +
       '<label for="cp">' + t('purpose') + '<textarea id="cp" maxlength="800" placeholder="' + esc(t('purposeh')) + '">' + esc(v.cp || '') + '</textarea></label>' +
       '<div class="f2"><label for="cl">' + t('langl') + '<select id="cl">' + opts + '</select></label><label for="cg">' + t('gradesl') + '<input type="text" id="cg" maxlength="12" value="' + esc(v.cg || '') + '"></label></div>' +
@@ -2688,12 +2700,13 @@ img.ava { object-fit: cover; }
       '<label for="cf">' + t('first') + '<input type="datetime-local" id="cf" value="' + esc(v.cf || '') + '"></label>' +
       '<label for="cav-file">' + t('cavatar') + '<input type="file" id="cav-file" accept="image/*"></label>' +
       '<img id="cav-prev" class="cav lg" alt="" ' + (ui.cavatar ? 'src="' + ui.cavatar + '"' : 'hidden') + '>' +
-      (ui.cerr ? '<p class="res b-bad">' + t(ui.cerr) + '</p>' : '') +
+      (ui.cerr ? '<p class="res b-bad">' + (ui.cerr === 'e_tonly' ? kt('tonly') : t(ui.cerr)) + '</p>' : '') +
       '<div class="brow"><button class="btn" type="button" data-act="c_sendreq">' + t('sendreq') + '</button><button class="btn alt" type="button" data-act="c_cancel">' + t('cancel') + '</button></div></section>';
   }
 
   function myJr(id) { return DBX.jr.filter(function (x) { return x.clubId === id && x.uid === DBX.uid; })[0]; }
   function joinBtn(c, im, e) {
+    if (!im && kindOf(c) === 'teacher' && !teacherUser() && c.leaderId !== DBX.uid) return '<span class="meta">' + kt('tjoin') + '</span>';
     if (im) return '<button class="btn alt" type="button" data-act="c_leave" data-id="' + e + '">' + t('leave') + '</button>';
     if (c.join === 'request') {
       return myJr(c.id) ? '<span class="badge b-warn">' + t('joinsent') + '</span><button class="btn alt" type="button" data-act="c_cancelreq" data-id="' + e + '">' + t('cancelreq') + '</button>'
@@ -2749,8 +2762,8 @@ img.ava { object-fit: cover; }
     var ds = DBX.dist || [];
     var h = '';
     if (ds.length) {
-      var cnt = function (d) { return clubsArr().filter(function (c) { return c.district === d; }).length; };
-      h += '<div class="chips" role="group" aria-label="' + esc(t('districtl')) + '"><button class="chip" type="button" data-act="c_dist" data-d="" aria-pressed="' + (!ui.cdist) + '">' + t('alld') + ' · ' + clubsArr().length + '</button>' +
+      var cnt = function (d) { return clubsArr().filter(function (c) { return kindOf(c) === curKind() && c.district === d; }).length; };
+      h += '<div class="chips" role="group" aria-label="' + esc(t('districtl')) + '"><button class="chip" type="button" data-act="c_dist" data-d="" aria-pressed="' + (!ui.cdist) + '">' + t('alld') + ' · ' + clubsArr().filter(function (c) { return kindOf(c) === curKind(); }).length + '</button>' +
         ds.map(function (d) { return '<button class="chip" type="button" data-act="c_dist" data-d="' + esc(d) + '" aria-pressed="' + (ui.cdist === d) + '">📍 ' + esc(d) + ' · ' + cnt(d) + '</button>'; }).join('') + '</div>';
     }
     if (ME.admin) {
@@ -2857,13 +2870,14 @@ img.ava { object-fit: cover; }
   function submitReq() {
     if (!need()) return;
     if (!DBX.ready || !DBX.uid) return;
+    if (curKind() === 'teacher' && !teacherUser()) { ui.cerr = 'e_tonly'; return render(); }
     ui.cvals = { cn: val('cn'), cp: val('cp'), cl: val('cl'), cg: val('cg'), cs: val('cs'), cf: val('cf'), cj: val('cj'), cd: val('cd') };
     var name = ui.cvals.cn.trim(), purpose = ui.cvals.cp.trim();
     if (name.length < 3) { ui.cerr = 'e_name'; return render(); }
     if (purpose.length < 40) { ui.cerr = 'e_purpose'; return render(); }
     if (moderate(name + ' ' + purpose).st === 'rejected') { ui.cerr = 'r_bad'; return render(); }
     if (DBX.myReq.filter(function (r) { return !DBX.dec[r.id]; }).length >= 3) { ui.cerr = 'e_many'; return render(); }
-    var it = { id: rid(), name: name.slice(0, 60), purpose: purpose.slice(0, 800), lang: ui.cvals.cl, grades: ui.cvals.cg.trim().slice(0, 12), sched: ui.cvals.cs.trim().slice(0, 100), firstAt: ui.cvals.cf, avatar: ui.cavatar || '', leaderName: S.user.name, join: ui.cvals.cj === 'request' ? 'request' : 'open', district: String(ui.cvals.cd || '').slice(0, 60), at: Date.now() };
+    var it = { id: rid(), name: name.slice(0, 60), purpose: purpose.slice(0, 800), lang: ui.cvals.cl, grades: ui.cvals.cg.trim().slice(0, 12), sched: ui.cvals.cs.trim().slice(0, 100), firstAt: ui.cvals.cf, avatar: ui.cavatar || '', leaderName: S.user.name, join: ui.cvals.cj === 'request' ? 'request' : 'open', district: String(ui.cvals.cd || '').slice(0, 60), kind: curKind(), at: Date.now() };
     var items = DBX.myReq.slice(); items.push(it);
     DBX.db.doc('clubRequests/' + DBX.uid).set({ items: items }).then(function () {
       ui.cform = false; ui.cvals = null; ui.cavatar = ''; ui.cerr = null; ui.notice = 'reqsent'; render();
@@ -2874,7 +2888,7 @@ img.ava { object-fit: cover; }
     if (!it || !DBX.owner) return;
     var note = val('dn-' + reqId).trim().slice(0, 200);
     var dec = { status: ok ? 'approved' : 'rejected', note: note, uid: uid, at: Date.now() };
-    var p = ok ? DBX.db.doc('clubs/' + reqId).set({ name: it.name, purpose: it.purpose, lang: it.lang, grades: it.grades || '', sched: it.sched || '', leaderId: uid, leaderName: it.leaderName || '', avatar: it.avatar || '', join: it.join === 'request' ? 'request' : 'open', district: it.district || '', at: Date.now() })
+    var p = ok ? DBX.db.doc('clubs/' + reqId).set({ name: it.name, purpose: it.purpose, lang: it.lang, grades: it.grades || '', sched: it.sched || '', leaderId: uid, leaderName: it.leaderName || '', avatar: it.avatar || '', join: it.join === 'request' ? 'request' : 'open', district: it.district || '', kind: it.kind === 'teacher' ? 'teacher' : 'student', at: Date.now() })
       .then(function () { return DBX.db.doc('clubData/' + reqId).set({ nextAt: it.firstAt || '', nextPlace: '', homework: '', books: [], sessions: [] }); }) : Promise.resolve();
     p.then(function () { return DBX.db.doc('decisions/' + reqId).set(dec); }).catch(fail);
   }
@@ -2908,6 +2922,7 @@ img.ava { object-fit: cover; }
     dirty = false;
     var live = DBX.ready && DBX.uid;
     if (a === 'c_new') { if (!need()) return; ui.cform = true; ui.cerr = null; ui.cavatar = ''; ui.cvals = null; ui.notice = null; }
+    else if (a === 'c_kind') { ui.ckind = el.dataset.k === 'teacher' ? 'teacher' : 'student'; ui.cdist = ''; }
     else if (a === 'c_cancel') { ui.cform = false; ui.cerr = null; }
     else if (a === 'c_sendreq') { submitReq(); return; }
     else if (a === 'c_open') { ui.modal = null; ui.club = id; ui.ctab = 'info'; ui.notice = null; window.scrollTo(0, 0); }
