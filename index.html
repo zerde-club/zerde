@@ -1947,13 +1947,14 @@ img.ava { object-fit: cover; }
   function dqAdmin() {
     var l = dqList(), q = dqToday();
     return '<section class="form"><h3>💡 ' + t('dq_adm') + ' · ' + l.length + '</h3>' + (q ? '<p class="meta">' + t('dq_today') + ': <b>' + esc(q.q) + '</b></p>' : '') +
-      l.slice().reverse().map(function (x) { var left = (x.at || 0) + DQ_MS - Date.now(); return '<div class="mem"><span>' + (left > 0 ? '⏳ ' + Math.ceil(left / 3600000) + 'h · ' : '') + esc(x.q) + ' — <i>' + esc((x.a || [])[0] || '') + '</i></span> <button class="linkbtn" type="button" data-act="dqdel" data-id="' + esc(x.id) + '">' + t('del') + '</button></div>'; }).join('') +
+      l.slice().reverse().filter(function (x, i) { return ui.dqall || i < 3; }).map(function (x) { var left = (x.at || 0) + DQ_MS - Date.now(); return '<div class="mem"><span>' + (left > 0 ? '⏳ ' + Math.ceil(left / 3600000) + 'h · ' : '') + esc(x.q) + ' — <i>' + esc((x.a || [])[0] || '') + '</i></span> <button class="linkbtn" type="button" data-act="dqdel" data-id="' + esc(x.id) + '">' + t('del') + '</button></div>'; }).join('') +
+      (l.length > 3 ? '<div><button class="linkbtn" type="button" data-act="dqmore">' + (ui.dqall ? '▴ ' : '▾ ') + (S.lang === 'ru' ? 'Все вопросы' : S.lang === 'en' ? 'All questions' : 'Барлық сұрақтар') + ' · ' + l.length + '</button></div>' : '') +
       '<label for="dq-nq">' + t('dq_q') + '<input type="text" id="dq-nq" maxlength="200"></label>' +
       '<div class="f2"><label for="dq-n0">' + t('dq_a0') + '<input type="text" id="dq-n0" maxlength="100"></label><label for="dq-n1">' + t('dq_a1') + '<input type="text" id="dq-n1" maxlength="100"></label></div>' +
       '<label for="dq-n2">' + t('dq_a2') + '<input type="text" id="dq-n2" maxlength="100"></label>' +
       (ui.dqerr ? '<p class="res b-bad">' + t(ui.dqerr) + '</p>' : '') + '<div><button class="btn alt" type="button" data-act="dqadd">' + t('add') + '</button></div></section>';
   }
-  ['stkrank', 'dqans', 'dqadd', 'dqdel'].forEach(function (k) { MORE[k] = 1; });
+  ['stkrank', 'dqans', 'dqadd', 'dqdel', 'dqmore'].forEach(function (k) { MORE[k] = 1; });
   document.addEventListener('click', function (e) {
     var el = e.target.closest('[data-act]');
     if (!el) return;
@@ -1976,6 +1977,7 @@ img.ava { object-fit: cover; }
       F.addDoc(F.collection(fs, 'dailyq'), { q: nq.slice(0, 200), a: [a0].concat(oth), at: Date.now() }).then(function () { toast(t('savedok')); }).catch(fail);
       ['dq-nq', 'dq-n0', 'dq-n1', 'dq-n2'].forEach(function (k) { var x = document.getElementById(k); if (x) x.value = ''; });
     }
+    else if (a === 'dqmore') { ui.dqall = !ui.dqall; render(true); }
     else if (a === 'dqdel') { if (ME.admin) F.deleteDoc(F.doc(fs, 'dailyq', id)).catch(fail); }
   });
 
